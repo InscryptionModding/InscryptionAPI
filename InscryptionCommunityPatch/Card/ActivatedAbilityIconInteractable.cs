@@ -44,7 +44,7 @@ public class ActivatedAbilityIconInteractable : MainInputInteractable {
     /// </summary>
     public Color SelectedColour {
         get {
-            Color selectCol = ModifyOnEnterColour?.Invoke(_selectedColor, Ability, _playableCard) ?? _selectedColor;
+            Color selectCol = ModifyOnSelectColour?.Invoke(_selectedColor, Ability, _playableCard) ?? _selectedColor;
             return Color.Lerp(_originalColor, selectCol, 0.5f);
         }
     }
