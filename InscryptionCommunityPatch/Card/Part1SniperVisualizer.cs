@@ -5,7 +5,7 @@ using UnityEngine;
 namespace InscryptionCommunityPatch.Card;
 
 /// <summary>
-/// Adds a Sniper Visualizer to Act 1.
+/// Class for handling visual effects used by the Sniper ability in Act 1.
 /// </summary>
 public class Part1SniperVisualizer : ManagedBehaviour
 {
