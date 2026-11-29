@@ -682,6 +682,7 @@ div.mermaidTooltip {
 
 #nextArticle {
     border: 4px solid var(--bs-border-color, #444);
+    background: var(--bs-tertiary-bg, #444);
 }
 
 body:not([data-search])[data-layout=""] > main > .content > .contribution, body:not([data-search])[data-layout=""] > main > .content > .next-article, body:not([data-search])[data-layout="conceptual"] > main > .content > .contribution, body:not([data-search])[data-layout="conceptual"] > main > .content > .next-article {
