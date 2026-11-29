@@ -11,7 +11,7 @@ Some other links you may find extremely valuable are as follows:
 * [Thunderstore Package](https://thunderstore.io/c/inscryption/p/API_dev/API/)
 * [GitHub Repository](https://github.com/InscryptionModding/InscryptionAPI)
 
-How can you contribute to the wiki? Well for starters you can find the Wiki end of our setup [here](https://github.com/InscryptionModding/InscryptionAPI/tree/main/docs), the only relevant part of this setup you may need to interact with is `wiki` or any `index.md` files. The rest of it leave untouched unless you ***know*** what you are doing. Once you have a markdown file open its straight forward editing as long as you know how Markdown works.
+How can you contribute to the wiki? Well for starters you can find the Wiki end of our setup [here](https://github.com/InscryptionModding/InscryptionAPI/tree/main/docs), the only relevant part of this setup you may need to interact with is `wiki` or any `index.md` files. The rest of it leave untouched unless you ***know*** what you are doing. Once you have a Markdown file open its straightforward editing as long as you know how Markdown works.
 
 ___
 
@@ -22,7 +22,7 @@ This plugin is a BepInEx plugin made for Inscryption as an API. This is the de-f
 It can currently create and modify:
 - Cards
 - Abilities
-- Appearance behaviours
+- Appearance Behaviours
 - Stat Icons
 - Challenges
 - Starter Decks
@@ -93,7 +93,7 @@ flowchart TD
 ___
 
 ## Modded Save File
-With this API installed, an additional 'modded save file' will be created by the game. This file will be found in the 'BepInEx' subdirectory, and contains all save data created by mods that use this API. This file will not automatically be synced to the cloud by Steam.
+With this API installed, an additional `ModdedSaveFile.gwsave` will be created by the game. This file will be found in the `BepInEx` subdirectory, and contains all save data created by mods that use this API. This file will not automatically be synced to the cloud by Steam.
 
 ___
 
@@ -146,7 +146,7 @@ ___
 
 ## Using the API
 
-Inscryption API 2.0 tries to have you use the original game's objects as much as possible. For example, there are no more 'NewCard' and 'CustomCard' objects; instead, you are responsible to create CardInfo objects yourself and add them.
+Inscryption API 2.0 tries to have you use the original game's objects as much as possible. For example, there are no more `NewCard` and `CustomCard` objects; instead, you are responsible to create `CardInfo` objects yourself and add them.
 
 The API does provide a number of helper methods to make this process simpler for you.
 
@@ -156,13 +156,13 @@ ___
 
 ## Contribution
 
-### How can you help?
-Use the plugin and report bugs you find! Ping us on the [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm) server in the api channel with what you find.
+### How Can You Help?
+Use the plugin and report bugs you find! Ping us on the [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm) server in the `api-help` channel with what you find.
 
-### But really, I want to help develop this mod!
+### But Really, I Want to Help Develop This Mod!
 Great! We're more than happy to accept help. Either make a pull request to the API's [GitHub page](https://github.com/InscryptionModding/InscryptionAPI) or come join us over in the [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm).
 
-### Can I donate?
+### Can I Donate?
 Donations are totally not needed, this is a passion project before anything else.
 
 ___
@@ -187,5 +187,3 @@ Contributors and builders of API 2.0:
 - Creator/Chaosyr/SaxbyMod/The Stoat Lord/ThinCreator3483
 - stillrinny
 - R3b00t3d-kawaii
-
-___

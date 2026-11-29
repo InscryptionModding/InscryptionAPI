@@ -33,4 +33,3 @@ The following subsections will go over each `Property Type` that we can use when
 ### Object
 
 ### Null
-___

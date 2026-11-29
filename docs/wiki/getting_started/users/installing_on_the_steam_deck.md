@@ -11,4 +11,6 @@
 7. Go to the launch parameters and enter `WINEDLLOVERRIDES="winhttp.dll=n,b" %command%`.
 8. Open Inscryption. If everything was done correctly, you should see a console appear on your screen.
 
-___
+If you have any issues with Steam Deck head over to the discord for this game:
+
+* **Inscryption Modding Discord:** [Here](https://discord.gg/ZQPvfKEpwM)

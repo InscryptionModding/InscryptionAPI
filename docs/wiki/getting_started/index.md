@@ -50,5 +50,3 @@ flowchart TD
 - [Harmony patching article](https://harmony.pardeike.net/articles/patching.html)
 - [Example Mod using C#](https://github.com/debugman18/InscryptionExampleMod)
 - [Vanilla and Modded Enumerations](https://github.com/SaxbyMod/SabyModEnums)
-
-___

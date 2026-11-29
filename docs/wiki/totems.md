@@ -1,5 +1,5 @@
-## Custom Totem Tops
----
+# Custom Totem Tops
+
 When creating custom Tribes, mostly likely you'll want it to be usable with Totems as well.
 There is a default model for custom Totem Tops, but if you have a custom-made model you want to use, the API's got you covered.
 
@@ -16,7 +16,7 @@ if (AssetBundleHelper.TryGet("pathToAssetBundle", "nameOfPrefabInAssetBundle", o
 }
 ```
 
-## "I don't have an icon to show on my totem top!"
+## "I Don't Have an Icon to Show on My Totem Top!"
 You will need a new class for your totem top so it doesn't look for an icon to populate from a tribe.   
 
 ```csharp

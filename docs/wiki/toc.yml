@@ -11,6 +11,9 @@ items:
     href: custom_costs.md
   - name: Talking Cards
     href: talking_cards.md
+    items:
+    - name: Dialouge Events
+      href: dialouge_events.md
   - name: Custom Pelts
     href: pelts.md
 - name: Abilities
@@ -18,25 +21,32 @@ items:
   items:
   - name: Custom Triggers
     href: triggers.md
+  - name: Additional Functionality for Activated Abilities
+    href: activated_abilities.md
   - name: Custom Sniper Logic
     href: sniper.md
   - name: DamageShieldBehaviour
     href: shield.md
   - name: Slot Modifications
     href: slots.md
-  - name: Trigger Order
+  - name: Triggers and Order of Operations
     href: triggers_priority.md
-- name: Custom Properties
+- name: Extended Properties
   href: custom_properties.md
 - name: Ascension (Kaycee's Mod)
   href: ascension.md
 - name: Maps and Encounters
   href: map.md
+  items:
+  - name: Adding Map Nodes
+    href: nodes.md
 - name: Opponents
-  href: opponent.md
+  href: opponents.md
+- name: Boss Masks
+  href: boss_masks.md
 - name: Totems
   href: totems.md
-- name: Items
+- name: Custom Items
   href: items.md
 - name: The Rulebook
   href: rulebook.md
@@ -49,7 +59,7 @@ items:
   href: asset_bundle.md
 - name: Sound
   href: sound.md
-- name: Localisation
+- name: Localization
   href: localisation.md
 - name: Other Features
   href: other_features.md

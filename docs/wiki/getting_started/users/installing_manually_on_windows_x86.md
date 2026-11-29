@@ -27,4 +27,6 @@
     ```
 10. Run the game once more and everything should be correct and working.
 
-___
+If you have any issues with Manual head over to the discord for this game:
+
+* **Inscryption Modding Discord:** [Here](https://discord.gg/ZQPvfKEpwM)

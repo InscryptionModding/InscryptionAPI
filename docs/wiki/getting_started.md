@@ -119,7 +119,7 @@ Via File
 
 </details>
 
-Now that we have this setup change the package source to  `All`. Also ensure `Prerelease` is ticked on.
+Now that we have this setup change the package source to `All`. Also ensure `Prerelease` is ticked on.
 
 Next up, press `Browse` in the menu. Search up the following packages in the table below, than install the version specified to the solution, also ensure the source matches.
 
