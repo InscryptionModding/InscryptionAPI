@@ -191,6 +191,16 @@ public static class Part2CardCostRender
         return costTextures;
     }
 
+    /// <summary>
+    /// This function handles getting the cost texture for the given card from the specified cost amounts that are passed into it.
+    /// </summary>
+    /// <param name="cardInfo">The <see cref="CardInfo"/> representing the Card.</param>
+    /// <param name="playableCard">The <see cref="PlayableCard"/> representing the Playable Version of the Card.</param>
+    /// <param name="bloodCost">The amount of blood by which the card costs.</param>
+    /// <param name="bonesCost">The amount of bones by which the card costs.</param>
+    /// <param name="energyCost">The amount of energy by which the card costs.</param>
+    /// <param name="gemsCost">The Types of Gem's the card costs.</param>
+    /// <returns>A List of <see cref="Texture2D"/> representing the Cost Textures for the card.</returns>
     public static List<Texture2D> CostTextures(CardInfo cardInfo, PlayableCard playableCard, int bloodCost, int bonesCost, int energyCost, List<GemType> gemsCost)
     {
         List<Texture2D> costTextures = new();
@@ -248,6 +258,12 @@ public static class Part2CardCostRender
         return costTextures;
     }
 
+    /// <summary>
+    /// A helper function that combines the cost icon and the cost amount into an <see cref="Texture2D"/>.
+    /// </summary>
+    /// <param name="cardCost">The amount of the cost.</param>
+    /// <param name="artCost">The icon of the cost.</param>
+    /// <returns>A combined <see cref="Texture2D"/> of the cost icon and assoicated cost amount.</returns>
     public static Texture2D CombineIconAndCount(int cardCost, Texture2D artCost)
     {
         //string key = 
@@ -284,6 +300,11 @@ public static class Part2CardCostRender
         return baseTexture;
     }
 
+    /// <summary>
+    /// This function handles getting the Vanilla Mox Textures as a List of <see cref="Texture2D"/>
+    /// </summary>
+    /// <param name="gemsCost">The List <see cref="GemType"/> in which to use for getting the Textures.</param>
+    /// <returns>A List <see cref="Texture2D"/> of the passed list of gems in vanilla ordering, using the base game's textures.</returns>
     public static List<Texture2D> GetVanillaMoxTextures(List<GemType> gemsCost) // vanilla order is OGB
     {
         List<Texture2D> gemTextures = new();
@@ -339,6 +360,11 @@ public static class Part2CardCostRender
         return gemTextures;
     }
 
+    /// <summary>
+    /// This function handles getting the Modded  Mox Textures as a List of <see cref="Texture2D"/>
+    /// </summary>
+    /// <param name="gemsCost">The List <see cref="GemType"/> in which to use for getting the Textures.</param>
+    /// <returns>A List <see cref="Texture2D"/> of the passed list of gems in vanilla ordering, using the our mox textures.</returns>
     public static List<Texture2D> GetMoxTextures(List<GemType> gemsCost) // vanilla order is OGB
     {
         List<Texture2D> gemCost = new();

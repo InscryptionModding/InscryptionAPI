@@ -358,7 +358,14 @@ public static class StackAbilityIcons
     {
         return RenderPixelAbilityStacks(__instance, abilities, card);
     }
-
+    
+    /// <summary>
+    /// The publicized function used to patch <see cref="GBC.PixelCardAbilityIcons.DisplayAbilities(System.Collections.Generic.List&lt;DiskCardGame.Ability&gt;, DiskCardGame.PlayableCard)"/>.
+    /// </summary>
+    /// <param name="__instance">The Instance of the <see cref="PixelCardAbilityIcons"/> class.</param>
+    /// <param name="abilities">The List of <see cref="Ability"/> we want to render.</param>
+    /// <param name="card">The <see cref="PlayableCard"/> to apply the stacked abilities to.</param>
+    /// <returns>False to return our custom patch logic.</returns>
     public static bool RenderPixelAbilityStacks(PixelCardAbilityIcons __instance, List<Ability> abilities, PlayableCard card)
     {
         List<GameObject> abilityIconGroups = __instance.abilityIconGroups;
@@ -448,6 +455,7 @@ public static class StackAbilityIcons
 
         return false;
     }
+    
     private static void AddStackCount(SpriteRenderer abilityRenderer, Ability ability, int count)
     {
         // And now my custom code to add the ability counter if we need to
@@ -483,6 +491,7 @@ public static class StackAbilityIcons
             PatchPlugin.Logger.LogDebug($"countTransform [{count - 1}]");
         }
     }
+    
     private static Sprite OverridePixelSprite(AbilityInfo abilityInfo, CardInfo cardInfo, PlayableCard card)
     {
         // countdown numbers for evolve and transformer
