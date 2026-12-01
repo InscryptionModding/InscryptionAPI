@@ -10,7 +10,7 @@ If you want to add your own translations to Inscryption you can use the API's lo
 LocalizationManager.Translate("MyModGUID", null, "Hello", "안녕하세요", Language.Korean);
 ```
 
-# Default Languages
+## Default Languages
 
 The default supported languages are listed in the table below.
 
