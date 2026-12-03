@@ -4,6 +4,7 @@ using InscryptionAPI.Guid;
 using InscryptionAPI.Helpers;
 using System.Collections.ObjectModel;
 using System.Reflection;
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace InscryptionAPI.Card;
@@ -28,6 +29,10 @@ public static class TribeManager
         /// The name of this tribe.
         /// </summary>
         public string name;
+        /// <summary>
+        /// The display version of the Tribe Name for use by other mods.
+        /// </summary>
+        public string displayedName;
         /// <summary>
         /// The unique ID for this tribe.
         /// </summary>
@@ -64,11 +69,12 @@ public static class TribeManager
     /// </summary>
     /// <param name="guid">The guid of the mod adding the tribe.</param>
     /// <param name="name">The name of the tribe.</param>
+    /// <param name="displayedName">The display name of the tribe for use by other mods, if not present <c>name</c> will be used.</param>
     /// <param name="tribeIcon">The tribal icon that will appear as a watermark on all cards belonging to this tribe.</param>
     /// <param name="appearInTribeChoices">Indicates if the card should appear in tribal choice nodes.</param>
     /// <param name="choiceCardbackTexture">The card back texture to display if the card appears in tribal choice nodes. If no texture is provided, a placeholder will be generated from the tribal icon.</param>
     /// <returns>The unique identifier for the new tribe.</returns>
-    public static Tribe Add(string guid, string name, Texture2D tribeIcon = null, bool appearInTribeChoices = false, Texture2D choiceCardbackTexture = null)
+    public static Tribe Add(string guid, string name, string displayedName = "", Texture2D tribeIcon = null, bool appearInTribeChoices = false, Texture2D choiceCardbackTexture = null)
     {
         Tribe tribe = GuidManager.GetEnumValue<Tribe>(guid, name);
         Texture2D cardbackTexture = choiceCardbackTexture ?? (appearInTribeChoices ? MakePlaceholderCardback(tribeIcon) : null);
@@ -83,6 +89,7 @@ public static class TribeManager
         };
         tribes.Add(info);
         tribeTypes.Add(tribe);
+        displayedName = (displayedName.IsNullOrWhitespace() ? name : displayedName);
         return tribe;
     }
 
@@ -91,13 +98,14 @@ public static class TribeManager
     /// </summary>
     /// <param name="guid">The guid of the mod adding the tribe.</param>
     /// <param name="name">The name of the tribe.</param>
+    /// <param name="displayedName">The display name of the tribe for use by other mods, if not present <c>name</c> will be used.</param>
     /// <param name="pathToTribeIcon">Path to the tribal icon that will appear as a watermark on all cards belonging to this tribe.</param>
     /// <param name="appearInTribeChoices">Indicates if the card should appear in tribal choice nodes.</param>
     /// <param name="pathToChoiceCardBackTexture">Path to the card back texture to display if the card should appear in tribal choice nodes.</param>
     /// <returns>The unique identifier for the new tribe.</returns>
-    public static Tribe Add(string guid, string name, string pathToTribeIcon = null, bool appearInTribeChoices = false, string pathToChoiceCardBackTexture = null) {
+    public static Tribe Add(string guid, string name, string displayedName = "", string pathToTribeIcon = null, bool appearInTribeChoices = false, string pathToChoiceCardBackTexture = null) {
         // Reason for 'is not null' is because if we pass 'null' to GetImageAsTexture, It will throw an exception.
-        return Add(guid, name, pathToTribeIcon is not null ? TextureHelper.GetImageAsTexture(pathToTribeIcon) : null, appearInTribeChoices, pathToChoiceCardBackTexture is not null ? TextureHelper.GetImageAsTexture(pathToChoiceCardBackTexture) : null);
+        return Add(guid, name, displayedName, pathToTribeIcon is not null ? TextureHelper.GetImageAsTexture(pathToTribeIcon) : null, appearInTribeChoices, pathToChoiceCardBackTexture is not null ? TextureHelper.GetImageAsTexture(pathToChoiceCardBackTexture) : null);
     }
 
     /// <summary>
