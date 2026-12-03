@@ -34,6 +34,10 @@ public static class TribeManager
         /// </summary>
         public string displayedName;
         /// <summary>
+        /// The description of the Tribe for use by other mods.
+        /// </summary>
+        public string description;        
+        /// <summary>
         /// The unique ID for this tribe.
         /// </summary>
         public Tribe tribe;
@@ -70,11 +74,12 @@ public static class TribeManager
     /// <param name="guid">The guid of the mod adding the tribe.</param>
     /// <param name="name">The name of the tribe.</param>
     /// <param name="displayedName">The display name of the tribe for use by other mods, if not present <c>name</c> will be used.</param>
+    /// <param name="description">The description of the tribe for use by other mods, if not present it will be left as an empty string.</param>
     /// <param name="tribeIcon">The tribal icon that will appear as a watermark on all cards belonging to this tribe.</param>
     /// <param name="appearInTribeChoices">Indicates if the card should appear in tribal choice nodes.</param>
     /// <param name="choiceCardbackTexture">The card back texture to display if the card appears in tribal choice nodes. If no texture is provided, a placeholder will be generated from the tribal icon.</param>
     /// <returns>The unique identifier for the new tribe.</returns>
-    public static Tribe Add(string guid, string name, string displayedName = "", Texture2D tribeIcon = null, bool appearInTribeChoices = false, Texture2D choiceCardbackTexture = null)
+    public static Tribe Add(string guid, string name, string displayedName = "", string description = "", Texture2D tribeIcon = null, bool appearInTribeChoices = false, Texture2D choiceCardbackTexture = null)
     {
         Tribe tribe = GuidManager.GetEnumValue<Tribe>(guid, name);
         Texture2D cardbackTexture = choiceCardbackTexture ?? (appearInTribeChoices ? MakePlaceholderCardback(tribeIcon) : null);
@@ -83,6 +88,7 @@ public static class TribeManager
             guid = guid,
             name = name,
             displayedName = (displayedName.IsNullOrWhitespace() ? name : displayedName),
+            description = description,
             tribe = tribe,
             icon = tribeIcon?.ConvertTexture(),
             cardback = cardbackTexture,
@@ -99,13 +105,14 @@ public static class TribeManager
     /// <param name="guid">The guid of the mod adding the tribe.</param>
     /// <param name="name">The name of the tribe.</param>
     /// <param name="displayedName">The display name of the tribe for use by other mods, if not present <c>name</c> will be used.</param>
+    /// <param name="description">The description of the tribe for use by other mods, if not present it will be left as an empty string.</param>
     /// <param name="pathToTribeIcon">Path to the tribal icon that will appear as a watermark on all cards belonging to this tribe.</param>
     /// <param name="appearInTribeChoices">Indicates if the card should appear in tribal choice nodes.</param>
     /// <param name="pathToChoiceCardBackTexture">Path to the card back texture to display if the card should appear in tribal choice nodes.</param>
     /// <returns>The unique identifier for the new tribe.</returns>
-    public static Tribe Add(string guid, string name, string displayedName = "", string pathToTribeIcon = null, bool appearInTribeChoices = false, string pathToChoiceCardBackTexture = null) {
+    public static Tribe Add(string guid, string name, string displayedName = "", string description = "", string pathToTribeIcon = null, bool appearInTribeChoices = false, string pathToChoiceCardBackTexture = null) {
         // Reason for 'is not null' is because if we pass 'null' to GetImageAsTexture, It will throw an exception.
-        return Add(guid, name, displayedName, pathToTribeIcon is not null ? TextureHelper.GetImageAsTexture(pathToTribeIcon) : null, appearInTribeChoices, pathToChoiceCardBackTexture is not null ? TextureHelper.GetImageAsTexture(pathToChoiceCardBackTexture) : null);
+        return Add(guid, name, displayedName, description, pathToTribeIcon is not null ? TextureHelper.GetImageAsTexture(pathToTribeIcon) : null, appearInTribeChoices, pathToChoiceCardBackTexture is not null ? TextureHelper.GetImageAsTexture(pathToChoiceCardBackTexture) : null);
     }
 
     /// <summary>
