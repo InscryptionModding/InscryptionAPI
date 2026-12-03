@@ -82,6 +82,7 @@ public static class TribeManager
         {
             guid = guid,
             name = name,
+            displayedName = (displayedName.IsNullOrWhitespace() ? name : displayedName),
             tribe = tribe,
             icon = tribeIcon?.ConvertTexture(),
             cardback = cardbackTexture,
@@ -89,7 +90,6 @@ public static class TribeManager
         };
         tribes.Add(info);
         tribeTypes.Add(tribe);
-        displayedName = (displayedName.IsNullOrWhitespace() ? name : displayedName);
         return tribe;
     }
 
