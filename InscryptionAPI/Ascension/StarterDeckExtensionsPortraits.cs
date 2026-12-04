@@ -21,7 +21,7 @@ public static partial class StarterDeckExtensions
         }
         catch (FileNotFoundException fnfe)
         {
-            throw new ArgumentException($"Image file not found for card \"{info.name}\"!", fnfe);
+            throw new ArgumentException($"Image file not found for starter deck \"{info.name}\"!", fnfe);
         }
     }
 
@@ -29,26 +29,26 @@ public static partial class StarterDeckExtensions
     /// Sets the icon texture for the starter deck.
     /// </summary>
     /// <param name="info"><see cref="StarterDeckInfo"/> to access.</param>
-    /// <param name="portrait">The texture containing the emission.</param>
+    /// <param name="portrait">The texture containing the icon.</param>
     /// <param name="filterMode">The filter mode for the texture, or null if no change.</param>
     /// <returns>The same <see cref="StarterDeckInfo"/> so a chain can continue.</returns>
     public static StarterDeckInfo SetIconTexture(this StarterDeckInfo info, Texture2D portrait, FilterMode? filterMode = null)
     {
-        return info.SetIconTexture(GetPortrait(portrait, TextureHelper.SpriteType.CardPortrait, filterMode));
+        return info.SetIconTexture(GetStarterDeckTexture(portrait, TextureHelper.SpriteType.CardPortrait, filterMode));
     }
 
     /// <summary>
     /// Sets the icon texture for the starter deck.
     /// </summary>
     /// <param name="info"><see cref="StarterDeckInfo"/> to access.</param>
-    /// <param name="sprite">The sprite containing the emission.</param>
+    /// <param name="sprite">The sprite containing the icon.</param>
     /// <returns>The same <see cref="StarterDeckInfo"/> so a chain can continue.</returns>
     public static StarterDeckInfo SetIconTexture(this StarterDeckInfo info, Sprite sprite)
     {
-        if (info.iconSprite == null)
-            throw new InvalidOperationException($"Cannot set emissive portrait before setting normal portrait!");
+        info.iconSprite = sprite;
 
-        info.iconSprite.RegisterEmissionForSprite(sprite);
+        if (!string.IsNullOrEmpty(info.name))
+            info.iconSprite.name = info.name + "_icon";
 
         return info;
     }

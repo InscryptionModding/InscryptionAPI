@@ -10,6 +10,44 @@ using UnityEngine;
 namespace InscryptionAPI.Card;
 
 /// <summary>
+/// A utility class that holds all of the required information about a tribe in order to be able to use it in-game.
+/// </summary>
+public class TribeInfo {
+    /// <summary>
+    /// The guid of the mod that added this ability.
+    /// </summary>
+    public string guid;
+    /// <summary>
+    /// The name of this tribe.
+    /// </summary>
+    public string name;
+    /// <summary>
+    /// The display version of the Tribe Name for use by other mods.
+    /// </summary>
+    public string displayedName;
+    /// <summary>
+    /// The description of the Tribe for use by other mods.
+    /// </summary>
+    public string description;        
+    /// <summary>
+    /// The unique ID for this tribe.
+    /// </summary>
+    public Tribe tribe;
+    /// <summary>
+    /// The Sprite displayed on cards of this tribe.
+    /// </summary>
+    public Sprite icon;
+    /// <summary>
+    /// Whether or not this tribe can appear in tribe card choice nodes.
+    /// </summary>
+    public bool tribeChoice;
+    /// <summary>
+    /// The cardback texture displayed when this tribe appears in tribe card choice nodes. If null, the API will create one using the icon.
+    /// </summary>
+    public Texture2D cardback;
+}
+
+/// <summary>
 /// This class handles the addition of new tribes into the game
 /// </summary>
 /// <remarks>This manager can currently handle watermarking cards with tribes and having 
@@ -17,44 +55,6 @@ namespace InscryptionAPI.Card;
 [HarmonyPatch]
 public static class TribeManager
 {
-    /// <summary>
-    /// A utility class that holds all of the required information about a tribe in order to be able to use it in-game.
-    /// </summary>
-    public class TribeInfo {
-        /// <summary>
-        /// The guid of the mod that added this ability.
-        /// </summary>
-        public string guid;
-        /// <summary>
-        /// The name of this tribe.
-        /// </summary>
-        public string name;
-        /// <summary>
-        /// The display version of the Tribe Name for use by other mods.
-        /// </summary>
-        public string displayedName;
-        /// <summary>
-        /// The description of the Tribe for use by other mods.
-        /// </summary>
-        public string description;        
-        /// <summary>
-        /// The unique ID for this tribe.
-        /// </summary>
-        public Tribe tribe;
-        /// <summary>
-        /// The Sprite displayed on cards of this tribe.
-        /// </summary>
-        public Sprite icon;
-        /// <summary>
-        /// Whether or not this tribe can appear in tribe card choice nodes.
-        /// </summary>
-        public bool tribeChoice;
-        /// <summary>
-        /// The cardback texture displayed when this tribe appears in tribe card choice nodes. If null, the API will create one using the icon.
-        /// </summary>
-        public Texture2D cardback;
-    }
-
     private static readonly List<TribeInfo> tribes = new();
     private static readonly List<Tribe> tribeTypes = new();
     /// <summary>
