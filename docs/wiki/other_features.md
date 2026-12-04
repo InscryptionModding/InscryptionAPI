@@ -1,4 +1,4 @@
-## Other Features
+# Other Features
 Listed here are various miscellaneous features that the API adds that aren't covered in other articles, or aren't covered in much detail.
 
 ## Negative and Self-Damage
