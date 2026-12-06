@@ -59,7 +59,7 @@ The API changes how `DeathShield` (aka Nano Armour/Armoured) functions, with the
 
 ___
 
-### Sigil Disabler and Enabler
+## Sigil Disabler and Enabler
 The API Offers a Sigil Enabler and Disabler. Why? To ensure sigils show up when they are used in game, and not when they are unused. By default, both modes are enabled but they can both be disabled as well. If you need to change the associated configs to either disable the functionality or add your sigils to the exclusions/inclusions by force here's how.
 
 1. Configuration
@@ -83,6 +83,8 @@ With `InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass` we offer the 
 | `AbilitiesToExcludeByForce` | Abilities Marked to be forcefully Excluded regardless of Configuration.                      | `new List<Ability>()` |
 |    `EnableSigilDisabler`    | A Boolean allowing Mod Makers to force Sigil Disabling Off/On irregardless of Configuration. |                `true` |
 |    `EnableSigilEnabler`     | A Boolean allowing Mod Makers to force Sigil Enabling Off/On irregardless of Configuration.  |                `true` |
+
+___
 
 ## Extra Alternate Portraits
 
