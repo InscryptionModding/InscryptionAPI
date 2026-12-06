@@ -142,6 +142,9 @@ Fixes the OverrideAbilityIcon method to work in Act 2.
 ### Temporary Mod Fixes by WhistleWind
 Fixes issues related to using temporary mods in Act 2 or to add custom decals
 
+### Sigil Disabler and Enabler Fork by Chaosyr, Original [Sigil Hider](https://github.com/Pet-Slime/sigilReplacer/blob/master/SigilHider.cs) by Void Slime
+Makes the game force Sigil's that are unused to be disabled within the relevant part of the game. Also, makes the game force Sigil's that are used to be enabled within the relevant part of the game. The Original Version is Licensed Under: [MPL 2.0 License](https://thunderstore.io/c/inscryption/p/The_Unwanted_but_Useful_Libraries/Unused_Sigils_Disabler_by_Void_Slime/), this link will direct you to the `Unused Sigils Disabler by Void Slime` Fork, which bears the full License Text in its README. This was integrated as a rewrite of the Fork in which was made with Permission of Void Slime, the Rewrite seen in the Community Patch was written by Chaosyr.
+
 ___
 
 ## Using the API
@@ -151,9 +154,6 @@ Inscryption API 2.0 tries to have you use the original game's objects as much as
 The API does provide a number of helper methods to make this process simpler for you.
 
 For more information, please check out the wiki: [Here](https://inscryptionmodding.github.io/InscryptionAPI/wiki/), and if you need any help with anything related to the API send a message over in [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm).
-
-### Sigil Disabler and Enabler Fork by Chaosyr, Original [Sigil Hider](https://github.com/Pet-Slime/sigilReplacer/blob/master/SigilHider.cs) by Void Slime
-Makes the game force Sigil's that are unused to be disabled within the relevant part of the game. Also, makes the game force Sigil's that are used to be enabled within the relevant part of the game. The Original Version is Licensed Under: [MPL 2.0 License](https://thunderstore.io/c/inscryption/p/The_Unwanted_but_Useful_Libraries/Unused_Sigils_Disabler_by_Void_Slime/), this link will direct you to the `Unused Sigils Disabler by Void Slime` Fork, which bears the full License Text in its README. This was integrated as a rewrite of the Fork in which was made with Permission of Void Slime, the Rewrite seen in the Community Patch was written by Chaosyr.
 
 ___
 
