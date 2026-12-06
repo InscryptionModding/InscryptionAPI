@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace InscryptionAPI.Card;
 
+/// <summary>
+/// Extension Methods related to Tribes.
+/// </summary>
 public static partial class TribeExtensions
 {
     #region tribeIcon

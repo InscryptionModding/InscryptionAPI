@@ -45,13 +45,27 @@ public static class StarterDeckManager {
     internal static readonly ObservableCollection<FullStarterDeck> NewDecks = new();
 
     /// <summary>
-    /// The current processed list of all starter decks in the game, including vanilla and mod-added starter decks.
+    /// Legacy representation of all processed starter decks.
     /// </summary>
-    public static List<FullStarterDeck> AllDecks { get; private set; } = BaseGameDecks.ToList();
+    [Obsolete("Use AllStarterDecks instead.")]
+    public static List<FullStarterDeck> AllDecks = BaseGameDecks.ToList();
+
     /// <summary>
-    /// The current processed list of all <see cref="StarterDeckInfo"/> objects in the game, including vanilla and mod-added starter decks.
+    /// Legacy representation of all processed starter deck information.
     /// </summary>
-    public static List<StarterDeckInfo> AllDeckInfos { get; private set; } = BaseGameDecks.Select(fsd => fsd.Info).ToList();
+    [Obsolete("Use AllStarterDeckInfos instead.")]
+    public static List<StarterDeckInfo> AllDeckInfos = BaseGameDecks.Select(fsd => fsd.Info).ToList();
+
+    /// <summary>
+    /// The current processed list of all starter decks in the game,
+    /// including vanilla and mod-added starter decks.
+    /// </summary>
+    public static List<FullStarterDeck> AllStarterDecks { get => AllDecks; private set => AllDecks = value; }
+
+    /// <summary>
+    /// The current processed list of all starter deck information.
+    /// </summary>
+    public static List<StarterDeckInfo> AllStarterDeckInfos { get => AllDeckInfos; private set => AllDeckInfos = value; }
 
     private static List<FullStarterDeck> GetBaseGameDecks()
     {

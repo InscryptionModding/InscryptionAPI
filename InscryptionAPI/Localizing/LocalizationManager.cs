@@ -96,15 +96,30 @@ public static partial class LocalizationManager {
     /// <summary>
     /// All processed languages, including vanilla and mod-added.
     /// </summary>
-    public static List<CustomLanguage> AllLanguages => new();
+    [Obsolete("Use RegisteredLanguages instead.")]
+    public static List<CustomLanguage> AllLanguages = new();
     /// <summary>
     /// All processed mod-added languages.
     /// </summary>
-    public static List<CustomLanguage> NewLanguages => new();
+    [Obsolete("Use RegisteredCustomLanguages instead.")]
+    public static List<CustomLanguage> NewLanguages = new();
     /// <summary>
     /// All processed mod-added translations.
     /// </summary>
-    public static List<CustomTranslation> CustomTranslations => new();
+    [Obsolete("Use RegisteredCustomTranslations instead.")]
+    public static List<CustomTranslation> CustomTranslations = new();
+    /// <summary>
+    /// All processed languages, including vanilla and mod-added.
+    /// </summary>
+    public static List<CustomLanguage> RegisteredLanguages { get => AllLanguages; private set => AllLanguages = value; }
+    /// <summary>
+    /// All processed mod-added languages.
+    /// </summary>
+    public static List<CustomLanguage> RegisteredCustomLanguages { get => NewLanguages; private set => NewLanguages = value; }
+    /// <summary>
+    /// All processed mod-added translations.
+    /// </summary>
+    public static List<CustomTranslation> RegisteredCustomTranslations { get => CustomTranslations; private set => CustomTranslations = value; }
     /// <summary>
     /// A hook for modders to add custom code to modify a language dynamically.
     /// </summary>

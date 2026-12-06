@@ -523,6 +523,11 @@ public static class StackAbilityIcons
         return abilityInfo.pixelIcon;
     }
 
+    /// <summary>
+    /// Modies the GBC Stack's Description to be the Stack Description passed in.
+    /// </summary>
+    /// <param name="input">The Stack Description to apply.</param>
+    /// <returns>The Stack Description formatted.</returns>
     public static string StackDescription(string input)
     {
         string[] lines = input.Split('\n');

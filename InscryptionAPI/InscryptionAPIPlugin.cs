@@ -184,6 +184,10 @@ public class InscryptionAPIPlugin : BaseUnityPlugin
     private void Awake()
     {
         APIAssembly ??= typeof(InscryptionAPIPlugin).Assembly;
+        if (!TomlTypeConverter.CanConvert(typeof(List<string>)))
+        {
+            TomlTypeConverter.AddConverter(typeof(List<string>), new BepInEx.Configuration.TypeConverter { ConvertToString = (value, type) => string.Join(", ", (List<string>)value), ConvertToObject = (value, type) => value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).Where(x => !string.IsNullOrWhiteSpace(x)).ToList() });
+        }
         configCustomTotemTopModelSelection = Config.Bind("Totems", "Top Types", TotemManager.TotemTopState.CustomTribes, "If Vanilla, don't change totem tops; if CustomTribes, added custom tribes will use custom totem tops; if AllTribes then all totem tops will use a custom top.");
         configCustomItemModelSelection = Config.Bind("Items", "Types", ConsumableItemManager.ConsumableState.Custom, "If Vanilla, only vanilla items will be used; if Custom, added custom items will use custom models; if All then all items will use a custom model.");
         configOverrideArrows = Config.Bind("Menus", "Override Arrows", false, "When true, forces the challenge screen arrows to appear at the top of the screen instead of the sides.");

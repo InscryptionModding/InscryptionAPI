@@ -132,10 +132,10 @@ public static class AbilityExtensions
     }
 
     /// <summary>
-    /// Adds one or more metacategories to the ability. Duplicate categories will not be added.
+    /// Adds one or more <see cref="AbilityMetaCategory"/> to the ability. Duplicate categories will not be added.
     /// </summary>
     /// <param name="info">The instance of <see cref="AbilityInfo"/>.</param>
-    /// <param name="categories">The metacategories to add.</param>
+    /// <param name="categories">The <see cref="AbilityMetaCategory"/> to add.</param>
     /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
     public static AbilityInfo AddMetaCategories(this AbilityInfo info, params AbilityMetaCategory[] categories)
     {
@@ -143,6 +143,103 @@ public static class AbilityExtensions
         foreach (var app in categories)
             if (!info.metaCategories.Contains(app))
                 info.metaCategories.Add(app);
+        return info;
+    }
+    
+    /// <summary>
+    /// Adds one or more <see cref="AbilityMetaCategory"/> to the ability. Duplicate categories will not be added.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="AbilityInfo"/>.</param>
+    /// <param name="metaCategories">The <see cref="AbilityMetaCategory"/> to add.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo SetMetaCategories(this AbilityInfo info, List<AbilityMetaCategory> metaCategories)
+    {
+        info.metaCategories = metaCategories;
+        return info;
+    }
+    
+    /// <summary>
+    /// Adds one or more <see cref="AbilityMetaCategory"/> to the ability. Duplicate categories will not be added.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="metaCategories">The <see cref="AbilityMetaCategory"/> to add.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetMetaCategories(this FullAbility info, List<AbilityMetaCategory> metaCategories)
+    {
+        info.Info.metaCategories = metaCategories;
+        return info;
+    }
+    
+    /// <summary>
+    /// Adds one or more <see cref="AbilityMetaCategory"/> to the ability. Duplicate categories will not be added.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="AbilityInfo"/>.</param>
+    /// <param name="metaCategories">The <see cref="AbilityMetaCategory"/> to add.</param>
+    /// <param name="originalMetaCategories">The original <see cref="AbilityMetaCategory"/> List prior to it being cleared.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo SetMetaCategories(this AbilityInfo info, List<AbilityMetaCategory> metaCategories, out List<AbilityMetaCategory> originalMetaCategories)
+    {
+        originalMetaCategories = info.metaCategories;
+        info.metaCategories = metaCategories;
+        return info;
+    }
+    
+    /// <summary>
+    /// Adds one or more <see cref="AbilityMetaCategory"/> to the ability. Duplicate categories will not be added.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="metaCategories">The <see cref="AbilityMetaCategory"/> to add.</param>
+    /// <param name="originalMetaCategories">The original <see cref="AbilityMetaCategory"/> List prior to it being cleared.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetMetaCategories(this FullAbility info, List<AbilityMetaCategory> metaCategories, out List<AbilityMetaCategory> originalMetaCategories)
+    {
+        originalMetaCategories = info.Info.metaCategories;
+        info.Info.metaCategories = metaCategories;
+        return info;
+    }
+    
+    /// <summary>
+    /// Clears out all of the <see cref="AbilityInfo"/>'s <see cref="AbilityMetaCategory"/> List and returns it as a List.
+    /// </summary>
+    /// <param name="info">The <see cref="AbilityInfo"/> you want to modify.</param>
+    /// <param name="metaCategories">The original <see cref="AbilityMetaCategory"/> List prior to it being cleared.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo ClearMetaCategories(this AbilityInfo info, out List<AbilityMetaCategory> metaCategories)
+    {
+        metaCategories = info.metaCategories.Distinct().ToList();
+        info.metaCategories.Clear();
+        return info;
+    }
+    /// <summary>
+    /// Clears out all of the <see cref="FullAbility"/>'s <see cref="AbilityMetaCategory"/> List and returns it as a List.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAbility"/> you want to modify.</param>
+    /// <param name="metaCategories">The original <see cref="AbilityMetaCategory"/> List prior to it being cleared.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility ClearMetaCategories(this FullAbility info, out List<AbilityMetaCategory> metaCategories)
+    {
+        metaCategories = info.Info.metaCategories.Distinct().ToList();
+        info.Info.metaCategories.Clear();
+        return info;
+    }
+    /// <summary>
+    /// Clears out all of the <see cref="AbilityInfo"/>'s <see cref="AbilityMetaCategory"/> List and returns it as a List.
+    /// </summary>
+    /// <param name="info">The <see cref="AbilityInfo"/> you want to modify.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo ClearMetaCategories(this AbilityInfo info)
+    {
+        info.metaCategories.Clear();
+        return info;
+    }
+    /// <summary>
+    /// Clears out all of the <see cref="FullAbility"/>'s <see cref="AbilityMetaCategory"/> List and returns it as a List.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAbility"/> you want to modify.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility ClearMetaCategories(this FullAbility info)
+    {
+        info.Info.metaCategories.Clear();
         return info;
     }
 
@@ -252,6 +349,33 @@ public static class AbilityExtensions
         return fullAbility;
     }
     /// <summary>
+    /// Sets the power level of the ability, used in some game logic like determining the opponent totem's ability.
+    /// Vanilla power levels range from -3 to 5, and values above or below are ignored in most cases.
+    /// </summary>
+    /// <param name="abilityInfo">The instance of <see cref="AbilityInfo"/>.</param>
+    /// <param name="powerLevel">The ability's power level. Should be equal to or between -3 and 5.</param>
+    /// <param name="originalPowerLevel">The original power level prior to modification.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo SetPowerlevel(this AbilityInfo abilityInfo, int powerLevel, out int originalPowerLevel)
+    {
+        originalPowerLevel = abilityInfo.powerLevel;
+        abilityInfo.powerLevel = powerLevel;
+        return abilityInfo;
+    }
+    /// <summary>
+    /// Sets the power level of the ability, used in some game logic like determining the opponent totem's ability.
+    /// Vanilla power levels range from -3 to 5, and values above or below are ignored in most cases.
+    /// </summary>
+    /// <param name="fullAbility">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="powerLevel">The ability's power level. Should be equal to or between -3 and 5.</param>
+    /// <param name="originalPowerLevel">The original power level prior to modification.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetPowerlevel(this FullAbility fullAbility, int powerLevel, out int originalPowerLevel) {
+        originalPowerLevel = fullAbility.Info.powerLevel;
+        fullAbility.Info.powerLevel = powerLevel;
+        return fullAbility;
+    }
+    /// <summary>
     /// Sets the rulebook description for this ability.
     /// </summary>
     /// <param name="abilityInfo">The <see cref="AbilityInfo"/> to access.</param>
@@ -356,6 +480,31 @@ public static class AbilityExtensions
     /// <param name="opponentUsable">If the ability is usable by the opponent.</param>
     /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
     public static FullAbility SetOpponentUsable(this FullAbility fullAbility, bool opponentUsable = true) {
+        fullAbility.Info.opponentUsable = opponentUsable;
+        return fullAbility;
+    }
+    /// <summary>
+    /// Sets whether or not the ability can be used by the opponent.
+    /// </summary>
+    /// <param name="abilityInfo">The instance of <see cref="AbilityInfo"/>.</param>
+    /// <param name="originalOpponentUsable">The original value of OpponentUsable.</param>
+    /// <param name="opponentUsable">If the ability is usable by the opponent.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo SetOpponentUsable(this AbilityInfo abilityInfo, out bool originalOpponentUsable, bool opponentUsable = true)
+    {
+        originalOpponentUsable = abilityInfo.opponentUsable;
+        abilityInfo.opponentUsable = opponentUsable;
+        return abilityInfo;
+    }
+    /// <summary>
+    /// Sets whether or not the ability can be used by the opponent.
+    /// </summary>
+    /// <param name="fullAbility">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="originalOpponentUsable">The original value of OpponentUsable.</param>
+    /// <param name="opponentUsable">If the ability is usable by the opponent.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetOpponentUsable(this FullAbility fullAbility, out bool originalOpponentUsable, bool opponentUsable = true) {
+        originalOpponentUsable = fullAbility.Info.opponentUsable;
         fullAbility.Info.opponentUsable = opponentUsable;
         return fullAbility;
     }

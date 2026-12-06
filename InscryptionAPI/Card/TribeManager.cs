@@ -55,12 +55,25 @@ public class TribeInfo {
 [HarmonyPatch]
 public static class TribeManager
 {
+    /// <summary>
+    /// Legacy representation of <see cref="InscryptionAPI.Card.TribeInfo"/>.
+    /// </summary>
+    [Obsolete("Use InscryptionAPI.Card.TribeInfo instead.")]
+    public class TribeInfo : InscryptionAPI.Card.TribeInfo
+    {
+    }
+    
     private static readonly List<TribeInfo> tribes = new();
     private static readonly List<Tribe> tribeTypes = new();
     /// <summary>
     /// All modded TribeInfos added through the API.
     /// </summary>
+    [Obsolete("Use AllModdedTribes Instead.")]
     public static readonly ReadOnlyCollection<TribeInfo> NewTribes = new(tribes);
+    /// <summary>
+    /// All modded tribes added through the API.
+    /// </summary>
+    public static IReadOnlyList<InscryptionAPI.Card.TribeInfo> AllModdedTribes => NewTribes;
     /// <summary>
     /// All modded tribe IDs added through the API.
     /// </summary>
@@ -114,6 +127,33 @@ public static class TribeManager
         // Reason for 'is not null' is because if we pass 'null' to GetImageAsTexture, It will throw an exception.
         return Add(guid, name, displayedName, description, pathToTribeIcon is not null ? TextureHelper.GetImageAsTexture(pathToTribeIcon) : null, appearInTribeChoices, pathToChoiceCardBackTexture is not null ? TextureHelper.GetImageAsTexture(pathToChoiceCardBackTexture) : null);
     }
+    
+    /// <summary>
+    /// Adds a new tribe to the game.
+    /// </summary>
+    /// <param name="guid">The guid of the mod adding the tribe.</param>
+    /// <param name="name">The name of the tribe.</param>
+    /// <param name="tribeIcon">The tribal icon that will appear as a watermark on all cards belonging to this tribe.</param>
+    /// <param name="appearInTribeChoices">Indicates if the card should appear in tribal choice nodes.</param>
+    /// <param name="choiceCardbackTexture">The card back texture to display if the card appears in tribal choice nodes. If no texture is provided, a placeholder will be generated from the tribal icon.</param>
+    /// <returns>The unique identifier for the new tribe.</returns>
+    public static Tribe Add(string guid, string name, Texture2D tribeIcon = null, bool appearInTribeChoices = false, Texture2D choiceCardbackTexture = null)
+    {
+        return Add(guid, name, "", "", tribeIcon, appearInTribeChoices, choiceCardbackTexture);
+    }
+
+    /// <summary>
+    /// Adds a new tribe to the game
+    /// </summary>
+    /// <param name="guid">The guid of the mod adding the tribe.</param>
+    /// <param name="name">The name of the tribe.</param>
+    /// <param name="pathToTribeIcon">Path to the tribal icon that will appear as a watermark on all cards belonging to this tribe.</param>
+    /// <param name="appearInTribeChoices">Indicates if the card should appear in tribal choice nodes.</param>
+    /// <param name="pathToChoiceCardBackTexture">Path to the card back texture to display if the card should appear in tribal choice nodes.</param>
+    /// <returns>The unique identifier for the new tribe.</returns>
+    public static Tribe Add(string guid, string name, string pathToTribeIcon = null, bool appearInTribeChoices = false, string pathToChoiceCardBackTexture = null) {
+        return Add(guid, name, "", "", pathToTribeIcon, appearInTribeChoices, pathToChoiceCardBackTexture);
+    }
 
     /// <summary>
     /// Determines if the given <see cref="Tribe"/> was added by a mod.
@@ -127,7 +167,12 @@ public static class TribeManager
     /// </summary>
     /// <param name="tribe">Tribe to retrieve the <see cref="TribeInfo"/> of.</param>
     /// <remarks>Only custom tribes have an associated <see cref="TribeInfo"/>; returns null for vanilla tribes.</remarks>
+    [Obsolete("Use GetModdedTribeInfo Instead.")]
     public static TribeInfo GetCustomTribeInfo(Tribe tribe) => tribes.Find(x => x.tribe == tribe);
+    /// <summary>
+    /// Retrieves the <see cref="TribeInfo"/> object associated with the given <see cref="Tribe"/> enum value.
+    /// </summary>
+    public static InscryptionAPI.Card.TribeInfo GetModdedTribeInfo(Tribe tribe) => GetCustomTribeInfo(tribe);
 
     /// <summary>
     /// Returns the icon texture associated with the given <see cref="Tribe"/>.

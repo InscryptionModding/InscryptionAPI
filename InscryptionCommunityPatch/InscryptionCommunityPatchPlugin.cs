@@ -127,6 +127,22 @@ public class PatchPlugin : BaseUnityPlugin
     /// Configure whether the Community Patch should be in Testing Mode or not.
     /// </summary>
     internal static ConfigEntry<bool> configCommunityPatchTestingMode;
+    /// <summary>
+    /// Configure whether Sigil Disabler's functionality should be active.
+    /// </summary>
+    internal static ConfigEntry<bool> configEnableSigilDisabler;
+    /// <summary>
+    /// Configure whether Sigil Enabler's functionality should be active.
+    /// </summary>
+    internal static ConfigEntry<bool> configEnableSigilEnabler;
+    /// <summary>
+    /// Configure what sigils should NEVER be hidden.
+    /// </summary>
+    internal static ConfigEntry<List<string>> configNeverHideSigils;
+    /// <summary>
+    /// Configure what sigils should NEVER be shown.
+    /// </summary>
+    internal static ConfigEntry<List<string>> configNeverShowSigils;
     
     /// <summary>
     /// Our Community Patch's Internal Logger.
@@ -193,6 +209,10 @@ public class PatchPlugin : BaseUnityPlugin
         configEnforceUndeadCatToHaveARedEmission = Config.Bind("General", "Undead Cat Emission", false, "If true, Undead Cat will have a forced red emission.");
         configDisplayCompleteDebugLogsInConsole = Config.Bind("General", "Full Debug", true, "If true, displays all debug logs in the console.");
         configCommunityPatchTestingMode = Config.Bind("General", "Test Mode", false, "Puts the game into test mode. This will cause (among potentially other things) a new run to spawn a number of cards into your opening deck that will demonstrate card behaviors.");
+        configEnableSigilDisabler = Config.Bind("Sigil Disabler and Enabler", "Enable Sigil Disabler", true, "Whether Sigil Disabler should be active or not.");
+        configEnableSigilEnabler = Config.Bind("Sigil Disabler and Enabler", "Enable Sigil Enabler", true, "Whether Sigil Enabler should be active or not.");
+        configNeverHideSigils = Config.Bind("Sigil Disabler and Enabler", "Never Hide Sigils", new List<string>(), "The value set here determines what sigils should NEVER be hidden.\n\nAll sigils must follow the [GUID]_[Name] convention.\nAll sigils must be comma separated.");
+        configNeverShowSigils = Config.Bind("Sigil Disabler and Enabler", "Never Show Sigils", new List<string>(), "The value set here determines what sigils should NEVER be shown.\n\nAll sigils must follow the [GUID]_[Name] convention.\nAll sigils must be comma separated.");
     }
 
     /// <summary>
