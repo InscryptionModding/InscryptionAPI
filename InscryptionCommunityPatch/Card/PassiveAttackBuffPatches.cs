@@ -9,14 +9,14 @@ namespace InscryptionCommunityPatch.Card;
 /// This patch handles things related to Attack and Health Buff's in a Passive regard.
 /// </summary>
 [HarmonyPatch]
-public static class PassiveAttackBuffPatches
+internal static class PassiveAttackBuffPatches
 {
     [HarmonyPatch(typeof(PlayableCard), nameof(PlayableCard.GetPassiveHealthBuffs))]
     [HarmonyPrefix]
     private static bool BetterHealthBuffs(ref int __result, ref PlayableCard __instance)
     {
         __result = 0;
-        if (__instance.Info.Gemified)
+        if (__instance.IsGemified())
         {
             if (__instance.OpponentCard)
             {
@@ -74,7 +74,7 @@ public static class PassiveAttackBuffPatches
                     .Sum(slot => slot.Card.GetAbilityStacks(Ability.BuffGems));
         }
 
-        if (__instance.Info.Gemified)
+        if (__instance.IsGemified())
         {
             if (__instance.OpponentCard)
             {
