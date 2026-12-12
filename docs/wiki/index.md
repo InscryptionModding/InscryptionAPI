@@ -47,6 +47,31 @@ If the bones TV screen is active, a bolt will also be dropped on top of each car
 ### DeathShield Ability Behaviour
 The API changes how DeathShield (aka Nano Armour/Armoured) functions, with the ability now being attached to a custom ability behaviour  'APIDeathShield' that inherits from DamageShieldBehaviour (more info further below).
 
+### Sigil Disabler and Enabler
+The API Offers a Sigil Enabler and Disabler. Why? To ensure sigils show up when they are used in game, and not when they are unused. By default, both modes are enabled but they can both be disabled as well. If you need to change the associated configs to either disable the functionality or add your sigils to the exclusions/inclusions by force here's how.
+
+1. Configuration
+2. Updating Variables
+
+#### Configuration
+In terms of Configuration we offer the following Configs:
+|         Name          | Description                                                                                                                   |              Default |
+| :-------------------: | :---------------------------------------------------------------------------------------------------------------------------- | -------------------: |
+| Enable Sigil Disabler | Whether Sigil Disabler should be active or not.                                                                               |               `true` |
+| Enable Sigil Enabler  | Whether Sigil Enabler should be active or not.                                                                                |               `true` |
+|   Never Hide Sigils   | The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the [GUID]_[Name] convention. | `new List<string>()` |
+|   Never Show Sigils   | The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the [GUID]_[Name] convention.  | `new List<string>()` |
+
+#### Updating Variables
+
+With `InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass` we offer the following Variables in which you can overwrite after Community Patch runs:
+|          Variable           | Description                                                                                  |               Default |
+| :-------------------------: | :------------------------------------------------------------------------------------------- | --------------------: |
+| `AbilitiesToIncludeByForce` | Abilities Marked to be forcefully Included regardless of Configuration.                      | `new List<Ability>()` |
+| `AbilitiesToExcludeByForce` | Abilities Marked to be forcefully Excluded regardless of Configuration.                      | `new List<Ability>()` |
+|    `EnableSigilDisabler`    | A Boolean allowing Mod Makers to force Sigil Disabling Off/On irregardless of Configuration. |                `true` |
+|    `EnableSigilEnabler`     | A Boolean allowing Mod Makers to force Sigil Enabling Off/On irregardless of Configuration.  |                `true` |
+
 ## Extra Alternate Portraits
 ---
 In Inscryption, there are some situations where a card's portrait is changed.

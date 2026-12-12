@@ -5,6 +5,9 @@ using InscryptionAPI.Helpers.Extensions;
 
 namespace InscryptionCommunityPatch.Card;
 
+/// <summary>
+/// This patch handles things related to Attack and Health Buff's in a Passive regard.
+/// </summary>
 [HarmonyPatch]
 public static class PassiveAttackBuffPatches
 {

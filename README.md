@@ -32,7 +32,7 @@ To begin, we'll go over how to install BepInEx, the framework all Inscryption mo
 **FOR LINUX AND STEAMDECK:** Ensure that the game is set to run using `Proton` in he game settings on steam. Should be a setting like this: `Change launch behaviour` -> `Proton`.
 
 ### Installing with a Mod Manager
-1. Download and install [Thunderstore Mod Manager](https://www.overwolf.com/app/Thunderstore-Thunderstore_Mod_Manager), [Gale](https://thunderstore.io/c/inscryption/p/Kesomannen/GaleModManager/) or [r2modman](https://thunderstore.io/c/inscryption/p/ebkr/r2modman/).
+1. Download and install [Thunderstore Mod Manager](https://www.overwolf.com/app/Thunderstore-Thunderstore_Mod_Manager), [Gale](https://thunderstore.io/c/inscryption/p/Kesomannen/GaleModManager/), [Pulsar](https://pulsarmods.com/) or [r2modman](https://thunderstore.io/c/inscryption/p/ebkr/r2modman/).
 2. Click the **Install with Mod Manager** button on the top of [BepInEx's](https://thunderstore.io/c/inscryption/p/BepInEx/BepInExPack_Inscryption/) page.
 3. Run the game via the mod manager.
 
@@ -229,6 +229,9 @@ Fixes the OverrideAbilityIcon method to work in Act 2.
 
 ## Temporary Mod Fixes by WhistleWind
 - Fixes issues related to using temporary mods in Act 2 or to add custom decals
+
+### Sigil Disabler and Enabler Fork by Chaosyr, Original [Sigil Hider](https://github.com/Pet-Slime/sigilReplacer/blob/master/SigilHider.cs) by Void Slime
+Makes the game force Sigil's that are unused to be disabled within the relevant part of the game. Also, makes the game force Sigil's that are used to be enabled within the relevant part of the game. The Original Version is Licensed Under: [MPL 2.0 License](https://thunderstore.io/c/inscryption/p/The_Unwanted_but_Useful_Libraries/Unused_Sigils_Disabler_by_Void_Slime/), this link will direct you to the `Unused Sigils Disabler by Void Slime` Fork, which bears the full License Text in its README. This was integrated as a rewrite of the Fork in which was made with Permission of Void Slime, the Rewrite seen in the Community Patch was written by Chaosyr.
 
 # Using the API
 
