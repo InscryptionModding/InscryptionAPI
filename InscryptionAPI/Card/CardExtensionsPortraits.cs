@@ -26,7 +26,7 @@ public static partial class CardExtensions
     }
 
     /// <summary>
-    /// Sets the default card portrait for the card
+    /// Sets the default card portrait for the card.
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The texture containing the card portrait.</param>
