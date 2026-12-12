@@ -177,6 +177,31 @@ public static partial class CardExtensions
         return info;
     }
 
+    /// <summary>
+    ///Sets the graphic texture used in lieu of a card's name.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="titleTexture">The texture to use for the title graphic.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetTitle(this CardInfo info, Texture2D titleTexture) {
+        info.titleGraphic = titleTexture;
+        return info;
+    }
+
+    /// <summary>
+    /// Sets the graphic texture used in lieu of a card's name.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="pathToArt">The path to the .png file containing the artwork (relative to the Plugins directory).</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetTitle(this CardInfo info, string pathToArt) {
+        try {
+            return info.SetTitle(TextureHelper.GetImageAsTexture(pathToArt));
+        }
+        catch (FileNotFoundException fnfe) {
+            throw new ArgumentException($"Image file not found for card \"{info.name}\"!", fnfe);
+        }
+    }
     #endregion
 
     #region MetaCategories
