@@ -55,17 +55,25 @@ public class Part1GemifyIndicator {
             }
 
             // always render base texture
-            GemifyRenderers[0].enabled = true;
-            GemifyRenderers[1].enabled = activateAttack;
-            GemifyRenderers[2].enabled = activateHealth;
-            GemifyRenderers[3].enabled = activateCost;
+            GemifyRenderers[0].gameObject.SetActive(true);
+            GemifyRenderers[1].gameObject.SetActive(activateAttack);
+            GemifyRenderers[2].gameObject.SetActive(activateHealth);
+            GemifyRenderers[3].gameObject.SetActive(activateCost);
+            //GemifyRenderers[0].enabled = true;
+            //GemifyRenderers[1].enabled = activateAttack;
+            //GemifyRenderers[2].enabled = activateHealth;
+            //GemifyRenderers[3].enabled = activateCost;
         }
         else {
             // turn off renderers by default
-            GemifyRenderers[0].enabled = false;
-            GemifyRenderers[1].enabled = false;
-            GemifyRenderers[2].enabled = false;
-            GemifyRenderers[3].enabled = false;
+            GemifyRenderers[0].gameObject.SetActive(false);
+            GemifyRenderers[1].gameObject.SetActive(false);
+            GemifyRenderers[2].gameObject.SetActive(false);
+            GemifyRenderers[3].gameObject.SetActive(false);
+            //GemifyRenderers[0].enabled = false;
+            //GemifyRenderers[1].enabled = false;
+            //GemifyRenderers[2].enabled = false;
+            //GemifyRenderers[3].enabled = false;
         }
     }
 
@@ -76,7 +84,7 @@ public class Part1GemifyIndicator {
     public static void AddAct1GemifyVisuals(CardRenderCamera cardRenderCamera) {
         CardDisplayer3D dis = cardRenderCamera.cardDisplayer as CardDisplayer3D;
 
-        GameObject obj = new("GemifyTest");
+        GameObject obj = new("Act1GemifyDecal");
         obj.transform.SetParent(cardRenderCamera.cardDisplayer.transform);
         obj.transform.localPosition = Vector3.zero;
         obj.transform.localScale = Vector3.one;
@@ -125,26 +133,33 @@ public class Part1GemifyIndicator {
 
         // add new renderers for gemify textures, using the decal renderers as the base
         GameObject obj1 = GameObject.Instantiate(dis.decalRenderers[0].gameObject, obj.transform);
+        obj1.name = "Base";
         GemifyRenderers[0] = obj1.GetComponent<Renderer>();
         GemifyRenderers[0].sortingOrder = obj1.GetComponent<SetSortingLayer>().sortingOrder = 1;
         GemifyRenderers[0].enabled = true;
         GemifyRenderers[0].material.mainTexture = TextureHelper.GetImageAsTexture($"act1_gemify_base.png", asm);
 
         GameObject obj2 = GameObject.Instantiate(dis.decalRenderers[0].gameObject, obj.transform);
+        obj2.name = "Attack";
         GemifyRenderers[1] = obj2.GetComponent<Renderer>();
         GemifyRenderers[1].sortingOrder = obj2.GetComponent<SetSortingLayer>().sortingOrder = 2;
+        GemifyRenderers[1].gameObject.layer = 14; // CardOffscreenEmission
         GemifyRenderers[1].enabled = true;
         GemifyRenderers[1].material.mainTexture = TextureHelper.GetImageAsTexture($"act1_gemify_attack.png", asm);
 
         GameObject obj3 = GameObject.Instantiate(dis.decalRenderers[0].gameObject, obj.transform);
+        obj3.name = "Health";
         GemifyRenderers[2] = obj3.GetComponent<Renderer>();
-        GemifyRenderers[2].sortingOrder = obj3.GetComponent<SetSortingLayer>().sortingOrder = 3;
+        GemifyRenderers[2].sortingOrder = obj3.GetComponent<SetSortingLayer>().sortingOrder = 2;
+        GemifyRenderers[2].gameObject.layer = 14;
         GemifyRenderers[2].enabled = true;
         GemifyRenderers[2].material.mainTexture = TextureHelper.GetImageAsTexture($"act1_gemify_health.png", asm);
 
         GameObject obj4 = GameObject.Instantiate(dis.decalRenderers[0].gameObject, obj.transform);
+        obj4.name = "Cost";
         GemifyRenderers[3] = obj4.GetComponent<Renderer>();
-        GemifyRenderers[3].sortingOrder = obj4.GetComponent<SetSortingLayer>().sortingOrder = 4;
+        GemifyRenderers[3].sortingOrder = obj4.GetComponent<SetSortingLayer>().sortingOrder = 2;
+        GemifyRenderers[3].gameObject.layer = 14;
         GemifyRenderers[3].enabled = true;
         GemifyRenderers[3].material.mainTexture = TextureHelper.GetImageAsTexture($"act1_gemify_cost.png", asm);
     }
@@ -155,5 +170,24 @@ public class Part1GemifyIndicator {
             AddAct1GemifyVisuals(__instance);
         }
         return true;
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(PlayableCard), nameof(PlayableCard.Awake))]
+    private static void UpdateCostRenderCorrectly(PlayableCard __instance) {
+        __instance.gameObject.AddComponent<Act1GemifyDecalUpdater>().card = __instance;
+    }
+}
+
+internal class Act1GemifyDecalUpdater : ManagedBehaviour {
+    internal PlayableCard card;
+
+    private bool lastFrameBlueGem = false;
+    public override void ManagedUpdate() {
+        bool blueGem = card.OwnerHasBlueGem();
+        if (lastFrameBlueGem != blueGem) {
+            card.OnStatsChanged();
+        }
+
+        lastFrameBlueGem = blueGem;
     }
 }
