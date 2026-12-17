@@ -985,7 +985,7 @@ public static class RuleBookManager {
     /// <returns>True if the Boon should be added to the rulebook.</returns>
     public static bool BoonShouldBeAdded(FullBoon fullBoon, AbilityMetaCategory metaCategory)
     {
-        return fullBoon?.boon?.icon != null && fullBoon.appearInRulebook && fullBoon.metaCategories.Contains(metaCategory);
+        return fullBoon?.boon?.icon != null && fullBoon.metaCategories.Contains(metaCategory);
     }
     /// <summary>
     /// If the given slot modification <see cref="Info"/> should be added to the rulebook for the given game act.
