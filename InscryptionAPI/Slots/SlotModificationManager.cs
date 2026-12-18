@@ -8,6 +8,8 @@ using Sirenix.Serialization.Utilities;
 using System.Collections;
 using System.Collections.ObjectModel;
 using UnityEngine;
+using UnityEngine.Networking.Types;
+using static InscryptionAPI.RuleBook.RuleBookManager;
 
 namespace InscryptionAPI.Slots;
 
@@ -594,6 +596,7 @@ public class SlotModificationManager : MonoBehaviour
         PageRangeInfo abilityRange = __instance.pageRanges.Find(x => x.type == PageRangeType.Abilities);
         GameObject pagePrefab = (itemPageRange ?? abilityRange).rangePrefab;
         int insertPosition = __result.FindLastIndex(rbi => pagePrefab) + 1;
+
         foreach (Info slot in infos)
         {
             RuleBookPageInfo info = new();
@@ -603,11 +606,20 @@ public class SlotModificationManager : MonoBehaviour
             __result.Insert(insertPosition, info);
             curPageNum++;
             insertPosition++;
+
+            //InscryptionAPIPlugin.Logger.LogInfo($"[FillSlotPage] {info.pageId}");
+            List<FullAdditivePrefabInfo> additivePrefabInfos = NewAdditivePrefabInfos
+                .Where(x => x.SlotModification == slot.ModificationType)
+                .ToList();
+
+            if (additivePrefabInfos != null && additivePrefabInfos.Count > 0) {
+                info.additivePrefabs.AddRange(additivePrefabInfos.Select(x => x.Info.prefab));
+            }
         }
     }
 
     /// <summary>
-    /// Prefix header of page ids for slot modiciations.
+    /// Prefix header of page ids for slot modifications.
     /// </summary>
     public const string SLOT_PAGEID = "SlotModification_";
     private static Vector3 PART_3_SCALE = new(0.7f, 0.7f, 1f);
@@ -634,11 +646,19 @@ public class SlotModificationManager : MonoBehaviour
                 __instance.descriptionTextMesh.text = Localization.Translate(info.RulebookDescription);
                 __instance.iconRenderer.sprite = info.RulebookSprite;
                 __instance.iconRenderer.transform.localScale = new(0.8f, 0.8f, 1f);
-                InscryptionAPIPlugin.Logger.LogDebug($"Create rulebook page for slot modification [{info.ModificationType}] ({info.RulebookName}).");
+                //InscryptionAPIPlugin.Logger.LogDebug($"Fill rulebook page for slot modification [{info.ModificationType}] ({info.RulebookName}).");
                 return false;
             }
         }
         return true;
+    }
+
+    internal static ModificationType ParseTypeFromPageId(string pageId) {
+        string str = pageId.Replace(SLOT_PAGEID, "");
+        if (int.TryParse (str, out int modType)) {
+            return (ModificationType)modType;
+        }
+        return ModificationType.NoModification;
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(AbilityPage), nameof(AbilityPage.FillPage))]

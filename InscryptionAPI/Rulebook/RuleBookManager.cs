@@ -1,5 +1,9 @@
 using DiskCardGame;
+using InscryptionAPI.Boons;
+using InscryptionAPI.Card;
+using InscryptionAPI.Items;
 using InscryptionAPI.Items.Extensions;
+using InscryptionAPI.Slots;
 using System.Collections.ObjectModel;
 using UnityEngine;
 using static InscryptionAPI.Boons.BoonManager;
@@ -10,8 +14,7 @@ namespace InscryptionAPI.RuleBook;
 /// <summary>
 /// Manager class for adding hyperlinks to rulebook entries that redirect to other rulebook pages.
 /// </summary>
-public static class RuleBookManager
-{
+public static class RuleBookManager {
     /// <summary>
     /// Utility class containing all the data needed to define redirects.
     /// </summary>
@@ -216,7 +219,46 @@ public static class RuleBookManager
         }
     }
 
+    /// <summary>
+    /// Utility class containing all the data needed to add an additive prefab to a rulebook page.
+    /// </summary>
+    public class FullAdditivePrefabInfo {
+        // don't need to track the GUID since there's no risk of conflicts
+
+        /// <summary>
+        /// The ID of the boon page this additive prefab will appear on.
+        /// </summary>
+        public BoonData.Type Boon;
+        /// <summary>
+        /// The ID of the slot modification page this additive prefab will appear on.
+        /// </summary>
+        public SlotModificationManager.ModificationType SlotModification;
+
+        /// <summary>
+        /// The ID of the page this additive prefab will appear on.
+        /// Used for item pages and custom pages.
+        /// </summary>
+        public string PageId;
+
+        /// <summary>
+        /// Data class containing the reference to this additive prefab.
+        /// </summary>
+        public AdditivePrefabInfo Info;
+
+        /// <summary>
+        /// Creates a new instance of <see cref="FullAdditivePrefabInfo"/>.
+        /// </summary>
+        /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+        public FullAdditivePrefabInfo(GameObject prefab) {
+            Info = new() {
+                prefab = prefab
+            };
+        }
+    }
+
     internal readonly static ObservableCollection<FullRuleBookRangeInfo> NewRuleBookInfos = new();
+
+    internal readonly static ObservableCollection<FullAdditivePrefabInfo> NewAdditivePrefabInfos = new();
 
     /// <summary>
     /// All currently process <see cref="FullRuleBookRangeInfo"/>s, including vanilla and mod-added.
@@ -227,6 +269,11 @@ public static class RuleBookManager
     /// A hook for modders to add custom code to modify the rulebook sections list dynamically.
     /// </summary>
     public static event Func<List<FullRuleBookRangeInfo>, List<FullRuleBookRangeInfo>> ModifyRuleBookInfos;
+
+    /// <summary>
+    /// A hook for modders to add custom code to modify the current Act's <see cref="PageRangeInfo"/> list dynamically.
+    /// </summary>
+    public static event Action<PageRangeType, PageRangeInfo> ModifyPageRangeInfo;
 
     static RuleBookManager()
     {
@@ -244,6 +291,497 @@ public static class RuleBookManager
         AllRuleBookInfos = NewRuleBookInfos.Select(x => x.Clone()).ToList();
         AllRuleBookInfos = ModifyRuleBookInfos?.Invoke(AllRuleBookInfos) ?? AllRuleBookInfos;
     }
+
+    internal static void InvokeModifyRuleBookInfos(List<PageRangeInfo> pageRanges) {
+        foreach (PageRangeInfo info in pageRanges) {
+            ModifyPageRangeInfo?.Invoke(info.type, info);
+        }
+    }
+
+    /// <summary>
+    /// Retrieves the ink splatter additive prefab used in Act 1 for the tentacle stat icons.
+    /// </summary>
+    /// <param name="getSplatter1">Whether or not to get the first ink splatter variant or the second.</param>
+    /// <returns>The GameObject of the ink splatter prefab.</returns>
+    public static GameObject GetInkSplatterAdditivePrefab(bool getSplatter1) {
+        return ResourceBank.Get<GameObject>("Prefabs/RuleBook/PageContent/Additive/InkSplatter_" + (getSplatter1 ? 1 : 2));
+    }
+
+    #region Additive Prefabs
+    /// <summary>
+    /// Registers a new rulebook additive prefab with the API.
+    /// </summary>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo New(GameObject prefab) {
+        FullAdditivePrefabInfo info = new(prefab);
+        NewAdditivePrefabInfos.Add(info);
+        return info;
+    }
+
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given <see cref="Ability"/> with the API.
+    /// </summary>
+    /// <param name="ability">The ability Id of the page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToAbilityPage(Ability ability, GameObject prefab) {
+        return New(prefab).AddToAbilityPage(ability);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given <see cref="Ability"/> with the API using one of the two vanilla ink splatter prefabs.
+    /// </summary>
+    /// <param name="ability">The ability Id of the page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToAbilityPage(Ability ability, bool useInkSplatter1) {
+        return AddAdditivePrefabToAbilityPage(ability, GetInkSplatterAdditivePrefab(useInkSplatter1));
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given <see cref="SpecialStatIcon"/> with the API.
+    /// </summary>
+    /// <param name="statIcon">The stat icon Id of the page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToStatIconPage(SpecialStatIcon statIcon, GameObject prefab) {
+        return New(prefab).AddToStatIconPage(statIcon);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given <see cref="SpecialStatIcon"/> with the API using one of the two vanilla ink splatter prefabs.
+    /// </summary>
+    /// <param name="statIcon">The stat icon Id of the page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToStatIconPage(SpecialStatIcon statIcon, bool useInkSplatter1) {
+        return AddAdditivePrefabToStatIconPage(statIcon, GetInkSplatterAdditivePrefab(useInkSplatter1));
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given boon with the API.
+    /// </summary>
+    /// <param name="boon">The boon Id of the page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToBoonPage(BoonData.Type boon, GameObject prefab) {
+        return New(prefab).AddToBoonPage(boon);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given boon with the API using one of the two vanilla ink splatter prefabs.
+    /// </summary>
+    /// <param name="boon">The boon Id of the page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToBoonPage(BoonData.Type boon, bool useInkSplatter1) {
+        return AddAdditivePrefabToBoonPage(boon, GetInkSplatterAdditivePrefab(useInkSplatter1));
+    }
+
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given slot modification with the API.
+    /// </summary>
+    /// <param name="info">The info object of the slot modification whose page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToSlotModificationPage(SlotModificationManager.Info info, GameObject prefab) {
+        return New(prefab).AddToSlotModificationPage(info.ModificationType);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given slot modification with the API.
+    /// </summary>
+    /// <param name="info">The info object of the slot modification whose page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToSlotModificationPage(SlotModificationManager.Info info, bool useInkSplatter1) {
+        return AddAdditivePrefabToSlotModificationPage(info, GetInkSplatterAdditivePrefab(useInkSplatter1));
+    }
+
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given slot modification with the API.
+    /// </summary>
+    /// <param name="type">The ID of the slot modification whose page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToSlotModificationPage(SlotModificationManager.ModificationType type, GameObject prefab) {
+        return New(prefab).AddToSlotModificationPage(type);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given slot modification with the API.
+    /// </summary>
+    /// <param name="type">The ID of the slot modification whose page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToSlotModificationPage(SlotModificationManager.ModificationType type, bool useInkSplatter1) {
+        return AddAdditivePrefabToSlotModificationPage(type, GetInkSplatterAdditivePrefab(useInkSplatter1));
+    }
+
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given item with the API.
+    /// </summary>
+    /// <param name="itemName">The name of the item whose page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToItemPage(string itemName, GameObject prefab) {
+        return New(prefab).AddToPage(itemName);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given item with the API using one of the two vanilla ink splatter prefabs.
+    /// </summary>
+    /// <param name="itemName">The name of the item whose page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToItemPage(string itemName, bool useInkSplatter1) {
+        return AddAdditivePrefabToItemPage(itemName, GetInkSplatterAdditivePrefab(useInkSplatter1));
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given custom page with the API.
+    /// </summary>
+    /// <param name="customPageId">The ID of the page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on the rulebook page./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddAdditivePrefabToCustomPage(string customPageId, GameObject prefab) {
+        return AddAdditivePrefabToItemPage(customPageId, prefab);
+    }
+    /// <summary>
+    /// Registers a new rulebook additive prefab for the given custom page with the API using one of the two vanilla ink splatter prefabs.
+    /// </summary>
+    /// <param name="customPageId">The ID of the page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>A new <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddInkSplatterToCustomPage(string customPageId, bool useInkSplatter1) {
+        return AddInkSplatterToItemPage(customPageId, useInkSplatter1);
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this ability's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="AbilityManager.FullAbility"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="AbilityManager.FullAbility"/> so a chain can continue.</returns>
+    public static AbilityManager.FullAbility AddAdditiveRulebookPrefab(this AbilityManager.FullAbility ab, GameObject prefab) {
+        AddAdditivePrefabToAbilityPage(ab.Id, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this ability's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="AbilityManager.FullAbility"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="AbilityManager.FullAbility"/> so a chain can continue.</returns>
+    public static AbilityManager.FullAbility AddInkSplatterPrefab(this AbilityManager.FullAbility ab, bool useInkSplatter1) {
+        AddInkSplatterToAbilityPage(ab.Id, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this ability's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="AbilityInfo"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo AddAdditiveRulebookPrefab(this AbilityInfo ab, GameObject prefab) {
+        AddAdditivePrefabToAbilityPage(ab.ability, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this ability's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="AbilityInfo"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo AddInkSplatterPrefab(this AbilityInfo ab, bool useInkSplatter1) {
+        AddInkSplatterToAbilityPage(ab.ability, useInkSplatter1);
+        return ab;
+    }
+
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this stat icon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="StatIconManager.FullStatIcon"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="StatIconManager.FullStatIcon"/> so a chain can continue.</returns>
+    public static StatIconManager.FullStatIcon AddAdditiveRulebookPrefab(this StatIconManager.FullStatIcon ab, GameObject prefab) {
+        AddAdditivePrefabToStatIconPage(ab.Id, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this stat icon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="StatIconManager.FullStatIcon"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="StatIconManager.FullStatIcon"/> so a chain can continue.</returns>
+    public static StatIconManager.FullStatIcon AddInkSplatterPrefab(this StatIconManager.FullStatIcon ab, bool useInkSplatter1) {
+        AddInkSplatterToStatIconPage(ab.Id, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this stat icon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="AbilityInfo"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static StatIconInfo AddAdditiveRulebookPrefab(this StatIconInfo ab, GameObject prefab) {
+        AddAdditivePrefabToStatIconPage(ab.iconType, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this stat icon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="StatIconInfo"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="StatIconInfo"/> so a chain can continue.</returns>
+    public static StatIconInfo AddInkSplatterPrefab(this StatIconInfo ab, bool useInkSplatter1) {
+        AddInkSplatterToStatIconPage(ab.iconType, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this boon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="BoonManager.FullBoon"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="BoonManager.FullBoon"/> so a chain can continue.</returns>
+    public static BoonManager.FullBoon AddAdditiveRulebookPrefab(this BoonManager.FullBoon ab, GameObject prefab) {
+        AddAdditivePrefabToBoonPage(ab.boon.type, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this boon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="BoonManager.FullBoon"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="BoonManager.FullBoon"/> so a chain can continue.</returns>
+    public static BoonManager.FullBoon AddInkSplatterPrefab(this BoonManager.FullBoon ab, bool useInkSplatter1) {
+        AddInkSplatterToBoonPage(ab.boon.type, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this boon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="BoonData"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="BoonData"/> so a chain can continue.</returns>
+    public static BoonData AddAdditiveRulebookPrefab(this BoonData ab, GameObject prefab) {
+        AddAdditivePrefabToBoonPage(ab.type, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this boon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="BoonData"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="BoonData"/> so a chain can continue.</returns>
+    public static BoonData AddInkSplatterPrefab(this BoonData ab, bool useInkSplatter1) {
+        AddInkSplatterToBoonPage(ab.type, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this boon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="BoonData.Type"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="BoonData.Type"/> so a chain can continue.</returns>
+    public static BoonData.Type AddAdditiveRulebookPrefab(this BoonData.Type ab, GameObject prefab) {
+        AddAdditivePrefabToBoonPage(ab, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this boon's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="BoonData.Type"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="BoonData.Type"/> so a chain can continue.</returns>
+    public static BoonData.Type AddInkSplatterPrefab(this BoonData.Type ab, bool useInkSplatter1) {
+        AddInkSplatterToBoonPage(ab, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this slot modification's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="SlotModificationManager.Info"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="SlotModificationManager.Info"/> so a chain can continue.</returns>
+    public static SlotModificationManager.Info AddAdditiveRulebookPrefab(this SlotModificationManager.Info ab, GameObject prefab) {
+        AddAdditivePrefabToSlotModificationPage(ab.ModificationType, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this slot modification's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="SlotModificationManager.Info"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="SlotModificationManager.Info"/> so a chain can continue.</returns>
+    public static SlotModificationManager.Info AddInkSplatterPrefab(this SlotModificationManager.Info ab, bool useInkSplatter1) {
+        AddInkSplatterToSlotModificationPage(ab.ModificationType, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this slot modification's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="SlotModificationManager.ModificationType"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="SlotModificationManager.ModificationType"/> so a chain can continue.</returns>
+    public static SlotModificationManager.ModificationType AddAdditiveRulebookPrefab(this SlotModificationManager.ModificationType ab, GameObject prefab) {
+        AddAdditivePrefabToSlotModificationPage(ab, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this slot modification's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="SlotModificationManager.ModificationType"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="SlotModificationManager.ModificationType"/> so a chain can continue.</returns>
+    public static SlotModificationManager.ModificationType AddInkSplatterPrefab(this SlotModificationManager.ModificationType ab, bool useInkSplatter1) {
+        AddInkSplatterToSlotModificationPage(ab, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this item's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="ConsumableItemManager.FullConsumableItemData"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="ConsumableItemManager.FullConsumableItemData"/> so a chain can continue.</returns>
+    public static ConsumableItemManager.FullConsumableItemData AddAdditiveRulebookPrefab(this ConsumableItemManager.FullConsumableItemData ab, GameObject prefab) {
+        AddAdditivePrefabToCustomPage(ab.itemData.name, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this item's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="ConsumableItemManager.FullConsumableItemData"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="ConsumableItemManager.FullConsumableItemData"/> so a chain can continue.</returns>
+    public static ConsumableItemManager.FullConsumableItemData AddInkSplatterPrefab(this ConsumableItemManager.FullConsumableItemData ab, bool useInkSplatter1) {
+        AddInkSplatterToItemPage(ab.itemData.name, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to this item's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="ConsumableItemData"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="ConsumableItemData"/> so a chain can continue.</returns>
+    public static ConsumableItemData AddAdditiveRulebookPrefab(this ConsumableItemData ab, GameObject prefab) {
+        AddAdditivePrefabToCustomPage(ab.name, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to this item's page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="ConsumableItemData"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="ConsumableItemData"/> so a chain can continue.</returns>
+    public static ConsumableItemData AddInkSplatterPrefab(this ConsumableItemData ab, bool useInkSplatter1) {
+        AddInkSplatterToItemPage(ab.name, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to a custom rulebook page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="FullRuleBookRangeInfo"/> to access.</param>
+    /// <param name="pageId">The ID of the custom rulebook page this additive prefab will appear on.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="FullRuleBookRangeInfo"/> so a chain can continue.</returns>
+    public static FullRuleBookRangeInfo AddAdditiveRulebookPrefab(this FullRuleBookRangeInfo ab, string pageId, GameObject prefab) {
+        AddAdditivePrefabToCustomPage(pageId, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to a custom rulebook page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="FullRuleBookRangeInfo"/> to access.</param>
+    /// <param name="pageId">The ID of the custom rulebook page this additive prefab will appear on.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="FullRuleBookRangeInfo"/> so a chain can continue.</returns>
+    public static FullRuleBookRangeInfo AddInkSplatterPrefab(this FullRuleBookRangeInfo ab, string pageId, bool useInkSplatter1) {
+        AddInkSplatterToCustomPage(pageId, useInkSplatter1);
+        return ab;
+    }
+
+    /// <summary>
+    /// Adds the given <see cref="GameObject"/> to a custom rulebook page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="RuleBookPageInfo"/> to access.</param>
+    /// <param name="prefab">The <see cref="GameObject"/> that will appear on affected rulebook pages.</param>
+    /// <returns>The same <see cref="RuleBookPageInfo"/> so a chain can continue.</returns>
+    public static RuleBookPageInfo AddAdditiveRulebookPrefab(this RuleBookPageInfo ab, GameObject prefab) {
+        AddAdditivePrefabToCustomPage(ab.pageId, prefab);
+        return ab;
+    }
+    /// <summary>
+    /// Adds one of the two vanilla ink splatter prefabs to a custom rulebook page as an additive prefab.
+    /// </summary>
+    /// <param name="ab">The <see cref="RuleBookPageInfo"/> to access.</param>
+    /// <param name="useInkSplatter1">If true, uses `InkSplatter_1`, otherwise uses `InkSplatter_2`./></param>
+    /// <returns>The same <see cref="RuleBookPageInfo"/> so a chain can continue.</returns>
+    public static RuleBookPageInfo AddInkSplatterPrefab(this RuleBookPageInfo ab, bool useInkSplatter1) {
+        AddInkSplatterToCustomPage(ab.pageId, useInkSplatter1);
+        return ab;
+    }
+
+    #region AddToPage extensions
+    /// <summary>
+    /// Marks the given additive info to appear on the given ability's rulebook page.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAdditivePrefabInfo"/> to access.</param>
+    /// <param name="ability">The ID of the ability whose page we're adding the prefab to./></param>
+    /// <returns>The same <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddToAbilityPage(this FullAdditivePrefabInfo info, Ability ability) {
+        info.Info.ability = ability;
+        return info;
+    }
+
+    /// <summary>
+    /// Marks the given additive info to appear on the given stat icon's rulebook page.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAdditivePrefabInfo"/> to access.</param>
+    /// <param name="icon">The ID of the stat icon whose page we're adding the prefab to./></param>
+    /// <returns>The same <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddToStatIconPage(this FullAdditivePrefabInfo info, SpecialStatIcon icon) {
+        info.Info.statIcon = icon;
+        return info;
+    }
+    /// <summary>
+    /// Marks the given additive info to appear on the given boon's rulebook page.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAdditivePrefabInfo"/> to access.</param>
+    /// <param name="boon">The ID of the boon whose page we're adding the prefab to./></param>
+    /// <returns>The same <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddToBoonPage(this FullAdditivePrefabInfo info, BoonData.Type boon) {
+        info.Boon = boon;
+        return info;
+    }
+    /// <summary>
+    /// Marks the given additive info to appear on the given slot mod's rulebook page.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAdditivePrefabInfo"/> to access.</param>
+    /// <param name="type">The ID of the slot modification whose page we're adding the prefab to./></param>
+    /// <returns>The same <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    public static FullAdditivePrefabInfo AddToSlotModificationPage(this FullAdditivePrefabInfo info, SlotModificationManager.ModificationType type) {
+        info.SlotModification = type;
+        return info;
+    }
+    /// <summary>
+    /// Marks the given additive info to appear on the rulebook page with the given page ID.
+    /// </summary>
+    /// <param name="info">The <see cref="FullAdditivePrefabInfo"/> to access.</param>
+    /// <param name="pageId">The ID of the page we're adding the prefab to./></param>
+    /// <returns>The same <see cref="FullAdditivePrefabInfo"/> so a chain can continue.</returns>
+    /// <remarks>
+    /// Used for item pages and custom rulebook pages.
+    /// </remarks>
+    public static FullAdditivePrefabInfo AddToPage(this FullAdditivePrefabInfo info, string pageId) {
+        info.PageId = pageId;
+        return info;
+    }
+    #endregion
+    #endregion
 
     /// <summary>
     /// Creates a custom rulebook range. Simplified version of the full New() method that only requires the minimum required parameters.
@@ -304,6 +842,25 @@ public static class RuleBookManager
         NewRuleBookInfos.Add(info);
         return info;
     }
+
+    /// <summary>
+    /// Shorthand method for creating a new instance of <see cref="RuleBookPageInfo"/> with a custom page ID.
+    /// </summary>
+    /// <param name="pageId">The ID for the created page.</param>
+    /// <returns>The newly created <see cref="RuleBookPageInfo"/> instance.</returns>
+    public static RuleBookPageInfo CreateNewPageInfo(string pageId) {
+        return new() { pageId =  pageId };
+    }
+    /// <summary>
+    /// Shorthand method for creating a new instance of <see cref="RuleBookPageInfo"/> with a custom page ID and custom page prefab.
+    /// </summary>
+    /// <param name="pageId">The ID for the created page.</param>
+    /// <param name="pagePrefab">The <see cref="GameObject"/> to use as the page.</param>
+    /// <returns>The newly created <see cref="RuleBookPageInfo"/> instance.</returns>
+    public static RuleBookPageInfo CreateNewPageInfo(string pageId, GameObject pagePrefab) {
+        return new() { pagePrefab = pagePrefab, pageId = pageId };
+    }
+
     /// <summary>
     /// Sets the FillPage Action for the given FullRuleBookRangeInfo.
     /// </summary>
@@ -428,7 +985,7 @@ public static class RuleBookManager
     /// <returns>True if the Boon should be added to the rulebook.</returns>
     public static bool BoonShouldBeAdded(FullBoon fullBoon, AbilityMetaCategory metaCategory)
     {
-        return fullBoon?.boon?.icon != null && fullBoon.appearInRulebook && fullBoon.metaCategories.Contains(metaCategory);
+        return fullBoon?.boon?.icon != null && fullBoon.metaCategories.Contains(metaCategory);
     }
     /// <summary>
     /// If the given slot modification <see cref="Info"/> should be added to the rulebook for the given game act.
