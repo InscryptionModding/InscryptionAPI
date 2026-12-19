@@ -1,18 +1,18 @@
-## Custom Card Costs
----
-In Inscryption, the player will encounter four different resources as they play: Blood, Bones, Energy, and Mox/Gems.
+# Custom Costs
+
+In Inscryption, the player will encounter four different resources as they play: `Blood`, `Bones`, `Energy`, and `Mox`/`Gems`.
 These resources are needed in order to play cards with the corresponding card cost, with most cards costing at least one of these four costs.
 With the API, it's possible to create cards that cost multiple types of resources, giving modders greater creativity when creating cards.
 
 There may come a time where the base costs don't meet your needs. Or maybe you just want to make a new cost.
-Regardless of reason, the API provides a few ways of creating a basic card cost using the CardCostManager.
+Regardless of reason, the API provides a few ways of creating a basic card cost using the `CardCostManager`.
 
-The community patches contain a TestCost class that implements many of the features this page will cover.
+The community patches contain a `TestCost` class that implements many of the features this page will cover.
 
-### Creating a New Cost
+## Creating a New Cost
 To create a new card cost, you need to create a new class that inherits from the API's [CustomCardCost](InscryptionAPI.CardCosts.CustomCardCost) class.
 
-The CustomCardCost class provides you with the basic functionality to ensure your cost works.
+The `CustomCardCost` class provides you with the basic functionality to ensure your cost works.
 Note that the API does not provide support for custom cost resources, so you will need to create the logic for it yourself through patching.
 
 Once you have created your cost's class, you need to register it with the API.
@@ -54,10 +54,10 @@ public void AddCost()
     CardCostManager.Register("api", "TestCost", typeof(TestCost), TextureMethod, PixelTextureMethod);
 }
 ```
-When registering your cost, you can pass a static method for the Func's instead of creating a delegate.
-These methods MUST have 3 parameters types: int, CardInfo, PlayableCard; and return a Texture2D.
+When registering your cost, you can pass a static method for the `Func`'s instead of creating a delegate.
+These methods MUST have 3 parameters types: int, `CardInfo`, `PlayableCard`; and return a `Texture2D`.
 
-The int parameter represents the card's cost, and the CardInfo and PlayableCard parameters represent the current CardInfo and PlayableCard being checked. Note that the PlayableCard parameter can be null
+The int parameter represents the card's cost, and the `CardInfo` and `PlayableCard` parameters represent the current `CardInfo` and `PlayableCard` being checked. Note that the `PlayableCard` parameter can be null
 
 ```c#
 public static Texture2D TextureMethod(int cardCost, CardInfo info, PlayableCard card)
@@ -75,19 +75,19 @@ public static Texture2D PixelTextureMethod(int cardCost, CardInfo info, Playable
 ```
 
 Card cost textures vary based on what part of the game the cost will be displayed in.
-For Act 1, textures must be 64x28. In Act 2 they can be 30x8 at maximum or 7x8 (see above). Act 3 has no set size but they should be no larger than 300x78.
+For Act 1, textures must be `64x28`. In Act 2 they can be `30x8` at maximum or `7x8` (see above). Act 3 has no set size but they should be no larger than `300x78`.
 
-### Negative Costs, Cost Tier, and Turn 2 Play
+## Negative Costs, Cost Tier, and Turn 2 Play
 The API allows you to define whether or not negative cost values should be considered in the game.
 This is false by default, meaning negative costs on cards will be read as 0 by the API (the actual assigned value is not changed).
 
-You can use SetCanBeNegative to change this value, or directly modify the CanBeNegative field.
+You can use `SetCanBeNegative` to change this value, or directly modify the `CanBeNegative` field.
 
 Cost tier is an integer denoting how expensive a card is, with each cost having its own formula that adds to the tier.
 For example, the formula for Bones' tier is (amount / 3), rounded down.
 
 By default, custom costs are not accounted for when determining a card's cost tier;
-this can be fixed using SetCostTier to define the function to use.
+this can be fixed using `SetCostTier` to define the function to use.
 
 ```c#
 public static void Init()
@@ -108,7 +108,7 @@ when a battle starts, the game will give you at least one card that can be playe
 
 By default, when the game checks if a card with custom costs can be played by turn 2, it will return true - even if it can't be.
 
-To fix this, you'll need to set your cost's CanBePlayedByTurn2WithHand function (long name, I know):
+To fix this, you'll need to set your cost's `CanBePlayedByTurn2WithHand` function (long name, I know):
 ```c#
 public static void Init()
 {
@@ -124,7 +124,7 @@ public static bool CanBePlayed(int amount, CardInfo card, List<CardInfo> hand)
 }
 ```
 
-### Cost Choice Nodes
+## Cost Choice Nodes
 If you want your cost to be chooseable in Act 1 at cost choice nodes, the API provides a method to do so:
 ```c#
 public static void Init()
@@ -137,16 +137,16 @@ public static void Init()
 }
 ```
 
-Looking at the code above, you may be wondering what a ResourceType is.
-To put it simply, the ResourceType is used by the game to determine what costs will be offered to the player, and then is used to determine what cards the player can receive.
+Looking at the code above, you may be wondering what a `ResourceType` is.
+To put it simply, the `ResourceType` is used by the game to determine what costs will be offered to the player, and then is used to determine what cards the player can receive.
 
-#### Different Resource Amounts
-Alongside a ResourceType, the game can further distinguish between different amounts of that resource when offering choices.
+### Different Resource Amounts
+Alongside a `ResourceType`, the game can further distinguish between different amounts of that resource when offering choices.
 By default, a custom cost at the choice node will give you any valid card with that cost, regardless of how many resources it needs.
 
 This is similar to how Bones and Energy are handled, but what if you want your cost to be handled like Blood?
 Being able to choose being a card that costs 1, 2, or 3 of your cost?
-Well, all you need to do is use a variant of SetFoundAtChoiceNodes like so:
+Well, all you need to do is use a variant of `SetFoundAtChoiceNodes` like so:
 
 ```c#
 public static void Init()
@@ -161,9 +161,9 @@ public static void Init()
 }
 ```
 
-Alternatively, you can set the FullCardCost object's 'ChoiceAmounts' field to an integer array containing the amounts.
+Alternatively, you can set the `FullCardCost` object's `ChoiceAmounts` field to an integer array containing the amounts.
 
-#### Grouping Different Costs
+### Grouping Different Costs
 In the event you're adding multiple custom costs to the game, you may want to group them all into a single choice.
 Maybe they're all related to each other, or you don't want to push out other choices at the node.
 Either way, the API offers this functionality.
@@ -176,7 +176,7 @@ private void Example()
 }
 ```
 
-In order to group custom costs together, they must share the same ResourceType value.
+In order to group custom costs together, they must share the same `ResourceType` value.
 ```c#
 public static void Init()
 {
@@ -192,9 +192,9 @@ public static void Init()
 
 Note that grouped costs are incompatible with multiple-amount costs, meaning if one of the grouped costs has different possible choice amounts defined, they will be ignored.
 
-### Adding Costs to Cards
+## Adding Costs to Cards
 Custom costs are added to cards using the API's extended properties system and can be accessed the same way.
-For clarity of purpose, the API provides some extension methods for setting a CardInfo's custom cost:
+For clarity of purpose, the API provides some extension methods for setting a `CardInfo`'s custom cost:
 ```c#
 public void AddCard()
 {
@@ -205,14 +205,14 @@ public void AddCard()
 }
 ```
 
-### Custom Costs for Death Cards
+## Custom Costs for Death Cards
 Death cards aren't technically cards; they're card mods that are added to a template card.
 
 Because of this, simply adding an extended property to them won't work, since properties apply to ALL copies of the card.
-If you want to create a death card that uses a custom play cost, you'll need to create a new card and then add properties to that new CardInfo.
+If you want to create a death card that uses a custom play cost, you'll need to create a new card and then add properties to that new `CardInfo`.
 
-Fortunately, the API's DeathCardManager is here to handle all this.
-CreateCustomDeathCard() will return a new CardInfo that will represent your custom death card, using the data from the CardModificationInfo you give it to set the card's name, stats, etc..
+Fortunately, the API's `DeathCardManager` is here to handle all this.
+`CreateCustomDeathCard()` will return a new `CardInfo` that will represent your custom death card, using the data from the `CardModificationInfo` you give it to set the card's name, stats, etc..
 ```c#
 private void AddCustomDeathCard()
 {
@@ -280,10 +280,10 @@ There are two custom cost events to hook into:
 `Part3CardCostRender.UpdateCardCostSimple` provides a quick way to provide/modify the cost textures that will be rendered on the card.
 `Part3CardCostRender.UpdateCardCostComplex` provides more advanced functionality, letting you modify a custom cost's `GameObject` directly, allowing you to attach any arbitrary amount of further objects/components as you wish.
 
-#### Basic Card Cost
-If you just want to display a basic card cost, all you need to do is prepare an icon that represents a single unit of your custom cost. For example, if you are building a custom cost for currency, you need an icon that represents spending one currency (for example, a `$` symbol). The width and height of the icon are up to you, but keep in mind that they will be placed onto a region that is 300x73 pixels, so the height should not exceed 73 pixels, and the wider the icon is, the fewer will fit on the space.
+### Basic Card Cost
+If you just want to display a basic card cost, all you need to do is prepare an icon that represents a single unit of your custom cost. For example, if you are building a custom cost for currency, you need an icon that represents spending one currency (for example, a `$` symbol). The width and height of the icon are up to you, but keep in mind that they will be placed onto a region that is `300x73` pixels, so the height should not exceed `73` pixels, and the wider the icon is, the fewer will fit on the space.
 
-The `Part3CardCostRender.GetIconifiedCostTexture` helper method accepts one of these icons as well as a cost value and generates a pair of textures displaying that total cost. The first texture is the default texture (albedo) and the second is an emissive texture. If there is enough space in the 300x73 region to repeat the icon enough times to display the cost, it will do so. Otherwise, it will render a 7-segement display.
+The `Part3CardCostRender.GetIconifiedCostTexture` helper method accepts one of these icons as well as a cost value and generates a pair of textures displaying that total cost. The first texture is the default texture (`albedo`) and the second is an `emissive` texture. If there is enough space in the `300x73` region to repeat the icon enough times to display the cost, it will do so. Otherwise, it will render a 7-segement display.
 
 In the "currency cost" example, where the icon is the `$` symbol:
 - A cost of 3 would be rendered as `$$$`

@@ -1,5 +1,7 @@
+# Sound
+
 ## Adding Music Tracks to the Gramophone
----
+
 This API supports adding new tracks to the Gramophone in Leshy's Cabin.
 (A user must have the Hex disc unlocked in order to be able to listen to the new tracks.)
 
