@@ -31,7 +31,7 @@ public static class BoonManager
         public Type boonHandlerType;
 
         /// <summary>
-        /// Indicates if the boon should appear in the rulebook under the Boons section.
+        /// Indicates if the boon should appear in the Act 1 rulebook under the Boons section.
         /// </summary>
         public bool appearInRulebook;
 
@@ -42,6 +42,7 @@ public static class BoonManager
 
         /// <summary>
         /// Metacategories for what rulebooks this boon should appear in.
+        /// Currently only Act 1 is supported.
         /// </summary>
         public List<AbilityMetaCategory> metaCategories = new();
 
@@ -108,6 +109,9 @@ public static class BoonManager
         fb.boon = data;
         fb.boonHandlerType = boonHandlerType;
         fb.stacks = stackable;
+        if (appearInRulebook) {
+            fb.metaCategories.Add(AbilityMetaCategory.Part1Rulebook);
+        }
         NewBoons.Add(fb);
         return data.type;
     }
