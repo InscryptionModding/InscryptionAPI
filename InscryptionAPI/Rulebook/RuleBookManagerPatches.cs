@@ -8,15 +8,26 @@ using InscryptionAPI.Slots;
 using System.Reflection;
 using System.Reflection.Emit;
 using TMPro;
-
 using static InscryptionAPI.RuleBook.RuleBookManager;
+using static InscryptionAPI.Slots.SlotModificationManager;
 
 namespace InscryptionAPI.RuleBook;
 
+/// <summary>
+/// Patcher class for making custom rulebook pages work.
+/// </summary>
 [HarmonyPatch]
 public class RuleBookManagerPatches
 {
+    /// <summary>
+    /// The prefix string for handling API-created page IDs.
+    /// </summary>
     public const string API_ID = "[API_";
+
+    [HarmonyPatch(typeof(RuleBookController), nameof(RuleBookController.Start))]
+    private static void AddNewAdditivePrefabs(RuleBookController __instance) {
+        InvokeModifyRuleBookInfos(__instance.bookInfo.pageRanges);
+    }
 
     [HarmonyPatch(typeof(RuleBookInfo), "ConstructPageData", new Type[] { typeof(AbilityMetaCategory) })]
     [HarmonyPostfix, HarmonyPriority(Priority.Low)]
@@ -25,23 +36,30 @@ public class RuleBookManagerPatches
         if (AllRuleBookInfos.Count == 0)
             return;
 
-        foreach (PageRangeInfo pageRangeInfo in __instance.pageRanges)
-        {
+        foreach (PageRangeInfo pageRangeInfo in __instance.pageRanges) {
             List<FullRuleBookRangeInfo> rulebooksToCreate = AllRuleBookInfos.FindAll(x => x.PageTypeTemplate == pageRangeInfo.type);
             if (rulebooksToCreate.Count == 0)
                 continue;
 
-            foreach (FullRuleBookRangeInfo rulebook in rulebooksToCreate)
-            {
+            foreach (FullRuleBookRangeInfo rulebook in rulebooksToCreate) {
                 int startingPageNum = rulebook.GetStartingNumber(__result);
                 int insertPosition = rulebook.GetInsertPosition(pageRangeInfo, __result);
 
                 // collect the list of RuleBookPageInfos to insert into the rulebook
                 List<RuleBookPageInfo> newPages = rulebook.CreatePages(__instance, pageRangeInfo, metaCategory);
-                foreach (RuleBookPageInfo page in newPages)
-                {
-                    if (!page.pageId.StartsWith(API_ID))
+                foreach (RuleBookPageInfo page in newPages) {
+                    //InscryptionAPIPlugin.Logger.LogInfo($"[FillCustomPage] {page.pageId}");
+                    List<FullAdditivePrefabInfo> additivePrefabInfos = NewAdditivePrefabInfos
+                        .Where(x => x.PageId == page.pageId)
+                        .ToList();
+
+                    if (additivePrefabInfos != null && additivePrefabInfos.Count > 0) {
+                        page.additivePrefabs.AddRange(additivePrefabInfos.Select(x => x.Info.prefab));
+                    }
+
+                    if (!page.pageId.StartsWith(API_ID)) {
                         page.pageId = string.Format("[API_{0}]", rulebook.SubSectionName) + page.pageId; // eg: [API_Tribes]Bird
+                    }
 
                     page.pagePrefab = pageRangeInfo.rangePrefab;
                     page.headerText = string.Format(Localization.Translate(rulebook.FullHeaderText), startingPageNum);
@@ -110,8 +128,8 @@ public class RuleBookManagerPatches
     [HarmonyPatch(typeof(StatIconPage), "FillPage")]
     [HarmonyPatch(typeof(BoonPage), "FillPage")]
     [HarmonyPatch(typeof(ItemPage), "FillPage")]
-    private static bool FixFillPage(RuleBookPage __instance, string headerText, params object[] otherArgs)
-    {
+    private static bool FixFillCustomPage(RuleBookPage __instance, string headerText, params object[] otherArgs) {
+        // adds call to a custom page's fill method
         if (otherArgs?.Length > 0 && otherArgs.LastOrDefault() is string pageId && pageId.StartsWith(API_ID))
         {
             string sectionId = pageId.Replace(API_ID, "");
@@ -129,6 +147,46 @@ public class RuleBookManagerPatches
             }
         }
         return true;
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(RuleBookInfo), nameof(RuleBookInfo.FillAbilityPage))]
+    private static void AddAdditivePrefabSupportToAbilityPages(RuleBookPageInfo page, int abilityIndex) {
+        //InscryptionAPIPlugin.Logger.LogInfo($"[FillAbilityPage] {page.pageId}");
+        List<FullAdditivePrefabInfo> additivePrefabInfos = NewAdditivePrefabInfos.Where(x => x.Info.ability == (Ability)abilityIndex).ToList();
+        
+        if (additivePrefabInfos != null && additivePrefabInfos.Count > 0) {
+            page.additivePrefabs.AddRange(additivePrefabInfos.Select(x => x.Info.prefab));
+        }
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(RuleBookInfo), nameof(RuleBookInfo.FillStatIconPage))]
+    private static void AddAdditivePrefabSupportToStatIconPages(RuleBookPageInfo page, int iconIndex) {
+        //InscryptionAPIPlugin.Logger.LogInfo($"[FillStatIconPage] {page.pageId}");
+        List<FullAdditivePrefabInfo> additivePrefabInfos = NewAdditivePrefabInfos.Where(x => x.Info.statIcon == (SpecialStatIcon)iconIndex).ToList();
+
+        if (additivePrefabInfos != null && additivePrefabInfos.Count > 0) {
+            page.additivePrefabs.AddRange(additivePrefabInfos.Select(x => x.Info.prefab));
+        }
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(RuleBookInfo), nameof(RuleBookInfo.FillBoonPage))]
+    private static void AddAdditivePrefabSupportToBoonPages(RuleBookPageInfo page, int boonIndex) {
+        //InscryptionAPIPlugin.Logger.LogInfo($"[FillBoonPage] {page.pageId}");
+        List<FullAdditivePrefabInfo> additivePrefabInfos = NewAdditivePrefabInfos.Where(x => x.Boon == (BoonData.Type)boonIndex).ToList();
+
+        if (additivePrefabInfos != null && additivePrefabInfos.Count > 0) {
+            page.additivePrefabs.AddRange(additivePrefabInfos.Select(x => x.Info.prefab));
+        }
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(RuleBookInfo), nameof(RuleBookInfo.FillItemPage))]
+    private static void AddAdditivePrefabSupportToItemPages(RuleBookPageInfo page) {
+        //InscryptionAPIPlugin.Logger.LogInfo($"[FillItemPage] {page.pageId}");
+        List<FullAdditivePrefabInfo> additivePrefabInfos = NewAdditivePrefabInfos.Where(x => x.PageId == page.pageId).ToList();
+
+        if (additivePrefabInfos != null && additivePrefabInfos.Count > 0) {
+            page.additivePrefabs.AddRange(additivePrefabInfos.Select(x => x.Info.prefab));
+        }
     }
 
     [HarmonyTranspiler, HarmonyPatch(typeof(PageContentLoader), nameof(PageContentLoader.LoadPage))]
@@ -175,7 +233,7 @@ public class RuleBookManagerPatches
                 descriptionTextMesh = si.descriptionTextMesh;
             }
         }
-
+        
         RuleBookPageInfoExt ext = ConstructedPagesWithRedirects.Find(x => x.parentPageInfo == pageInfo);
         if (ext != null && descriptionTextMesh != null)
         {

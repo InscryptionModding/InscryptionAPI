@@ -1,3 +1,5 @@
+# Rulebook Sections
+
 ## Adding Custom Sections
 In some rare cases, you may want to add a whole new section of pages to the rulebook.
 This can get pretty technical, so an example has been provided below on how best to set up your new rulebook section.

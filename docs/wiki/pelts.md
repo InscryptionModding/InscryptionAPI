@@ -1,12 +1,12 @@
-## Custom Pelts
----
+# Custom Pelts
+
 The pelts bought and sold by the Trapper and Tradder are comprised of two components: the CardInfo and the PeltData.
 
 The CardInfo represents the actual card that you can obtain and sell, and is created using the CardManager the same way as any regular card.  The PeltData on the other hand is created using the API's PeltManager.
 
 The PeltData determines how the CardInfo is handled by the Trapper and Trader.  This includes how much it costs to buy, how much the price increases over a run,and what and how many cards the Trader will offer for the pelt.
 
-### Adding a Custom Pelt
+## Adding a Custom Pelt
 The first step is making the card.
 ```csharp
 CardInfo bonePeltInfo = CardManager.New(PluginGuid, "Bone Pelt", "Bone Pelt", 0, 2);
@@ -32,8 +32,8 @@ PeltManager.CustomPeltData bonePelt = PeltManager.New(yourPluginGuid, bonePeltIn
 
 This pelt will now cost 3 Teeth to buy from the Trapper, and the Trader will offer you 8 cards to choose from for it; the offered cards will have 0 extra abilities added onto them as well.
 
-### Pelt Extensions
----
+## Pelt Extensions
+
 The following extensions are provided for further customisation:
 - **SetPluginGuid:** Sets the Guid of the plugin that's adding the pelt. Useful if you aren't using PeltManager.New() to create your pelt.
 - **SetBuyPrice:** Sets the base buy price of the pelt, meaning how much it costs initially before modifiers are added. Optionally sets the max buy price for the pelt as well (default price is 20).

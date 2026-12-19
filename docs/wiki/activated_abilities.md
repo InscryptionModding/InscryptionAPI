@@ -1,0 +1,115 @@
+# Additional Functionality for Activated Abilities
+
+The API adds a new class `ExtendedActivatedAbilityBehaviour` that adds additional functionality for use when making activated abilities.
+
+This new class changes how activated abilities are made a bit.
+As an example, if you were inheriting from the vanilla `ActivatedAbilityBehaviour`, you would override `BonesCost` to set the... Bones cost.
+`ExtendedActivatedAbilityBehaviour` moves that functionality to the virtual int `StartingBonesCost`, and `BonesCost` is now used to keep track of the total cost, modifiders included.
+
+Put simply, to set the starting cost(s), you override `StartingBonesCost`, `StartingEnergyCost`, or `StartingHealthCost`.
+
+There is also a new override `IEnumerator` `PostActivate()` that triggers after the main body of code.
+
+## Blood Cost
+This behaves exactly like the Blood cost for playing cards, where you have to sacrifice other cards on your side of the board in order to trigger an effect.
+
+The card info and card slot of sacrificed cards will be stored in the dictionary `currentSacrificedCardInfos`, with the `CardInfo` as the Key and the `CardSlot` as the Value.
+Use this if you want to manipulate sacrificed cards once they're gone, but do note that the dictionary is cleared once the ability's effect has finished.
+
+```c#
+public Dictionary<CardSlot, CardInfo> currentSacrificedCardInfos = new();
+
+public override IEnumerator Activate()
+{
+    // Create new copies of the sacrificed cards in their original board slots
+    foreach (KeyValuePair<CardSlot, CardInfo> valuePair in currentSacrificedCardInfos)
+    {
+        yield return Singleton<BoardManager>.Instance.CreateCardInSlot(valuePair.Value, valuePair.Key);
+    }
+}
+```
+
+## Health Cost
+This is easy enough to understand, it's a way of making an activated ability cost Health to use.
+If the cost is equal to the card's current Health, then it will die.
+
+You can set this by overriding `StartingHealthCost`.
+
+## Dynamic Activation Costs
+Using `ExtendedActivatedAbilityBehaviour`, you can change the cost of an activated ability during battle.
+
+By overriding `OnActivateBonesCostMod`, `OnActivateEnergyCostMod`, `OnActivateBloodCostMod`, or `OnActivateHealthCostMod`, you can make the ability's activation cost increase after it has been activated.
+```c#
+public class ActivateRepulsive : ExtendedActivatedAbilityBehaviour
+{
+    public static Ability abiliy;
+    public override Ability Ability => ability;
+    
+    public override int StartingBonesCost => 2;
+    public override int OnActivateBonesCostMod => 1;
+    
+    public override IEnumerator Activate()
+    {
+        yield return this.Effect();
+    }
+}
+```
+You can keep changing these modifier fields as well, if you want the cost to increase exponentially.
+
+```c#
+public override IEnumerator PostActivate();
+{
+    OnActivateBonesCostMod += 1;
+}
+```
+You have basically no limits on how or when you can change the activation cost.
+
+```c#
+public override IEnumerator OnUpkeep(bool playerUpkeep)
+{
+    bonesCostMod -= 1;
+}
+```
+This will reduce the Bones activation cost by 1 on upkeep.
+
+Note that `bonesCostMod` was used here instead of `OnActivateBonesCostMod`; The `OnActivate...` fields are used for changing the cost every activation, while the `...CostMod` fields are used for everything else.
+Importantly, the `...CostMod` fields keep track of the current cost modifier.
+
+```c#
+bonesCostMod = 0;
+```
+This resets the current Bones cost modifier.
+
+An additional note to make is that you're not limited to only modifying a single cost; you can increase any cost you want, even those that aren't initially required for activation.
+
+## Keeping Track of It All
+With the ability to modify a card's activation cost, the question of how to keep track of the new costs comes up.
+While it's entirely possible you have an incredible memory and can just hoof it from there, the API provides a simpler way for you to keep track of it all by updating the Rulebook description of your ability.
+
+When right-clicking the ability icon of a card, the API will grab the current activation costs and display them.
+This is unique to each card, so don't worry about keeping track of multiple activation costs.
+
+To tell the API what part of the Rulebook description should be modified, you must use `[sigilcost:X]` where X is the initial activation cost.
+```c#
+string rulebookDescription = "Pay [sigilcost:1 Bone, 1 Energy] to do a thing, then increase its activation cost by 1 Energy."
+
+AbilityManager.New(pluginGuid, rulebookName, rulebookDescription, typeof(T), "artpath.png");
+```
+
+## Triggering `OnResolveOnBoard`
+In Act 2, upon playing a card with an activated ability you will trigger a tutorial explaining how they work.
+In order to ensure this code runs, you are prevented from overriding `OnResolveOnBoard`, both in the vanilla behaviour and in this extended version.
+
+Worry not however, for there is a workaround: the new virtual methods `RespondsToPostResolveOnBoard()` and `OnPostResolveOnBoard()` can be overridden instead to the same effect.
+
+```c#
+public override IEnumerator RespondsToPostResolveOnBoard()
+{
+    return true;
+}
+
+public override IEnumerator OnPostResolveOnBoard()
+{
+    // put your code here
+}
+```
