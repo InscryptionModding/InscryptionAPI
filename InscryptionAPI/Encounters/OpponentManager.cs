@@ -150,6 +150,13 @@ public static class OpponentManager
     }
 
     /// <summary>
+    /// Unregisters a custom Opponent with the given ID.
+    /// </summary>
+    /// <param name="opp">The ID of the custom opponent to unregister.</param>
+    /// <returns>True if the custom opponent was successfully unregistered.</returns>
+    public static bool Remove(Opponent.Type opp) => NewOpponents.Remove(NewOpponents.FirstOrDefault(x => x.Id == type));
+
+    /// <summary>
     /// The list of opponents that will be fought in Act 1 in the current run.
     /// </summary>
     public static List<Opponent.Type> RunStateOpponents

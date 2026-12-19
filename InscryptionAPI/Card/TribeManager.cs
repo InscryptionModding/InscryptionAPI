@@ -71,9 +71,9 @@ public static class TribeManager
     /// </summary>
     public readonly static ReadOnlyCollection<Card.TribeInfo> BaseGameTribes = new(GenBaseGameTribeList());
     /// <summary>
-    /// All of modded tribes.
+    /// All modded tribes added through the API.
     /// </summary>
-    private static readonly ReadOnlyCollection<Card.TribeInfo> NewTribes = new(tribes);
+    private static readonly ObservableCollection<Card.TribeInfo> NewTribes = new(tribes);
 
 
     /// <summary>
@@ -214,6 +214,19 @@ public static class TribeManager
     public static Tribe Add(string guid, string name, string pathToTribeIcon = null, bool appearInTribeChoices = false, string pathToChoiceCardBackTexture = null) {
         return Add(guid, name, "", "", pathToTribeIcon, appearInTribeChoices, pathToChoiceCardBackTexture);
     }
+
+    /// <summary>
+    /// Unregisters a custom tribe with the given ID.
+    /// </summary>
+    /// <param name="tr">The ID of the custom tribe to unregister.</param>
+    /// <returns>True if the custom tribe was successfully unregistered.</returns>
+    public static bool Remove(Tribe tr) => NewTribes.Remove(NewTribes.FirstOrDefault(x => x.tribe == tr));
+    /// <summary>
+    /// Unregisters the given custom tribe.
+    /// </summary>
+    /// <param name="tr">The custom tribe to unregister.</param>
+    /// <returns>True if the custom tribe was successfully unregistered.</returns>
+    public static bool Remove(Card.TribeInfo tr) => NewTribes.Remove(tr);
 
     /// <summary>
     /// Determines if the given <see cref="Tribe"/> was added by a mod.

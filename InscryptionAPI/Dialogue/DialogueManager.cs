@@ -83,6 +83,13 @@ public static class DialogueManager
     }
 
     /// <summary>
+    /// Unregisters a custom dialogue event.
+    /// </summary>
+    /// <param name="ev">The custom dialogue event to unregister.</param>
+    /// <returns>True if the dialogue event was successfully unregistered.</returns>
+    public static bool Remove(DialogueEvent ev) => CustomDialogue.Remove(CustomDialogue.First(x => x.DialogueEvent == ev));
+
+    /// <summary>
     /// Adds a new colour code that can be used in dialogue events to colour text.
     /// <br/><br/>
     /// Colour codes are in the following format:<br/>
