@@ -726,7 +726,7 @@ article {
     margin-bottom: -3.5rem;
 }
 
-article::after {
+html.wiki-documentation article::after {
     content: "Below are the Quick Guide Navigation Buttons:";
     display: block;
     padding: 1rem;
