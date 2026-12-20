@@ -417,44 +417,32 @@ body > footer, body[data-layout="landing"] > footer {
 }
 
 .content h1,
-.content .h1,
-.content h1 code,
-.content .h1 code {
+.content .h1 {
     font-size: var(--h1-font-size) !important;
 }
 
 .content h2,
-.content .h2,
-.content h2 code,
-.content .h2 code {
+.content .h2 {
     font-size: var(--h2-font-size) !important;
 }
 
 .content h3,
-.content .h3,
-.content h3 code,
-.content .h3 code {
+.content .h3 {
     font-size: var(--h3-font-size) !important;
 }
 
 .content h4,
-.content .h4,
-.content h4 code,
-.content .h4 code {
+.content .h4 {
     font-size: var(--h4-font-size) !important;
 }
 
 .content h5,
-.content .h5,
-.content h5 code,
-.content .h5 code {
+.content .h5 {
     font-size: var(--h5-font-size) !important;
 }
 
 .content h6,
-.content .h6,
-.content h6 code,
-.content .h6 code {
+.content .h6 {
     font-size: var(--h6-font-size) !important;
 }
 
@@ -469,22 +457,24 @@ body > footer, body[data-layout="landing"] > footer {
 .content h5,
 .content .h5,
 .content h6,
-.content .h6,
-.content h1 code,
-.content .h1 code,
-.content h2 code,
-.content .h2 code,
-.content h3 code,
-.content .h3 code,
-.content h4 code,
-.content .h4 code,
-.content h5 code,
-.content .h5 code,
-.content h6 code,
-.content .h6 code {
+.content .h6 {
     line-height: var(--heading-line-height);
     letter-spacing: var(--heading-letter-spacing);
     word-spacing: var(--heading-word-spacing);
+}
+
+.content :is(
+    h1, .h1,
+    h2, .h2,
+    h3, .h3,
+    h4, .h4,
+    h5, .h5,
+    h6, .h6
+) code {
+    font-size: inherit !important;
+    line-height: inherit;
+    letter-spacing: inherit;
+    word-spacing: inherit;
 }
 
 .toc ul {
@@ -707,6 +697,10 @@ div.mermaidTooltip {
 #nextArticle {
     border: 4px solid var(--bs-border-color, #444);
     background: var(--bs-tertiary-bg, #444);
+}
+
+html:not(.wiki-documentation) #nextArticle {
+    visibility: hidden;
 }
 
 body:not([data-search])[data-layout=""] > main > .content > .contribution, body:not([data-search])[data-layout=""] > main > .content > .next-article, body:not([data-search])[data-layout="conceptual"] > main > .content > .contribution, body:not([data-search])[data-layout="conceptual"] > main > .content > .next-article {
