@@ -417,32 +417,44 @@ body > footer, body[data-layout="landing"] > footer {
 }
 
 .content h1,
-.content .h1 {
+.content .h1,
+.content h1 code,
+.content .h1 code {
     font-size: var(--h1-font-size) !important;
 }
 
 .content h2,
-.content .h2 {
+.content .h2,
+.content h2 code,
+.content .h2 code {
     font-size: var(--h2-font-size) !important;
 }
 
 .content h3,
-.content .h3 {
+.content .h3,
+.content h3 code,
+.content .h3 code {
     font-size: var(--h3-font-size) !important;
 }
 
 .content h4,
-.content .h4 {
+.content .h4,
+.content h4 code,
+.content .h4 code {
     font-size: var(--h4-font-size) !important;
 }
 
 .content h5,
-.content .h5 {
+.content .h5,
+.content h5 code,
+.content .h5 code {
     font-size: var(--h5-font-size) !important;
 }
 
 .content h6,
-.content .h6 {
+.content .h6,
+.content h6 code,
+.content .h6 code {
     font-size: var(--h6-font-size) !important;
 }
 
@@ -457,7 +469,19 @@ body > footer, body[data-layout="landing"] > footer {
 .content h5,
 .content .h5,
 .content h6,
-.content .h6 {
+.content .h6,
+.content h1 code,
+.content .h1 code,
+.content h2 code,
+.content .h2 code,
+.content h3 code,
+.content .h3 code,
+.content h4 code,
+.content .h4 code,
+.content h5 code,
+.content .h5 code,
+.content h6 code,
+.content .h6 code {
     line-height: var(--heading-line-height);
     letter-spacing: var(--heading-letter-spacing);
     word-spacing: var(--heading-word-spacing);
