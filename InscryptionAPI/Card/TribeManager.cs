@@ -59,9 +59,7 @@ public static class TribeManager
     /// Legacy representation of <see cref="InscryptionAPI.Card.TribeInfo"/>.
     /// </summary>
     [Obsolete("Use InscryptionAPI.Card.TribeInfo instead.")]
-    public class TribeInfo : InscryptionAPI.Card.TribeInfo
-    {
-    }
+    public class TribeInfo : InscryptionAPI.Card.TribeInfo { }
     
     private static readonly List<Card.TribeInfo> tribes = new();
     private static readonly List<Tribe> tribeTypes = new();
@@ -242,9 +240,12 @@ public static class TribeManager
     /// <remarks>Only custom tribes have an associated <see cref="TribeInfo"/>; returns null for vanilla tribes.</remarks>
     [Obsolete("Use GetModdedTribeInfo Instead.")]
     public static TribeInfo GetCustomTribeInfo(Tribe tribe) => null;
+
     /// <summary>
-    /// Retrieves the <see cref="TribeInfo"/> object associated with the given <see cref="Tribe"/> enum value.
+    /// Retrieves the <see cref="Card.TribeInfo"/> object associated with the given <see cref="Tribe"/> enum value.
     /// </summary>
+    /// <param name="tribe">Tribe to retrieve the <see cref="Card.TribeInfo"/> of.</param>
+    /// <remarks>Only custom tribes have an associated <see cref="Card.TribeInfo"/>; returns null for vanilla tribes.</remarks>
     public static InscryptionAPI.Card.TribeInfo GetModdedTribeInfo(Tribe tribe) => tribes.Find(x => x.tribe == tribe);
 
     /// <summary>
@@ -320,7 +321,7 @@ public static class TribeManager
         if (info == null || __instance.tribeIconRenderers.Count == 0)
             return;
 
-        foreach (TribeInfo tribeInfo in tribes) {
+        foreach (Card.TribeInfo tribeInfo in tribes) {
             if (tribeInfo?.icon == null || info.IsNotOfTribe(tribeInfo.tribe))
                 continue;
 
