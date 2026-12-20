@@ -71,8 +71,8 @@ In terms of Configuration we offer the following Configs:
 | :-------------------: | :---------------------------------------------------------------------------------------------------------------------------- | -------------------: |
 | Enable Sigil Disabler | Whether Sigil Disabler should be active or not.                                                                               |               `true` |
 | Enable Sigil Enabler  | Whether Sigil Enabler should be active or not.                                                                                |               `true` |
-|   Never Hide Sigils   | The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the [GUID]_[Name] convention. | `new List<string>()` |
-|   Never Show Sigils   | The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the [GUID]_[Name] convention.  | `new List<string>()` |
+|   Never Hide Sigils   | The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the `[GUID]_[Name]` convention. | `new List<string>()` |
+|   Never Show Sigils   | The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the `[GUID]_[Name]` convention.  | `new List<string>()` |
 
 #### Updating Variables
 
