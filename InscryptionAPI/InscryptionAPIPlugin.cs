@@ -127,8 +127,8 @@ public class InscryptionAPIPlugin : BaseUnityPlugin
     {
         Logger = base.Logger;
         Directory = Path.GetDirectoryName(Info.Location);
-        if (TextureHelper.BaseGameCustomAppearancesPublic.IsNullOrEmpty())
-            TextureHelper.InstantiateBaseGameCustomAppearances();
+        //if (TextureHelper.BaseGameCustomAppearancesPublic.IsNullOrEmpty())
+        //    TextureHelper.InstantiateBaseGameCustomAppearances();
 
         HarmonyInstance.PatchAll(InscryptionAPIPlugin.APIAssembly);
     }

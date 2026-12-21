@@ -27,6 +27,129 @@ public static class ResourceBankManager {
         public bool OverrideExistingResource;
     }
 
+    /// <summary>
+    /// IDs for easily retrieving vanilla decals through the API.
+    /// </summary>
+    public enum VanillaDecal {
+        /// <summary>
+        /// Used by Great White.
+        /// </summary>
+        Blood_1,
+        /// <summary>
+        /// Used by Great White.
+        /// </summary>
+        Blood_2,
+        /// <summary>
+        /// Used by Great White.
+        /// </summary>
+        Blood_3,
+        /// <summary>
+        /// Used by Great White.
+        /// </summary>
+        Blood_4,
+        /// <summary>
+        /// Used by Child 13.
+        /// </summary>
+        Child,
+        /// <summary>
+        /// Used by Mycologists.
+        /// </summary>
+        Fungus,
+        /// <summary>
+        /// Used by Goobert.
+        /// </summary>
+        Paint_1,
+        /// <summary>
+        /// Used by Goobert.
+        /// </summary>
+        Paint_2,
+        /// <summary>
+        /// Used by Goobert.
+        /// </summary>
+        Paint_3,
+        /// <summary>
+        /// Used by The Smoke.
+        /// </summary>
+        Smoke,
+        /// <summary>
+        /// Used by Greater Smoke.
+        /// </summary>
+        Smoke_AbilityHole,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_1,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_2,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_3,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_4,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_5,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_6,
+        /// <summary>
+        /// Used by Long Elk.
+        /// </summary>
+        Snelk_Main,
+        /// <summary>
+        /// Used by Mycologists.
+        /// </summary>
+        Stitches
+    }
+
+    public enum VanillaScaleWeight {
+        Weight,
+        Weight_Bolt,
+        Weight_DataFile_B,
+        Weight_DataFile_GB,
+        Weight_DataFile_KB,
+        Weight_DataFile_MB,
+        Weight_EyeBall,
+        Weight_RealTooth,
+        Weight_Skull
+    }
+
+    /// <summary>
+    /// The resource path Inscryption uses to retrieve vanilla ability icons.
+    /// </summary>
+    public const string ABILITY_ICONS_PATH = "Art/Cards/AbilityIcons/";
+    /// <summary>
+    /// The resource path Inscryption uses to retrieve card battle idle events.
+    /// </summary>
+    public const string CARD_BATTLE_IDLE_EVENTS_PATH = "Prefabs/Environment/CardBattleIdleEvents/";
+    /// <summary>
+    /// The resource path Inscryption uses to retrieve decals.
+    /// </summary>
+    public const string DECALS_PATH = "Art/Cards/Decals/";
+    /// <summary>
+    /// The resource path Inscryption uses to retrieve scale weight prefabs.
+    /// </summary>
+    public const string SCALE_WEIGHT_PATH = "Prefabs/Environment/ScaleWeights/";
+    /// <summary>
+    /// The resource path Inscryption uses to retrieve table effect prefabs.
+    /// </summary>
+    public const string TABLE_EFFECTS_PATH = "Prefabs/Environment/TableEffects/";
+    /// <summary>
+    /// The resource path used by the API to store custom resources intended to be shared between mods.
+    /// </summary>
+    public const string API_RESOURCES_TEXTURES_PATH = "InscryptionAPI/ModResources/Textures/";
+    /// <summary>
+    /// The resource path used by the API to store custom resources intended to be shared between mods.
+    /// </summary>
+    public const string API_RESOURCES_SPRITES_PATH = "InscryptionAPI/ModResources/Sprites/";
+
     private static readonly List<ResourceData> CustomResources = new();
 
     /// <summary>
@@ -85,7 +208,7 @@ public static class ResourceBankManager {
     /// <param name="prefab">The scales weight <see cref="GameObject"/>.</param>
     /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
     public static ResourceData AddScaleWeightPrefab(string pluginGUID, string resourceName, GameObject prefab, bool overrideExistingAsset = false) {
-        return Add(pluginGUID, "Prefabs/Environment/ScaleWeights/" + resourceName, prefab, overrideExistingAsset);
+        return Add(pluginGUID, SCALE_WEIGHT_PATH + resourceName, prefab, overrideExistingAsset);
     }
 
     /// <summary>
@@ -99,7 +222,7 @@ public static class ResourceBankManager {
     /// <param name="eventPrefab">The <see cref="GameObject"/> for the <see cref="CardBattleIdleEvent"/>.</param>
     /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
     public static ResourceData AddCardBattleIdleEvent(string pluginGUID, string resourceName, GameObject eventPrefab, bool overrideExistingAsset = false) {
-        return Add(pluginGUID, "Prefabs/Environment/CardBattleIdleEvents/" + resourceName, eventPrefab, overrideExistingAsset);
+        return Add(pluginGUID, CARD_BATTLE_IDLE_EVENTS_PATH + resourceName, eventPrefab, overrideExistingAsset);
     }
 
     /// <summary>
@@ -124,7 +247,7 @@ public static class ResourceBankManager {
     /// <param name="tableEffectPrefab">The <see cref="GameObject"/> for the table effect.</param>
     /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
     public static ResourceData AddTableEffect(string pluginGUID, string resourceName, GameObject tableEffectPrefab, bool overrideExistingAsset = false) {
-        return Add(pluginGUID, "Prefabs/Environment/TableEffects/" + resourceName, tableEffectPrefab, overrideExistingAsset);
+        return Add(pluginGUID, TABLE_EFFECTS_PATH + resourceName, tableEffectPrefab, overrideExistingAsset);
     }
 
     /// <summary>
@@ -139,25 +262,106 @@ public static class ResourceBankManager {
     }
 
     /// <summary>
-    /// Adds a custom Texture resource located at the path Inscryption uses to retrieve ability icons.
+    /// Adds a custom <see cref="Texture"/> resource located at the path Inscryption uses to retrieve ability icons.
     /// </summary>
     /// <param name="pluginGUID">The GUID of the plugin adding the resource.</param>
     /// <param name="resourceName">The name used to identify the resource. Used when retrieving it from the <see cref="ResourceBank"/>.</param>
     /// <param name="iconTexture">The ability icon's texture.</param>
     /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
     public static ResourceData AddAbilityIcon(string pluginGUID, string resourceName, Texture iconTexture, bool overrideExistingAsset = false) {
-        return Add(pluginGUID, "Art/Cards/AbilityIcons/" + resourceName, iconTexture, overrideExistingAsset);
+        return Add(pluginGUID, ABILITY_ICONS_PATH + resourceName, iconTexture, overrideExistingAsset);
     }
 
     /// <summary>
-    /// Adds a custom Texture resource located at the path Inscryption uses to retrieve card decal textures.
+    /// Adds a custom <see cref="Texture"/> resource located at the path Inscryption uses to retrieve card decal textures.
     /// </summary>
     /// <param name="pluginGUID">The GUID of the plugin adding the resource.</param>
     /// <param name="resourceName">The name used to identify the resource. Used when retrieving it from the <see cref="ResourceBank"/>.</param>
     /// <param name="decalTexture">The decal texture.</param>
     /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
     public static ResourceData AddDecal(string pluginGUID, string resourceName, Texture decalTexture, bool overrideExistingAsset = false) {
-        return Add(pluginGUID, "Art/Cards/Decals/" + resourceName, decalTexture, overrideExistingAsset);
+        return Add(pluginGUID, DECALS_PATH + resourceName, decalTexture, overrideExistingAsset);
+    }
+
+    /// <summary>
+    /// Adds a custom <see cref="Texture"/> resource located at the path the API uses to store shared modding resources.
+    /// </summary>
+    /// <param name="pluginGUID">The GUID of the plugin adding the resource.</param>
+    /// <param name="resourceKey">The name used to identify the resource. Used when retrieving it from the <see cref="ResourceBank"/>.</param>
+    /// <param name="texture">The custom texture.</param>
+    /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
+    public static ResourceData AddSharedModResource(string pluginGUID, string resourceKey, Texture texture, bool overrideExistingAsset = false) {
+        return Add(pluginGUID, API_RESOURCES_TEXTURES_PATH + resourceKey, texture, overrideExistingAsset);
+    }
+
+    /// <summary>
+    /// Adds a custom <see cref="Sprite"/> resource located at the path the API uses to store shared modding resources.
+    /// </summary>
+    /// <param name="pluginGUID">The GUID of the plugin adding the resource.</param>
+    /// <param name="resourceKey">The name used to identify the resource. Used when retrieving it from the <see cref="ResourceBank"/>.</param>
+    /// <param name="sprite">The custom sprite.</param>
+    /// <param name="overrideExistingAsset">If we should override any existing asset that shares this resource's path.</param>
+    public static ResourceData AddSharedModResource(string pluginGUID, string resourceKey, Sprite sprite, bool overrideExistingAsset = false) {
+        return Add(pluginGUID, API_RESOURCES_SPRITES_PATH + resourceKey, sprite, overrideExistingAsset);
+    }
+
+    /// <summary>
+    /// Retrieves a shared mod resource <see cref="Texture"/> with the given key.
+    /// </summary>
+    /// <param name="key">The name of the shared mod resource.</param>
+    /// <param name="pluginGuid">The GUID of the plugin that added the modded resource. Used if multiple resources share the same key.</param>
+    /// <returns>The texture with the given key and GUID, or null.</returns>
+    public static Texture GetSharedModResourceTexture(string key, string pluginGuid = null) {
+        List<ResourceData> allData = CustomResources.FindAll(x => x.Resource.path == API_RESOURCES_TEXTURES_PATH + key);
+        if (allData.Count > 1 && !string.IsNullOrEmpty(pluginGuid)) {
+            allData.RemoveAll(x => x.PluginGUID != pluginGuid);
+        }
+
+        if (allData.Count == 0) {
+            InscryptionAPIPlugin.Logger.LogWarning($"Could not find shared mod texture with key [{key}] and GUID [{pluginGuid}]");
+            return null;
+        }
+
+        return allData[0].Resource.asset as Texture;
+    }
+
+    /// <summary>
+    /// Retrieves a shared mod resource <see cref="Sprite"/> with the given key.
+    /// </summary>
+    /// <param name="key">The name of the shared mod resource.</param>
+    /// <param name="pluginGuid">The GUID of the plugin that added the modded resource. Used if multiple resources share the same key.</param>
+    /// <returns>The texture with the given key and GUID, or null.</returns>
+    public static Sprite GetSharedModResourceSprite(string key, string pluginGuid = null) {
+        List<ResourceData> allData = CustomResources.FindAll(x => x.Resource.path == API_RESOURCES_SPRITES_PATH + key);
+        if (allData.Count > 1 && !string.IsNullOrEmpty(pluginGuid)) {
+            allData.RemoveAll(x => x.PluginGUID != pluginGuid);
+        }
+
+        if (allData.Count == 0) {
+            InscryptionAPIPlugin.Logger.LogWarning($"Could not find shared mod texture with key [{key}] and GUID [{pluginGuid}]");
+            return null;
+        }
+
+        return allData[0].Resource.asset as Sprite;
+    }
+
+    /// <summary>
+    /// Retrieves a vanilla decal <see cref="Texture"/>.
+    /// </summary>
+    /// <param name="id">The ID of the decal you want to retrieve.</param>
+    /// <returns>The decal texture with the given ID.</returns>
+    public static Texture GetVanillaDecal(VanillaDecal id) {
+        string key = "decal_" + id.ToString().ToLowerInvariant();
+        return ResourceBank.Get<Texture>(DECALS_PATH + key);
+    }
+
+    /// <summary>
+    /// Retrieves a vanilla scale weight <see cref="GameObject"/>.
+    /// </summary>
+    /// <param name="id">The ID of the scale weight you want to retrieve.</param>
+    /// <returns>The weight prefab with the given ID.</returns>
+    public static GameObject GetVanillaScaleWeight(VanillaScaleWeight id) {
+        return ResourceBank.Get<GameObject>(SCALE_WEIGHT_PATH + id.ToString());
     }
 
     [HarmonyPatch(typeof(ResourceBank), "Awake", new Type[] { })]
