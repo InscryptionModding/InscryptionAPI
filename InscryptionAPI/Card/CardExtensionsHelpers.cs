@@ -348,7 +348,7 @@ public static partial class CardExtensions
     /// <returns>A list of Abilities from the <see cref="PlayableCard"/> and underlying <see cref="CardInfo"/> object.</returns>
     public static List<Ability> AllAbilities(this PlayableCard playableCard)
     {
-        return playableCard.GetAbilitiesFromAllMods().Concat(playableCard.Info.Abilities).ToList();
+        return playableCard.GetAbilitiesFromAllMods().Concat(playableCard.Info.DefaultAbilities).ToList();
     }
     /// <summary>
     /// A variant of <see cref="AllAbilities(PlayableCard)"/> that can account for negated abilities in this card's <see cref="PlayableCard.TemporaryMods"/>.

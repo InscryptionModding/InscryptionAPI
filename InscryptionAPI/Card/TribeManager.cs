@@ -2,9 +2,9 @@ using DiskCardGame;
 using HarmonyLib;
 using InscryptionAPI.Guid;
 using InscryptionAPI.Helpers;
+using Sirenix.Utilities;
 using System.Collections.ObjectModel;
 using System.Reflection;
-using Sirenix.Utilities;
 using UnityEngine;
 
 namespace InscryptionAPI.Card;
@@ -59,27 +59,85 @@ public static class TribeManager
     /// Legacy representation of <see cref="InscryptionAPI.Card.TribeInfo"/>.
     /// </summary>
     [Obsolete("Use InscryptionAPI.Card.TribeInfo instead.")]
-    public class TribeInfo : InscryptionAPI.Card.TribeInfo
-    {
-    }
+    public class TribeInfo : InscryptionAPI.Card.TribeInfo { }
     
-    private static readonly List<TribeInfo> tribes = new();
+    private static readonly List<Card.TribeInfo> tribes = new();
     private static readonly List<Tribe> tribeTypes = new();
+    
     /// <summary>
-    /// All modded TribeInfos added through the API.
+    /// All of the vanilla game's tribes.
     /// </summary>
-    [Obsolete("Use AllModdedTribes Instead.")]
-    public static readonly ReadOnlyCollection<TribeInfo> NewTribes = new(tribes);
+    public readonly static ReadOnlyCollection<Card.TribeInfo> BaseGameTribes = new(GenBaseGameTribeList());
+    /// <summary>
+    /// All modded tribes added through the API.
+    /// </summary>
+    private static readonly ObservableCollection<Card.TribeInfo> NewTribes = new(tribes);
+
+
     /// <summary>
     /// All modded tribes added through the API.
     /// </summary>
     public static IReadOnlyList<InscryptionAPI.Card.TribeInfo> AllModdedTribes => NewTribes;
+    
     /// <summary>
     /// All modded tribe IDs added through the API.
     /// </summary>
     public static readonly ReadOnlyCollection<Tribe> NewTribesTypes = new(tribeTypes);
 
     private static readonly Texture2D TribeIconMissing = TextureHelper.GetImageAsTexture("tribeicon_none.png", Assembly.GetExecutingAssembly());
+
+    private static List<Card.TribeInfo> GenBaseGameTribeList() {
+        List<Card.TribeInfo> baseInfos = new() {
+            new() {
+                displayedName = "Bird",
+                description = "Vanilla bird tribe",
+                tribe = Tribe.Bird,
+                tribeChoice = true,
+                icon = ResourceBank.Get<Sprite>("Art/Cards/TribeIcons/tribeicon_bird"),
+                cardback = ResourceBank.Get<Texture2D>("Art/Cards/RewardBacks/card_rewardback_bird")
+            },
+            new() {
+                displayedName = "Canine",
+                description = "Vanilla canine tribe",
+                tribe = Tribe.Canine,
+                tribeChoice = true,
+                icon = ResourceBank.Get<Sprite>("Art/Cards/TribeIcons/tribeicon_canine"),
+                cardback = ResourceBank.Get<Texture2D>("Art/Cards/RewardBacks/card_rewardback_canine")
+            },
+            new() {
+                displayedName = "Hooved",
+                description = "Vanilla hooved tribe",
+                tribe = Tribe.Hooved,
+                tribeChoice = true,
+                icon = ResourceBank.Get<Sprite>("Art/Cards/TribeIcons/tribeicon_hooved"),
+                cardback = ResourceBank.Get<Texture2D>("Art/Cards/RewardBacks/card_rewardback_hooved")
+            },
+            new() {
+                displayedName = "Insect",
+                description = "Vanilla insect tribe",
+                tribe = Tribe.Insect,
+                tribeChoice = true,
+                icon = ResourceBank.Get<Sprite>("Art/Cards/TribeIcons/tribeicon_insect"),
+                cardback = ResourceBank.Get<Texture2D>("Art/Cards/RewardBacks/card_rewardback_insect")
+            },
+            new() {
+                displayedName = "Reptile",
+                description = "Vanilla reptile tribe",
+                tribe = Tribe.Reptile,
+                tribeChoice = true,
+                icon = ResourceBank.Get<Sprite>("Art/Cards/TribeIcons/tribeicon_reptile"),
+                cardback = ResourceBank.Get<Texture2D>("Art/Cards/RewardBacks/card_rewardback_reptile")
+            },
+            new() {
+                displayedName = "Squirrel",
+                description = "Vanilla squirrel tribe",
+                tribe = Tribe.Squirrel,
+                tribeChoice = false,
+                icon = ResourceBank.Get<Sprite>("Art/Cards/TribeIcons/tribeicon_squirrel")
+            }
+        };
+        return baseInfos;
+    }
 
     /// <summary>
     /// Adds a new tribe to the game.
@@ -96,7 +154,7 @@ public static class TribeManager
     {
         Tribe tribe = GuidManager.GetEnumValue<Tribe>(guid, name);
         Texture2D cardbackTexture = choiceCardbackTexture ?? (appearInTribeChoices ? MakePlaceholderCardback(tribeIcon) : null);
-        TribeInfo info = new()
+        Card.TribeInfo info = new()
         {
             guid = guid,
             name = name,
@@ -156,6 +214,19 @@ public static class TribeManager
     }
 
     /// <summary>
+    /// Unregisters a custom tribe with the given ID.
+    /// </summary>
+    /// <param name="tr">The ID of the custom tribe to unregister.</param>
+    /// <returns>True if the custom tribe was successfully unregistered.</returns>
+    public static bool Remove(Tribe tr) => NewTribes.Remove(NewTribes.FirstOrDefault(x => x.tribe == tr));
+    /// <summary>
+    /// Unregisters the given custom tribe.
+    /// </summary>
+    /// <param name="tr">The custom tribe to unregister.</param>
+    /// <returns>True if the custom tribe was successfully unregistered.</returns>
+    public static bool Remove(Card.TribeInfo tr) => NewTribes.Remove(tr);
+
+    /// <summary>
     /// Determines if the given <see cref="Tribe"/> was added by a mod.
     /// </summary>
     /// <param name="tribe">The <see cref="Tribe"/> to check.</param>
@@ -168,11 +239,14 @@ public static class TribeManager
     /// <param name="tribe">Tribe to retrieve the <see cref="TribeInfo"/> of.</param>
     /// <remarks>Only custom tribes have an associated <see cref="TribeInfo"/>; returns null for vanilla tribes.</remarks>
     [Obsolete("Use GetModdedTribeInfo Instead.")]
-    public static TribeInfo GetCustomTribeInfo(Tribe tribe) => tribes.Find(x => x.tribe == tribe);
+    public static TribeInfo GetCustomTribeInfo(Tribe tribe) => null;
+
     /// <summary>
-    /// Retrieves the <see cref="TribeInfo"/> object associated with the given <see cref="Tribe"/> enum value.
+    /// Retrieves the <see cref="Card.TribeInfo"/> object associated with the given <see cref="Tribe"/> enum value.
     /// </summary>
-    public static InscryptionAPI.Card.TribeInfo GetModdedTribeInfo(Tribe tribe) => GetCustomTribeInfo(tribe);
+    /// <param name="tribe">Tribe to retrieve the <see cref="Card.TribeInfo"/> of.</param>
+    /// <remarks>Only custom tribes have an associated <see cref="Card.TribeInfo"/>; returns null for vanilla tribes.</remarks>
+    public static InscryptionAPI.Card.TribeInfo GetModdedTribeInfo(Tribe tribe) => tribes.Find(x => x.tribe == tribe);
 
     /// <summary>
     /// Returns the icon texture associated with the given <see cref="Tribe"/>.
@@ -182,7 +256,7 @@ public static class TribeManager
     public static Texture2D GetTribeIcon(Tribe tribe, bool useMissingIconIfNull = true) {
         Texture2D texture2D = null;
         if (IsCustomTribe(tribe)) {
-            foreach (TribeInfo tribeInfo in NewTribes) {
+            foreach (Card.TribeInfo tribeInfo in NewTribes) {
                 if (tribeInfo.tribe != tribe)
                     continue;
 
@@ -247,7 +321,7 @@ public static class TribeManager
         if (info == null || __instance.tribeIconRenderers.Count == 0)
             return;
 
-        foreach (TribeInfo tribeInfo in tribes) {
+        foreach (Card.TribeInfo tribeInfo in tribes) {
             if (tribeInfo?.icon == null || info.IsNotOfTribe(tribeInfo.tribe))
                 continue;
 
