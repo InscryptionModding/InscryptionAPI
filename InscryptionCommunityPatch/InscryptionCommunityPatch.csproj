@@ -4,7 +4,7 @@
         <RuntimeIdentifiers>win-x64;win-x86;win-arm64;linux-x64;linux-arm;linux-arm64;linux-musl-x64;linux-musl-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>
         <AssemblyName>InscryptionCommunityPatch</AssemblyName>
         <Description>The Community Patches For Inscryption which fixes a ton of bugs with the underlying game and adds some new functionality to it.</Description>
-        <Version>2.24.2</Version>
+        <Version>2.25.0</Version>
         <Authors>Cyantist, IngoH, WhistleWind, Chaosyr and Contibutors</Authors>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>Latest</LangVersion>

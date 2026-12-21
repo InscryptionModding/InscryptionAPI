@@ -46,7 +46,7 @@ public class InscryptionAPIPlugin : BaseUnityPlugin
     /// <summary>
     /// This is the Version of the Inscryption API you are using.
     /// </summary>
-    internal const string ModVer = "2.24.2";
+    internal const string ModVer = "2.25.0";
 
     /// <summary>
     /// The Inscryption API's Location as a Directory.
