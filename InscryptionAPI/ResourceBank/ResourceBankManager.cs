@@ -342,11 +342,10 @@ public static class ResourceBankManager {
     /// <param name="pluginGuid">The GUID of the plugin that added the modded resource. Used if multiple resources share the same key.</param>
     /// <returns>The texture with the given key and GUID, or null.</returns>
     public static Texture GetSharedModResourceTexture(string key, string pluginGuid = null) {
-        List<ResourceData> allData = CustomResources.FindAll(x => x.Resource.path == API_RESOURCES_TEXTURES_PATH + key);
-        if (allData.Count > 1 && !string.IsNullOrEmpty(pluginGuid)) {
-            allData.RemoveAll(x => x.PluginGUID != pluginGuid);
-        }
-
+        string path = API_RESOURCES_TEXTURES_PATH + key;
+        List<ResourceData> allData = CustomResources.FindAll(
+            x => x.Resource.path == path && (string.IsNullOrEmpty(pluginGuid) || x.PluginGUID == pluginGuid));
+        
         if (allData.Count == 0) {
             InscryptionAPIPlugin.Logger.LogWarning($"Could not find shared mod texture with key [{key}] and GUID [{pluginGuid}]");
             return null;
@@ -362,11 +361,10 @@ public static class ResourceBankManager {
     /// <param name="pluginGuid">The GUID of the plugin that added the modded resource. Used if multiple resources share the same key.</param>
     /// <returns>The texture with the given key and GUID, or null.</returns>
     public static Sprite GetSharedModResourceSprite(string key, string pluginGuid = null) {
-        List<ResourceData> allData = CustomResources.FindAll(x => x.Resource.path == API_RESOURCES_SPRITES_PATH + key);
-        if (allData.Count > 1 && !string.IsNullOrEmpty(pluginGuid)) {
-            allData.RemoveAll(x => x.PluginGUID != pluginGuid);
-        }
-
+        string path = API_RESOURCES_SPRITES_PATH + key;
+        List<ResourceData> allData = CustomResources.FindAll(
+            x => x.Resource.path == path && (string.IsNullOrEmpty(pluginGuid) || x.PluginGUID == pluginGuid));
+        
         if (allData.Count == 0) {
             InscryptionAPIPlugin.Logger.LogWarning($"Could not find shared mod texture with key [{key}] and GUID [{pluginGuid}]");
             return null;
