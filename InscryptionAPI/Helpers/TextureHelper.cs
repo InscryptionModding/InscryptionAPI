@@ -405,7 +405,7 @@ public static class TextureHelper
         Graphics.Blit(texture, tmp);
         RenderTexture previous = RenderTexture.active;
         RenderTexture.active = tmp;
-        Texture2D myTexture2D = new(texture.width, texture.height);
+        Texture2D myTexture2D = new(texture.width, texture.height, TextureFormat.RGBA32, false);
         myTexture2D.ReadPixels(new Rect(0, 0, tmp.width, tmp.height), 0, 0);
         myTexture2D.Apply();
         RenderTexture.active = previous;
