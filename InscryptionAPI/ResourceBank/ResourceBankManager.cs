@@ -109,15 +109,45 @@ public static class ResourceBankManager {
         Stitches
     }
 
+    /// <summary>
+    /// IDs mapping vanilla scale weight prefabs.
+    /// </summary>
     public enum VanillaScaleWeight {
+        /// <summary>
+        /// Default Act 1 weight
+        /// </summary>
         Weight,
+        /// <summary>
+        /// Default Act 3 weight
+        /// </summary>
         Weight_Bolt,
+        /// <summary>
+        /// Weight representing a really small file
+        /// </summary>
         Weight_DataFile_B,
+        /// <summary>
+        /// Weight representing a really big file
+        /// </summary>
         Weight_DataFile_GB,
+        /// <summary>
+        /// Weight representing a small file
+        /// </summary>
         Weight_DataFile_KB,
+        /// <summary>
+        /// Weight representing a big file
+        /// </summary>
         Weight_DataFile_MB,
+        /// <summary>
+        /// Weight used by the Dagger item
+        /// </summary>
         Weight_EyeBall,
+        /// <summary>
+        /// Weight used by the Pliers item
+        /// </summary>
         Weight_RealTooth,
+        /// <summary>
+        /// Default Grimora weight
+        /// </summary>
         Weight_Skull
     }
 
