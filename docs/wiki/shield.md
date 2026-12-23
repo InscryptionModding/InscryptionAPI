@@ -1,5 +1,5 @@
-## DamageShieldBehaviour
----
+# DamageShieldBehaviour
+
 Ever wanted to create your own version of the Armoured sigil, but were frustrated by the game's simplistic boolean logic for shields?
 Worry not! Using the API, you can now easily create your own!
 Simply create a class that inherits from DamageShieldBehaviour (or ActivatedDamageShieldBehaviour) and you're good to go.

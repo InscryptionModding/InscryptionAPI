@@ -1,4 +1,4 @@
-## The Rulebook
+# The Rulebook
 The Rulebook is a vital tool for the player while playing outside of Act 2.
 
 Every ability, stat icon, boon, and item that can appear in the current Act will have an entry in the book, providing information on what each one does.
@@ -15,4 +15,4 @@ Maybe you want an ability to always appear at the beginning of the Rulebook for 
 The former case can be easily handled with a simple patch to RuleBookInfo.ConstructPageData, but the latter can get fairly complicated.
 In either case, you can use the API's RuleBookManager to make this process simpler.
 
-\* *Items and Boons can be made to appear in multiple Acts or outside Act 1 by modifying their associated Full(...)Info.*
+> *Items and Boons can be made to appear in multiple Acts or outside Act 1 by modifying their associated Full(...)Info.*

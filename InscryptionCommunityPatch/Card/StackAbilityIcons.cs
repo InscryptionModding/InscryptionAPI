@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace InscryptionCommunityPatch.Card;
 
+/// <summary>
+/// Adds Handling for Stacking Abilities of the same type.
+/// </summary>
 [HarmonyPatch]
 public static class StackAbilityIcons
 {
@@ -25,6 +28,7 @@ public static class StackAbilityIcons
         TextureHelper.GetImageAsTexture("Stack_8.png", typeof(StackAbilityIcons).Assembly),
         TextureHelper.GetImageAsTexture("Stack_9.png", typeof(StackAbilityIcons).Assembly)
     };
+    
     private static readonly Texture2D[] MEDIUM_NUMBER_TEXTURES = new Texture2D[]
     {
         TextureHelper.GetImageAsTexture("Stack_0_med.png", typeof(StackAbilityIcons).Assembly),
@@ -38,6 +42,7 @@ public static class StackAbilityIcons
         TextureHelper.GetImageAsTexture("Stack_8_med.png", typeof(StackAbilityIcons).Assembly),
         TextureHelper.GetImageAsTexture("Stack_9_med.png", typeof(StackAbilityIcons).Assembly)
     };
+    
     private static readonly Sprite[] GBC_NUMBER_SPRITES = new Sprite[]
     {
         GetGBCNumberSprite(1),
@@ -54,7 +59,7 @@ public static class StackAbilityIcons
     private static Sprite GetGBCNumberSprite(int number)
     {
         string stackGBC = "stack_gbc.png";
-        if (!PatchPlugin.act2StackIconType.Value)
+        if (!PatchPlugin.configAct2StackIconNumberStyle.Value)
             stackGBC = "stack_gbc_alt.png";
 
         Texture2D texture = TextureHelper.GetImageAsTexture(stackGBC, typeof(StackAbilityIcons).Assembly);
@@ -297,7 +302,7 @@ public static class StackAbilityIcons
     {
         int preDistinctCount = __result.Count;
         __result = __result.Distinct().ToList();
-        if (PatchPlugin.doubleStackSplit.Value && __result.Count == 1 && preDistinctCount == 2 && AbilitiesUtil.GetInfo(__result[0]).canStack)
+        if (PatchPlugin.configDisplayStackableSigilsSeparately.Value && __result.Count == 1 && preDistinctCount == 2 && AbilitiesUtil.GetInfo(__result[0]).canStack)
         {
             __result.Add(__result[0]);
         }
@@ -340,7 +345,7 @@ public static class StackAbilityIcons
 
         if (count > 1) // we have a stack and need to add an override
         {
-            if (PatchPlugin.doubleStackSplit.Value && count == 2 && count == baseAbilities.Count)
+            if (PatchPlugin.configDisplayStackableSigilsSeparately.Value && count == 2 && count == baseAbilities.Count)
                 __instance.SetIcon(__instance.LoadIcon(info, ai, card != null && card.OpponentCard));
             else
                 __instance.SetIcon(PatchTexture(ability, (int)count));
@@ -353,7 +358,14 @@ public static class StackAbilityIcons
     {
         return RenderPixelAbilityStacks(__instance, abilities, card);
     }
-
+    
+    /// <summary>
+    /// The publicized function used to patch <see cref="GBC.PixelCardAbilityIcons.DisplayAbilities(System.Collections.Generic.List&lt;DiskCardGame.Ability&gt;, DiskCardGame.PlayableCard)"/>.
+    /// </summary>
+    /// <param name="__instance">The Instance of the <see cref="PixelCardAbilityIcons"/> class.</param>
+    /// <param name="abilities">The List of <see cref="Ability"/> we want to render.</param>
+    /// <param name="card">The <see cref="PlayableCard"/> to apply the stacked abilities to.</param>
+    /// <returns>False to return our custom patch logic.</returns>
     public static bool RenderPixelAbilityStacks(PixelCardAbilityIcons __instance, List<Ability> abilities, PlayableCard card)
     {
         List<GameObject> abilityIconGroups = __instance.abilityIconGroups;
@@ -374,7 +386,7 @@ public static class StackAbilityIcons
         if (grps.Count > 0 && grps.Count - 1 < abilityIconGroups.Count) // if there are displayable sigils and there are enough icon groups
         {
             // if there is only 1 ability and there are two stacks of it, render it twice
-            if (PatchPlugin.doubleStackSplit.Value && grps.Count == 1 && grps[0].Item2 == 2/* && AbilitiesUtil.GetInfo(grps[0].Item1).canStack*/)
+            if (PatchPlugin.configDisplayStackableSigilsSeparately.Value && grps.Count == 1 && grps[0].Item2 == 2/* && AbilitiesUtil.GetInfo(grps[0].Item1).canStack*/)
             {
                 //PatchPlugin.Logger.LogDebug($"Displaying {grps[0].Item1} twice");
                 grps[0] = new Tuple<Ability, int>(grps[0].Item1, 1);
@@ -443,6 +455,7 @@ public static class StackAbilityIcons
 
         return false;
     }
+    
     private static void AddStackCount(SpriteRenderer abilityRenderer, Ability ability, int count)
     {
         // And now my custom code to add the ability counter if we need to
@@ -478,6 +491,7 @@ public static class StackAbilityIcons
             PatchPlugin.Logger.LogDebug($"countTransform [{count - 1}]");
         }
     }
+    
     private static Sprite OverridePixelSprite(AbilityInfo abilityInfo, CardInfo cardInfo, PlayableCard card)
     {
         // countdown numbers for evolve and transformer
@@ -509,6 +523,11 @@ public static class StackAbilityIcons
         return abilityInfo.pixelIcon;
     }
 
+    /// <summary>
+    /// Modies the GBC Stack's Description to be the Stack Description passed in.
+    /// </summary>
+    /// <param name="input">The Stack Description to apply.</param>
+    /// <returns>The Stack Description formatted.</returns>
     public static string StackDescription(string input)
     {
         string[] lines = input.Split('\n');
