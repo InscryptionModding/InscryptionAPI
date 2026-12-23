@@ -204,11 +204,9 @@ public class Act1LatchAbilityFix {
     /// <param name="selectedSlot">The <see cref="CardSlot"/> of the card being latched.</param>
     public static void LatchCard(Latch instance, CardSlot selectedSlot) {
         CardModificationInfo mod = new() {
-            // these control rendering, so only set to true if said rendering won't butt everything
-            fromCardMerge = SaveManager.SaveFile.IsPart1,
-            fromLatch = SaveManager.SaveFile.IsPart3
+            fromLatch = true
         };
-        mod.SetExtendedProperty("LatchMod", true);
+        //mod.SetExtendedProperty("LatchMod", true);
 
         if (instance.LatchAbility != Ability.None) {
             mod.abilities.Add(instance.LatchAbility);
