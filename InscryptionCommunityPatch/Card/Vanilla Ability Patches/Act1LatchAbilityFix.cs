@@ -1,8 +1,10 @@
 using DiskCardGame;
 using HarmonyLib;
 using InscryptionAPI.Card;
+using InscryptionAPI.Helpers.Extensions;
 using Pixelplacement;
 using System.Collections;
+using System.Net.Configuration;
 using UnityEngine;
 
 namespace InscryptionCommunityPatch.Card;
@@ -86,116 +88,32 @@ public class Act1LatchAbilityFix {
         }
     }
 
+    [HarmonyPrefix, HarmonyPatch(typeof(CardAbilityIcons), nameof(CardAbilityIcons.UpdateAbilityIcons))]
+    private static void AddPaperLatchIcon(CardAbilityIcons __instance) {
+        if (__instance.latchIcon == null && __instance.totemIcons != null && __instance.totemIcons.Count > 0) {
+            GameObject obj = GameObject.Instantiate(__instance.totemIcons[0].gameObject);
+            __instance.latchIcon = obj.GetComponent<AbilityIconInteractable>();
+            __instance.latchIcon.SetMaterial(__instance.emissiveIconMat);
+            __instance.latchIcon.SetColor(GameColors.Instance.gold);
 
+            obj.transform.SetParent(__instance.transform, true);
+            obj.transform.localPosition = __instance.latchIcon.OriginalLocalPosition = new Vector3(0.224f, 0.4797f, 0f);
+            obj.transform.localScale = 0.8f * __instance.totemIcons[0].transform.localScale;
+            obj.transform.localRotation = Quaternion.Euler(0f, 0f, 7f);
+        }
 
-    //[HarmonyPostfix, HarmonyPatch(typeof(Latch), nameof(Latch.OnPreDeathAnimation))]
-    //private static IEnumerator Postfix(IEnumerator enumerator, Latch __state, bool wasSacrifice) {
-    //    yield return LatchSequence(enumerator, __state, wasSacrifice);
-    //}
+        if (__instance.latchIcon != null) {
+            __instance.latchIcon.SetIcon(null);
+            __instance.latchIcon.gameObject.SetActive(false);
+        }
+    }
 
-/*    /// <summary>
-    /// The fixed logic for Latch accounting for usage outside Act 3.
-    /// </summary>
-    /// <param name="originalSequence">The original IEnumerator wrapper logic. Called in Act 3.</param>
-    /// <param name="__state">The current Latch instance.</param>
-    /// <param name="wasSacrifice">If the Latch card was sacrificed. Not used.</param>
-    public static IEnumerator LatchSequence(IEnumerator originalSequence, Latch __state, bool wasSacrifice) {
-        yield break;
-        // return default logic for Part 3
-        //if (SaveManager.SaveFile.IsPart3) {
-        //    yield return originalSequence;
-        //    yield break;
-        //}
-
-        //List<CardSlot> validTargets = BoardManager.Instance.AllSlotsCopy;
-        //validTargets.RemoveAll(slot => slot.Card == null || slot.Card.Dead || __state.CardHasLatchMod(slot.Card) || slot.Card == __state.Card);
-
-        //if (PatchPlugin.configDisplayCompleteDebugLogsInConsole.Value) {
-        //    PatchPlugin.Logger.LogDebug($"[LatchFix] Started death, latch name: [{__state.name}]");
-        //    PatchPlugin.Logger.LogDebug("[LatchFix] Count of Valid Targets : " + validTargets.Count);
-        //}
-
-        //// break if no valid targets
-        //if (validTargets.Count == 0)
-        //    yield break;
-
-        //ViewManager.Instance.SwitchToView(View.Board);
-        //__state.Card.Anim.PlayHitAnimation();
-
-        //yield return new WaitForSeconds(0.1f);
-
-        //CardAnimationController anim = __state.Card.Anim;
-
-        //GameObject latchParentGameObject = new GameObject {
-        //    name = "LatchParent",
-        //    transform =
-        //        {
-        //            position = anim.transform.position
-        //        }
-        //};
-        //latchParentGameObject.transform.SetParent(anim.transform);
-
-        //Transform latchParent = latchParentGameObject.transform;
-        //GameObject claw = UnityObject.Instantiate(ClawPrefab, latchParent);
-        //Material cannonMat = null;
-        //try {
-        //    cannonMat = new Material(ResourceBank.Get<GameObject>("Prefabs/Cards/SpecificCardModels/CannonTargetIcon").GetComponentInChildren<Renderer>().material);
-        //}
-        //catch { }
-        //if (cannonMat != null) {
-        //    Renderer[] renderers = claw.GetComponentsInChildren<Renderer>();
-        //    foreach (Renderer rend in renderers.Where(rend => rend)) {
-        //        rend.material = cannonMat;
-        //    }
-        //}
-
-        //CardSlot selectedSlot = null;
-
-        //if (__state.Card.OpponentCard) {
-        //    yield return new WaitForSeconds(0.3f);
-        //    yield return __state.AISelectTarget(validTargets, s => selectedSlot = s);
-
-        //    if (selectedSlot != null && selectedSlot.Card != null) {
-        //        AimWeaponAnim(latchParent.gameObject, selectedSlot.transform.position);
-        //        yield return new WaitForSeconds(0.3f);
-        //    }
-        //}
-        //else {
-        //    List<CardSlot> allSlotsCopy = BoardManager.Instance.AllSlotsCopy;
-        //    allSlotsCopy.Remove(__state.Card.Slot);
-
-        //    yield return BoardManager.Instance.ChooseTarget(allSlotsCopy, validTargets,
-        //        s => selectedSlot = s, // target selected callback
-        //        __state.OnInvalidTarget, // invalid target callback
-        //        s => // slot cursor enter callback
-        //        {
-        //            if (s.Card == null)
-        //                return;
-
-        //            AimWeaponAnim(latchParent.gameObject, s.transform.position);
-        //        },
-        //        null, // cancel condition
-        //        CursorType.Target);
-        //}
-
-        //claw.SetActive(true);
-
-        //CustomCoroutine.FlickerSequence(
-        //    () => claw.SetActive(true),
-        //    () => claw.SetActive(false),
-        //    true,
-        //    false,
-        //    0.05f,
-        //    2
-        //);
-
-        //if (selectedSlot != null && selectedSlot.Card != null) {
-        //    LatchCard(__state, selectedSlot);
-
-        //    yield return new WaitForSeconds(0.75f);
-        //    yield return __state.LearnAbility();
-        //}
-    }*/
+    [HarmonyPostfix, HarmonyPatch(typeof(CardAbilityIcons), nameof(CardAbilityIcons.UpdateAbilityIcons))]
+    private static void UpdatePaperLatchIcon(CardAbilityIcons __instance) {
+        if (__instance.latchIcon != null && __instance.latchIcon.GetComponent<Renderer>()?.material.mainTexture != null) {
+            __instance.latchIcon.gameObject.SetActive(true);
+        }
+    }
 
     /// <summary>
     /// Logic for when a card is successfully latched.
@@ -216,6 +134,7 @@ public class Act1LatchAbilityFix {
             PatchPlugin.Logger.LogDebug($"[LatchFix] Selected card name [{selectedSlot.Card.name}]");
         }
 
+        selectedSlot.Card.Anim.ShowLatchAbility();
         selectedSlot.Card.AddTemporaryMod(mod);
         selectedSlot.Card.Anim.LightNegationEffect();
         instance.OnSuccessfullyLatched(selectedSlot.Card);
