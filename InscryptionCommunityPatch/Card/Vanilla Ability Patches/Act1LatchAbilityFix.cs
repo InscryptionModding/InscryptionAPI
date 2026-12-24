@@ -89,17 +89,32 @@ public class Act1LatchAbilityFix {
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(CardAbilityIcons), nameof(CardAbilityIcons.UpdateAbilityIcons))]
-    private static void AddPaperLatchIcon(CardAbilityIcons __instance) {
-        if (__instance.latchIcon == null && __instance.totemIcons != null && __instance.totemIcons.Count > 0) {
-            GameObject obj = GameObject.Instantiate(__instance.totemIcons[0].gameObject);
-            __instance.latchIcon = obj.GetComponent<AbilityIconInteractable>();
-            __instance.latchIcon.SetMaterial(__instance.emissiveIconMat);
-            __instance.latchIcon.SetColor(GameColors.Instance.gold);
+    private static void AddPaperGravestoneLatchIcons(CardAbilityIcons __instance) {
+        if (__instance.latchIcon == null) {
+            if (__instance.totemIcons != null && __instance.totemIcons.Count > 0) {
+                GameObject obj = GameObject.Instantiate(__instance.totemIcons[0].gameObject);
+                __instance.latchIcon = obj.GetComponent<AbilityIconInteractable>();
+                __instance.latchIcon.SetMaterial(__instance.emissiveIconMat);
+                __instance.latchIcon.SetColor(GameColors.Instance.gold);
 
-            obj.transform.SetParent(__instance.transform, true);
-            obj.transform.localPosition = __instance.latchIcon.OriginalLocalPosition = new Vector3(0.224f, 0.4797f, 0f);
-            obj.transform.localScale = 0.8f * __instance.totemIcons[0].transform.localScale;
-            obj.transform.localRotation = Quaternion.Euler(0f, 0f, 7f);
+                obj.transform.SetParent(__instance.transform, true);
+                obj.transform.localPosition = __instance.latchIcon.OriginalLocalPosition = new Vector3(0.224f, 0.4797f, 0f);
+                obj.transform.localScale = 0.8f * __instance.totemIcons[0].transform.localScale;
+                obj.transform.localRotation = Quaternion.Euler(0f, 0f, 7f);
+            }
+            else if (__instance.transform.parent.GetComponent<GravestoneCardDisplayer>() != null) {
+                GameObject obj = GameObject.Instantiate(__instance.defaultIconGroups[0].gameObject);
+                __instance.latchIcon = obj.GetComponent<AbilityIconInteractable>();
+                __instance.latchIcon.SetColor(GameColors.Instance.brightLimeGreen);
+
+                obj.transform.SetParent(__instance.transform);
+                obj.transform.position = new Vector3(75.979f, -3.033f, 5f);
+                obj.transform.localScale = 0.8f * __instance.defaultIconGroups[0].transform.localScale;
+                obj.transform.localRotation = Quaternion.identity;
+                obj.layer = 14;
+
+                __instance.latchIcon.OriginalLocalPosition = obj.transform.localPosition;
+            }
         }
 
         if (__instance.latchIcon != null) {
