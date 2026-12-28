@@ -41,7 +41,12 @@ base.Card.AddTemporaryMod(mod);
 ### Decals in Act 2
 Act 2 is always the odd one out when it comes to modding;
 its unique style and implementation means many of the usable, vanilla features in the other acts are incompatible.
-Decals are one of these unfortunate victims
+Decals are one of these unfortunate victims, but not to worry!
+With the help of the API, custom decals can be made compatible with Act 2 cards.
+
+To do so, you must first register your custom decal with the API's `PixelCardManager` using its `AddGBCDecal` method.
+Once this is done, you simply need to add your pixel decal to your card as you would any other decal and it will appear!
+
 ### Using Vanilla Decals
 If you want to use vanilla decals, the `ResourceBankManager`'s got your back.
 
