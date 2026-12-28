@@ -2,6 +2,7 @@ using DiskCardGame;
 using GBC;
 using HarmonyLib;
 using InscryptionAPI.Card;
+using InscryptionAPI.Regions;
 using System.Collections;
 using System.Runtime.CompilerServices;
 using static DiskCardGame.EncounterBlueprintData;
@@ -352,6 +353,50 @@ public static class EncounterExtensions
 
     #endregion
 
+    #region Regions
+    /// <summary>
+    /// Adds the given <see cref="EncounterBlueprintData"/> to the given <see cref="RegionData"/>s' possible battle encounters.
+    /// </summary>
+    /// <param name="data">The <see cref="EncounterBlueprintData"/> to access.</param>
+    /// <param name="regions">The <see cref="RegionData"/>s to add this encounter to.</param>
+    /// <returns>The same <see cref="EncounterBlueprintData"/> to continue.</returns>
+    public static EncounterBlueprintData AddToRegions(this EncounterBlueprintData data, params RegionData[] regions) {
+        foreach (RegionData region in regions) {
+            region.AddEncounters(data);
+        }
+        return data;
+    }
+    /// <summary>
+    /// Adds the given <see cref="EncounterBlueprintData"/> to the vanilla regions with the given IDs' possible battle encounters.
+    /// </summary>
+    /// <param name="data">The <see cref="EncounterBlueprintData"/> to access.</param>
+    /// <param name="regions">The IDs of the vanilla regions to add this encounter to.</param>
+    /// <returns>The same <see cref="EncounterBlueprintData"/> to continue.</returns>
+    public static EncounterBlueprintData AddToRegions(this EncounterBlueprintData data, params RegionManager.VanillaRegions[] regions) {
+        foreach (RegionManager.VanillaRegions region in regions) {
+            RegionManager.AddEncounters(region, data);
+        }
+        return data;
+    }
+    /// <summary>
+    /// Adds the given <see cref="EncounterBlueprintData"/> to the <see cref="RegionData"/> with the given name's possible battle encounters.
+    /// </summary>
+    /// <param name="data">The <see cref="EncounterBlueprintData"/> to access.</param>
+    /// <param name="regionNames">The names of the <see cref="RegionData"/>s to add this encounter to.</param>
+    /// <returns>The same <see cref="EncounterBlueprintData"/> to continue.</returns>
+    public static EncounterBlueprintData AddToRegions(this EncounterBlueprintData data, params string[] regionNames) {
+        foreach (string regionName in regionNames) {
+            RegionData region = RegionManager.AllRegionsCopy.RegionByName(regionName);
+            if (region != null) {
+                region.AddEncounters(data);
+            }
+            else {
+                InscryptionAPIPlugin.Logger.LogError("[AddToRegions] Could not find region with name " + regionName);
+            }
+        }
+        return data;
+    }
+    #endregion
     #endregion
 
     #region GBC NPC Information
