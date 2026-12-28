@@ -616,8 +616,9 @@ public static class CardManager
     /// <returns>The return value of <see cref="CardLoader.GetCardByName(string)"/>.</returns>
     public static CardInfo LogCardInfo(CardInfo info, string cardInfoName)
     {
-        if (info == null)
+        if (info == null) {
             InscryptionAPIPlugin.Logger.LogError("[CardLoader] Could not find CardInfo with name '" + cardInfoName + "'");
+        }
 
         return info;
     }
