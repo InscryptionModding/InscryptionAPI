@@ -3,5 +3,7 @@ items:
   href: asset_bundles.md
 - name: Custom Sniper Logic
   href: sniper_logic.md
+- name: GBC Card Packs [todo]
+  href: gbc_packs.md
 - name: Stat Text Colours [todo]
   href: render_stat_colours.md
