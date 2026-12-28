@@ -57,9 +57,9 @@ public static class MaskManager
 
     private static Dictionary<LeshyAnimationController.Mask, List<CustomMask>> MaskLookup = new();
     /// <summary>
-    /// Dictionary that maps new mask model IDs to their prefab <see cref="ResourceLookup"/> object.
+    /// Dictionary that maps new mask model IDs to their prefab <see cref="Helpers.ResourceLookup"/> object.
     /// </summary>
-    public static Dictionary<ModelType, ResourceLookup> TypeToPrefabLookup = new();
+    public static Dictionary<ModelType, Helpers.ResourceLookup> TypeToPrefabLookup = new();
 
     /// <summary>
     /// All processed vanilla masks.
@@ -75,9 +75,9 @@ public static class MaskManager
     /// </summary>
     /// <param name="pluginGUID">The GUID of the mod adding the mask prefab.</param>
     /// <param name="prefabName">The internal name of the mask prefab.</param>
-    /// <param name="resource">The <see cref="ResourceLookup"/> object containing the data needed to find and load the mask prefab.</param>
+    /// <param name="resource">The <see cref="Helpers.ResourceLookup"/> object containing the data needed to find and load the mask prefab.</param>
     /// <returns>The ID of the newly registered prefab for use when creating masks.</returns>
-    public static ModelType RegisterPrefab(string pluginGUID, string prefabName, ResourceLookup resource)
+    public static ModelType RegisterPrefab(string pluginGUID, string prefabName, Helpers.ResourceLookup resource)
     {
         ModelType type = GuidManager.GetEnumValue<ModelType>(pluginGUID, prefabName);
         TypeToPrefabLookup[type] = resource;
@@ -208,7 +208,7 @@ public static class MaskManager
         List<CustomMask> list = new List<CustomMask>();
         foreach (LeshyAnimationController.Mask maskType in Enum.GetValues(typeof(LeshyAnimationController.Mask)))
         {
-            ResourceLookup resourceLookup = new ResourceLookup();
+            Helpers.ResourceLookup resourceLookup = new Helpers.ResourceLookup();
             resourceLookup.FromResourceBank("Prefabs/Opponents/Leshy/Masks/Mask" + maskType);
 
             if (!Enum.TryParse(maskType.ToString(), out ModelType modelType))
@@ -237,7 +237,7 @@ public static class MaskManager
 
     private static void InitializeDefaultModel(string assetBundlePath, string prefabName, ModelType modelType)
     {
-        ResourceLookup resourceLookup = new ResourceLookup();
+        Helpers.ResourceLookup resourceLookup = new Helpers.ResourceLookup();
         resourceLookup.FromAssetBundleInAssembly<InscryptionAPIPlugin>(assetBundlePath, prefabName);
 
         TypeToPrefabLookup[modelType] = resourceLookup;

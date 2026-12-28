@@ -1,6 +1,3 @@
-using InscryptionAPI.Helpers;
-using UnityEngine;
-
 namespace InscryptionAPI.Items;
 
 /// <summary>
