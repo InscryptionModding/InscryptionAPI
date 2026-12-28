@@ -1,5 +1,14 @@
 # Activated Abilities
-PENISPNEIS
+Activated abilities are an Act 2-exclusive type of ability that is manually activated by the player clicking on the ability's icon and paying a cost of some sort.
+Thanks to the work of the modding community, activated abilities may now be used outside Act 2.
+
+Activated abilities inherit from the vanilla class `ActivatedAbilityBehaviour`, which requires you to override the method `Activate`.
+This method controls what happens when you click on the ability and pay the cost, which you must set yourself by overriding either `BonesCost` or `EnergyCost` or both.
+Other ability triggers can still be used with activated abilities (except for `ResolveOnBoard` due to protected vanilla logic).
+
+Critically, when registering your ability with the API you must mark it as `activated` in its `AbilityInfo`.
+This can be done easily using the `SetActivated` extension method.
+If you don't do this, Inscryption will treat the ability as a regular one, and you will not be able to click on it.
 
 ## Additional Functionality
 The API adds a new class `ExtendedActivatedAbilityBehaviour` that adds additional functionality for use when making activated abilities.
@@ -12,7 +21,7 @@ Put simply, to set the starting cost(s), you override `StartingBonesCost`, `Star
 
 There is also a new override `IEnumerator` `PostActivate()` that triggers after the main body of code.
 
-## Blood Cost
+### Blood Cost
 This behaves exactly like the Blood cost for playing cards, where you have to sacrifice other cards on your side of the board in order to trigger an effect.
 
 The card info and card slot of sacrificed cards will be stored in the dictionary `currentSacrificedCardInfos`, with the `CardInfo` as the Key and the `CardSlot` as the Value.
@@ -31,13 +40,13 @@ public override IEnumerator Activate()
 }
 ```
 
-## Health Cost
+### Health Cost
 This is easy enough to understand, it's a way of making an activated ability cost Health to use.
 If the cost is equal to the card's current Health, then it will die.
 
 You can set this by overriding `StartingHealthCost`.
 
-## Dynamic Activation Costs
+### Dynamic Activation Costs
 Using `ExtendedActivatedAbilityBehaviour`, you can change the cost of an activated ability during battle.
 
 By overriding `OnActivateBonesCostMod`, `OnActivateEnergyCostMod`, `OnActivateBloodCostMod`, or `OnActivateHealthCostMod`, you can make the ability's activation cost increase after it has been activated.
@@ -84,7 +93,7 @@ This resets the current Bones cost modifier.
 
 An additional note to make is that you're not limited to only modifying a single cost; you can increase any cost you want, even those that aren't initially required for activation.
 
-## Keeping Track of It All
+### Keeping Track of It All
 With the ability to modify a card's activation cost, the question of how to keep track of the new costs comes up.
 While it's entirely possible you have an incredible memory and can just hoof it from there, the API provides a simpler way for you to keep track of it all by updating the Rulebook description of your ability.
 
@@ -98,7 +107,7 @@ string rulebookDescription = "Pay [sigilcost:1 Bone, 1 Energy] to do a thing, th
 AbilityManager.New(pluginGuid, rulebookName, rulebookDescription, typeof(T), "artpath.png");
 ```
 
-## Triggering `OnResolveOnBoard`
+### Triggering `OnResolveOnBoard`
 In Act 2, upon playing a card with an activated ability you will trigger a tutorial explaining how they work.
 In order to ensure this code runs, you are prevented from overriding `OnResolveOnBoard`, both in the vanilla behaviour and in this extended version.
 
