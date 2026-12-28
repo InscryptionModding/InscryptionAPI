@@ -95,10 +95,10 @@ public static class ShieldManager
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(Latch), nameof(Latch.CardHasLatchMod))]
-    private static void PreventShieldReset(Latch __instance, ref bool __result, PlayableCard card)
-    {
-        if (__instance is LatchDeathShield && card.HasShield())
+    private static void PreventShieldReset(Latch __instance, ref bool __result, PlayableCard card) {
+        if (__instance.LatchAbility == Ability.DeathShield && card.HasShield()) {
             __result = true;
+        }
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(LatchDeathShield), nameof(LatchDeathShield.OnSuccessfullyLatched))]
