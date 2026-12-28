@@ -58,6 +58,12 @@ public class Part1RegionData
     /// </summary>
     public bool CanAppearRandomly { get; set; }
 
+    /// <summary>
+    /// If this region should only appear at the end of a run as the final map.
+    /// </summary>
+    /// <remarks>If null, this region will not be considered a final region. If None and CanAppearRandomly == true, this region will be considered a random possibility for the final map.</remarks>
+    public AscensionChallenge? FinalRegionChallenge { get; set; }
+
     private int tier;
     private RegionData region;
 
@@ -80,6 +86,7 @@ public class Part1RegionData
         RemoveDefaultReachTerrain = false;
         DoNotForceReachTerrain = false;
         CanAppearRandomly = true;
+        FinalRegionChallenge = null;
         this.region = region;
         this.tier = tier;
     }
