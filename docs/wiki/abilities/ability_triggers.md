@@ -4,7 +4,7 @@ To give modders finer control over when abilities activate, the API adds a large
 
 It also adds a new class: `ExtendedAbilityBehaviour`, which has several of these interfaces already implemented.
 
-For comprehensive information on all custom triggers added by the API, refer to the documentation. If you want to understand the order all these triggers are called, look at the article 
+For comprehensive information on all custom triggers added by the API, refer to the documentation. If you want to understand the order all these triggers are called, look at the article on trigger order [here](../resources/trigger_priority.md).
 
 ## Passive Stat Buffs
 Stat icons are a unique type of ability that modify a card's attack or health. Ants are the quintessential example of stat icons in use, and with the API you can add your very own.
