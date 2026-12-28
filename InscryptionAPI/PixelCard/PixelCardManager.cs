@@ -182,7 +182,7 @@ public static class PixelCardManager // code courtesy of Nevernamed and James/ke
             return;
 
         List<Tuple<Texture2D, string>> decalTextures = new();
-        foreach (CardModificationInfo mod in playableCard.Info.Mods)
+        foreach (CardModificationInfo mod in playableCard.Info.Mods.Concat(playableCard.TemporaryMods))
         {
             foreach (string decalId in mod.DecalIds)
             {
