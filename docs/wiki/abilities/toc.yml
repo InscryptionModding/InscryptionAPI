@@ -1,14 +1,11 @@
 items:
-- name: Activated Abilities [review]
+- name: Activated Abilities
   href: activated_abilities.md
-  items:
-  - name: Activation Costs [todo]
-    href: activated_costs.md
 - name: Passive Buffs [todo]
   href: passive_buffs.md
 - name: Stat Icons
   href: stat_icons.md
-- name: API Triggers [review]
+- name: API Triggers
   href: ability_triggers.md
 - name: Shields
   href: shields.md
