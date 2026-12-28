@@ -1,8 +1,6 @@
 items:
 - name: Activated Abilities
   href: activated_abilities.md
-- name: Passive Buffs [todo]
-  href: passive_buffs.md
 - name: Stat Icons
   href: stat_icons.md
 - name: API Triggers
