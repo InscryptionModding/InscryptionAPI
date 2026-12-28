@@ -1,6 +1,9 @@
 # The Basics
 STUB
 
+basic region
+adding bosses/encounters/tribes
+
 ## Creating a Basic Region
 STUB
 

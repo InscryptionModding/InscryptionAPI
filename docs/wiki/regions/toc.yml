@@ -1,6 +1,7 @@
 items:
-- name: Making Regions [todo]
-  href: making_regions/toc.yml
-  homepage: making_regions/index.md
+- name: The Basics [todo]
+  href: regions_basics.md
+- name: The Advanced [todo]
+  href: regions_advanced.md
 - name: Map Nodes [todo]
   href: nodes.md
