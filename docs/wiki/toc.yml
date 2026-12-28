@@ -35,7 +35,7 @@ items:
   homepage: opponents/index.md
 - name: Regions [todo]
   href: regions/toc.yml
-  homepage: map/index.md
+  homepage: regions/index.md
 - name: Slot Modifications
   href: slot_modifications.md
 - name: Sound
