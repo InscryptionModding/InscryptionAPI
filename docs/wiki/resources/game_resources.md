@@ -83,6 +83,8 @@ Note this list is not comprehensive of all game assets.
   - WavesTexture
   - WavesTextureCube
   - ...
+- GrimoraPortraits/
+  - ...
 - Part 3 Portraits/
   - portrait_mycobot
   - ...
@@ -209,6 +211,8 @@ Note this list is not comprehensive of all game assets.
   - Tutorial3Nodes
   - TutorialNodes
   - TutorialScenery
+- Dialogue/
+  - dialogue_data
 - EncounterBlueprints/
   - Finale/
     - Leshy_Goodbye
@@ -476,6 +480,25 @@ Note this list is not comprehensive of all game assets.
     - HoloMapScreen_DiaryEntry_01
     - ...
     - HoloMapScreen_DiaryEntry_04
+    - ...
+  - MapNodesPart1/
+    - MapNode_BoulderChoice
+    - MapNode_BuildTotem
+    - MapNode_BuyPelts
+    - MapNode_Cabin
+    - MapNode_CardBattle
+    - MapNode_CardChoices
+    - MapNode_CardMerge
+    - MapNode_CardRemove
+    - MapNode_CardStatBoost
+    - MapNode_CopyCard
+    - MapNode_DeckTrial
+    - MapNode_DuplicateMerge
+    - MapNode_Empty
+    - MapNode_GainConsumables
+    - MapNode_ProspectorBoss
+    - MapNode_TotemCardBattle
+    - MapNode_TradePelts
     - ...
   - MapScenery/
     - Cabin
