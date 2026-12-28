@@ -38,7 +38,10 @@ RunState.Run.playerDeck.ModifyCard(cardInfo, modForCard);
 // these decals will not persist after battle
 base.Card.AddTemporaryMod(mod);
 ```
-
+### Decals in Act 2
+Act 2 is always the odd one out when it comes to modding;
+its unique style and implementation means many of the usable, vanilla features in the other acts are incompatible.
+Decals are one of these unfortunate victims
 ### Using Vanilla Decals
 If you want to use vanilla decals, the `ResourceBankManager`'s got your back.
 
