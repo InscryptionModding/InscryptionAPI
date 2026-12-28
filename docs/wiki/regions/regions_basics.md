@@ -5,74 +5,98 @@ basic region
 adding bosses/encounters/tribes
 
 ## Creating a Basic Region
-STUB
+Map regions in Inscryption are controlled by their own instance of a `RegionData` object.
+This object defines how the region is created and what you will encounter while traversing through it during a run.
 
-## Encounters
-Unlike abilities, encounters are encoded into the game's data through a combination of enumerations and strings.
-For example, Opponents are enumerated by the enumeration `Opponent.Type`, but special sequencers and unique AI rules are represented as strings buried in each encounter's data.
+In Act 1, the current region is tracked through its 'tier', which functions as an index indicating how far into the run the current region is.
+By default, this value ranges from 0-3, corresponding to the four maps you will travel through.
+When creating a custom region, you must define its tier, which will determine when in the run that region may appear.
+The exception is if the region is marked to appear randomly during a run, in which case it may appear at any point in a run before the final region.
 
-To create a custom encounter (for example, a custom boss fight), you will need some combination of opponents, special sequencers, and AI.
+```csharp
+public void CreateBasicRegion() {
+    // by default, newly created regions are added to the random pool
+    RegionManager.New("MyCustomRegion", 0);
 
-### Encounter Turn Plans
-When you're creating an encounter, you'll want to also create a turn plan that determines what cards are played during the encounter.
-
-The API adds a number of methods to make this process easier for you.
-
-In this example, we will create a turn plan that is 14 turns long with the following card sequence:
-```
-Turn 1 - Play 2 Bonehounds; the slots they spawn in are chosen by the game; you have no control of it when making a turn plan
-Turn 2 - Play nothing
-Turn 3 - Play nothing
-Turn 4 - Play 1 Bonepile
-Turn 5 - Play 1 Bonepile that is replaced with a Bonehound at difficulties >= 10
-Turn 6 - Play nothing
-Turn 7 - Play 1 Bonepile
-Repeat turns 1-7 one time.
-```
-
-```c#
-using static InscryptionAPI.Encounters.EncounterManager;
-
-private void AddEncounters()
-{
-    CardBlueprint bonePile_rp = NewCardBlueprint("Bonepile").SetReplacement("Bonehound", 10);
-    
-    List<List<CardBlueprint>> turnPlan = new()
-    {
-        CreateTurn("Bonehound", "Bonehound"),
-        CreateTurn(),
-        CreateTurn(),
-        CreateTurn("Bonepile"),
-        CreateTurn(bonePile_rp),
-        CreateTurn(),
-        CreateTurn("Bonepile")
-    };
-    
-    New("ExampleEncounter").AddTurns(turnPlan).DuplicateTurns(1);
+    // This region will not appear randomly and will only appear during a run if manually added
+    RegionManager.New("MyCustomRegionNoRandom", 0, false);
 }
 ```
 
-The following methods are provided for convenience:
-- **`New`:** Creates a new instance of `EncounterBlueprintData` and adds it to the API (does not add the `EBD` to any regions).
-- **`NewCardBlueprint`:** Creates a new `CardBlueprint`.
-- **`CreateTurn`:** Creates a new `List<CardBlueprint>` that represents a single turn in an encounter's turn plan. Can pass card names through or `CardBlueprints`, or nothing if you want an empty turn.
+## Basic Fields
+There are some fields in your new `RegionData` that must or at least should be defined so your region behaves as intended.
+This article will cover the basic ones you'll want for your region;
+for the other fields, check out the [next article](regions_advanced.md) in this subsection.
 
-The following extensions are available for making turn plans, sorted by what class they affect:
-- `EncounterBlueprintData`
-    - **`SetDifficulty`:** Sets the minimum and maximum difficulties at which the encounter can be used.
-    - **`AddDominantTribes`:** Used in Totem battles to determine the potential Totem top that will be used.
-    - **`SetRegionSpecific`:** Unused by the game, just here for posterity (unless you want to use it for something yourself).
-    - **`AddRandomReplacementCards`:** When making a card blueprint, you can set whether the card can be randomly replaced. This field determines the cards that can potentially replace that card.
-    - **`SetRedundantAbilities`:** Sets what abilities can't be chosen by Leshy to be used for his totem during Totem battles.
-    - **`SetUnlockedCardPrerequisites`:** Sets what cards have to be unlocked in order to be used in this encounter.
-    - **`AddTurnMods`:** Used in Part 3 to overclock played cards above the specified difficulty on the specified turn.
-    - **`AddTurn`:** Adds a turn to the turn plan.
-    - **`AddTurns`:** Adds turns to the turn plan.
-    - **`DuplicateTurns`:** Duplicates all turns currently in the turn plan by the specified amount.
-    - **`SyncDifficulties`:** Sets the minimum and maximum difficulties of all cards in the turn plan.
--  `CardBlueprint`
-    - **`SetDifficulty`:** Sets the minimum and maximum difficulties at which this card can be played.
-    - **`SetReplacement`:** Sets the card that will replace the base card at and above the specified difficulty.
-- `List<CardBlueprint>`
-    - **`SetTurnDifficulty`:** Sets the minimum and maximum difficulties of each card in the list.
-    - **`DuplicateTurn`:** Duplicates the list the specified number of times. Designed to be used with `EncounterBlueprintData.AddTurns()`.
+### Encounters
+When playtesting your region, you may have noticed that battles don't really work.
+This is because you need to add encounters to your region that will be used to determine the battles you face.
+
+For more information on creating encounters, check out [this article](.../opponents/encounters.md).
+```csharp
+public void CreateBasicRegionWithEncounters() {
+    EncounterBlueprintData data = EncounterManager.New("CustomEncounter1");
+    EncounterBlueprintData data2 = EncounterManager.New("CustomEncounter2");
+    // Create a new region and add battle encounters
+    RegionManager.New("MyCustomRegion", 0)
+    .AddEncounters(data, data2); // this does the same as data.AddToRegions("MyCustomRegion"); use one or the other, not both
+}
+```
+
+### Starting Terrain
+When creating encounters, you may have set some or all of them to create Terrain cards on the board at the start of the battle.
+In encounter blueprints, these are just ranges defining how many Terrain cards may be placed at the beginning of each battle;
+the actual Terrain cards used are dependent on the region.
+
+```csharp
+public void CreateBasicRegionWithTerrain() {
+    // Create a new region where encounters that have starting terrain will place down Boulders and Squirrels
+    RegionManager.New("MyCustomRegion", 0)
+    .AddTerrainCards("Boulder", "Squirrel");
+}
+```
+
+### Bosses
+Every region in Act 1 is completed by defeating a unique boss opponent at the end of the map.
+Normally, a region only has one boss, but you can define multiple possible bosses if you desire.
+
+More information on creating custom opponents and, by extension, bosses can be found [here](.../opponents/index.md).
+```csharp
+public void CreateBasicRegionWithBosses() {
+    // Create a new region where you fight either the Prospector or Angler at the end
+    // for custom boss opponents, add the custom enumeration ID that you get when registering a custom opponent with the API
+    RegionManager.New("MyCustomRegion", 0)
+    .AddBosses(Opponent.Type.ProspectorBoss, Opponent.Type.AnglerBoss);
+}
+```
+
+### Likely Cards and Dominant Tribes
+You may have noticed when playing the base game that each region has certain cards and types of cards that they like to offer to you at card reward nodes.
+For instance, in the Wetlands you're more likely to encounter cards with the Waterborne sigil or that belong to the Bird tribe.
+
+These are both controlled by the `RegionData`'s `likeCards` and `dominantTribes` fields.
+The former defines specific cards that are likely to appear, while the latter defines Tribes to prioritise at tribe card rewards.
+
+```csharp
+public void CreateBasicRegionWithCardsAndTribes() {
+    // Create a new region where you're more likely to find Oppossums, Cockroaches, and cards belonging to the Reptile tribe
+    RegionManager.New("MyCustomRegion", 0)
+    .AddLikelyCards("Oppossum", "Cockroach")
+    .AddDominantTribes(Tribe.Reptile);
+}
+```
+
+### Consumable Items
+Similar to `likelyCards`, each region has a pool of items that it will prioritise offering at item nodes.
+For custom items, this behaviour is controlled by defining their `regionSpecific` and `notRandomlyGiven` fields.
+Items where `notRandomlyGiven == false` can appear in any region, assuming `regionSpecific == false` as well.
+
+Check out the article on [items](.../items/index.md) for more information on making items.
+
+```csharp
+public void CreateBasicRegionWithItems() {
+    // Create a new region where you're more likely to find Pliers over other items
+    RegionManager.New("MyCustomRegion", 0)
+    .AddConsumableItems("Pliers");
+}
+```
