@@ -692,8 +692,9 @@ public static class AbilityManager
 
     private static void LogAbilityInfo(Ability ability, AbilityInfo abilityInfo, CardInfo info)
     {
-        if (abilityInfo == null)
+        if (abilityInfo == null) {
             InscryptionAPIPlugin.Logger.LogError("Cannot find ability " + ability + " for " + info.displayedName);
+        }
     }
 
     [HarmonyPatch(typeof(IceCube), nameof(IceCube.OnDie), MethodType.Enumerator)]

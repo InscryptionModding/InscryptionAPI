@@ -71,7 +71,8 @@ public static class TribeManager
     /// <summary>
     /// All modded tribes added through the API.
     /// </summary>
-    private static readonly ObservableCollection<Card.TribeInfo> NewTribes = new(tribes);
+    [Obsolete("Use AllModdedTribes instead.")]
+    public static readonly ObservableCollection<Card.TribeInfo> NewTribes = new(tribes);
 
 
     /// <summary>
@@ -239,7 +240,10 @@ public static class TribeManager
     /// <param name="tribe">Tribe to retrieve the <see cref="TribeInfo"/> of.</param>
     /// <remarks>Only custom tribes have an associated <see cref="TribeInfo"/>; returns null for vanilla tribes.</remarks>
     [Obsolete("Use GetModdedTribeInfo Instead.")]
-    public static TribeInfo GetCustomTribeInfo(Tribe tribe) => null;
+    public static TribeInfo GetCustomTribeInfo(Tribe tribe) {
+        Card.TribeInfo info = AllModdedTribes.FirstOrDefault(x => x.tribe == tribe);
+        return (TribeInfo)info;
+    }
 
     /// <summary>
     /// Retrieves the <see cref="Card.TribeInfo"/> object associated with the given <see cref="Tribe"/> enum value.
