@@ -18,10 +18,8 @@ items:
   href: ascension/toc.yml
   homepage: ascension/index.md
 - name: Play Costs
-  href: costs/play_costs.md
-  items:
-  - name: Dynamic Play Costs
-  - href: costs/dynamic_costs.md
+  href: costs/toc.yml
+  homepage: costs/index.md
 - name: The Rulebook
   href: rulebook/toc.yml
   homepage: rulebook/index.md
