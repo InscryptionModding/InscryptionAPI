@@ -1,0 +1,551 @@
+# Unity Game Resources
+Below you will find a collection of Unity resource files and their paths.
+In order to retrieve these for use in-game, you must use `ResourceBank.Get` with the correct object Type and file path.
+
+Examples:
+
+- `ResouceBank.Get<GameObject>("Prefabs/Cards/SpecificCardModels/SniperTargetIcon")`
+- `ResouceBank.Get<Texture2D>("Art/Cards/AbilityIcons/ability_sharp")`
+
+Note this list is not comprehensive of all game assets.
+
+## Art/
+- Cards/
+  - AbilityIcons/
+    - FillerAbilities/
+      - ability_banding
+      - ability_filler
+      - ability_skulduggery
+    - ability_evolve
+    - ability_evolve_1
+    - ability_evolve_2
+    - ability_evolve_3
+    - ...
+- BaseVariations/
+  - card_empty_variation_1
+  - card_empty_variation_2
+  - card_empty_variation_3
+- BountyHunterPortraits/
+  - bountyhunter_eyes_1
+  - bountyhunter_face_1
+  - bountyhunter_hat_1
+  - bountyhunter_mouth_1
+  - ...
+  - bountyhunter_eyes_4
+  - bountyhunter_face_4
+  - bountyhunter_hat_4
+  - bountyhunter_mouth_4
+- BuildACardPortraits/
+  - buildacard_bottom_1
+  - buildacard_face_1
+  - buildacard_top_1
+  - ...
+  - buildacard_bottom_5
+  - buildacard_face_5
+  - buildacard_top_5
+- DeathcardPortraits/
+  - deathcard_eyes_1
+  - deathcard_eyes_1_emission
+  - ...
+  - deathcard_eyes_6
+  - deathcard_eyes_6_emission
+  - deathcard_head_chief
+  - deathcard_head_enchantress
+  - deathcard_head_gravedigger
+  - deathcard_head_prospector
+  - deathcard_head_robot
+  - deathcard_head_settlerman
+  - deathcard_head_settlerwoman
+  - deathcard_head_wildling
+  - deathcard_mouth_1
+  - ...
+  - deathcard_mouth_6
+- Decals/
+  - decal_blood_1
+  - ...
+  - decal_blood_4
+  - decal_child
+  - decal_fungus
+  - decal_paint_1
+  - decal_paint_2
+  - decal_paint_3
+  - decal_smoke
+  - decal_smoke_abilityhole
+  - decal_snelk_1
+  - ...
+  - decal_snelk_6
+  - decal_snelk_main
+  - decal_stitches
+- Effects/
+  - AlarmLightCookie
+  - red
+  - Square_Black
+  - WavesTexture
+  - WavesTextureCube
+  - ...
+- GrimoraPortraits/
+  - ...
+- Part 3 Portraits/
+  - portrait_mycobot
+  - ...
+- PixelPortraits/
+  - pixelportrait_empty
+  - ...
+- Portraits/
+  - portrait_trap_closed
+  - ...
+- RewardBacks/
+  - card_rewardback_1blood
+  - card_rewardback_2blood
+  - card_rewardback_3blood
+  - card_rewardback_bird
+  - card_rewardback_bones
+  - card_rewardback_canine
+  - card_rewardback_hooved
+  - card_rewardback_insect
+  - card_rewardback_reptile
+- TribeIcons/
+  - tribeicon_bird
+  - tribeicon_canine
+  - tribeicon_hooved
+  - tribeicon_insect
+  - tribeicon_reptile
+- Special/
+  - ants_stat_icon
+  - bell_stat_icon
+  - bones_stat_icon
+  - card_split_bottom
+  - card_split_top
+  - cardsinhand_stat_icon
+  - Friend_Portrait_Placeholder
+  - mirror_stat_icon
+  - mole_real
+  - mummy_real
+  - sacrifices_stat_icon
+  - squid_title
+  - Static_Card_1
+  - Static_Sprite_1
+  - ...
+  - Static_Card_4
+  - Static_Sprite_4
+- card_back
+- card_back_deathcard
+- card_back_rare
+- card_back_squirrel
+- card_back_submerge
+- card_empty
+- card_empty_giant
+- card_empty_nostats
+- card_empty_rare
+- card_empty_rare_colored
+- card_empty_sprite
+- card_slot_left
+- card_slot_mycologist_combine
+- card_slot_right
+- card_slot_tech
+- card_terrain_empty
+- ...
+- GBC/
+  - Cards/
+    - PixelRareCards/
+      - pixel_card_empty_rare_zombie
+      - ...
+    - pixel_card_empty_deathcard
+    - pixel_card_empty_zombie
+    - pixel_card_submerge
+    - ...
+  - ...
+- Materials/
+  - Card_Rare
+  - GlitchOutline
+  - sprite_coloroverlay
+  - Static_Card
+  - ...
+- RenderTexture/
+  - CardsRender/
+    - CardsRender
+  - BookPageRender_P1
+  - BookPageRender_P2
+  - CanvasBossPainting
+  - CardsRender_Emission
+  - CardsRender_Emission_Grimora
+  - CardsRender_Emission_Live
+  - CardsRender_Grimora
+  - CardsRender_Live
+  - CardsRender_Live_Giant
+  - DamageGeneratorScreen
+  - FinalePainting
+  - HoloMapScreen
+  - MapMarkings
+  - OilPaintingRender
+  - P03Face
+  - Part3ScalesScreenRender
+  - PhotographerScreenshot
+  - RecycleMachineScreen
+  - ScannerPrinterScreen
+  - ScannerScreen
+  - SuspendedScreen
+  - TablePageRender
+  - UIRenderTexture
+  - VideoFootage
+  - VisionPainting
+- ...
+ 
+## Bluenoise64/
+- LDR_LLL1_0
+- LDR_LLL1_1
+- LDR_LLL1_2
+- ...
+- LDR_LLL1_63
+
+## Data/
+- Ascension/
+  - JournalEntries/
+    - Entry13
+    - ...
+  - AscensionUnlocks
+  - ...
+- AuthoredMapData/
+  - LeshyGoodbyeNodes
+  - Tutorial2Nodes
+  - Tutorial3Nodes
+  - TutorialNodes
+  - TutorialScenery
+- Dialogue/
+  - dialogue_data
+- EncounterBlueprints/
+  - Finale/
+    - Leshy_Goodbye
+    - Magnificus_WizardBattle
+    - ...
+  - Part1/
+    - AnglerBossP1
+    - AnglerBossP2
+    - LeshyBossP1
+    - PirateSkullBossP1
+    - PirateSkullBossP2
+    - ProspectorBossP1
+    - ProspectorBossP2
+    - TrapperTraderBossP1
+    - ...
+  - Part2/
+    - PixelLeshy_P1
+    - PixelLeshy_P2
+    - PixelP03_Finale
+    - PixelP03_P1
+    - ...
+  - Part3/
+    - ArchivistBossP1
+    - ArchivistBossP2
+    - CanvasBossPX
+    - DamageRace_1
+    - MycologistsBossP1
+    - PhotographerBossP1
+    - PhotographerBossP2
+    - TelegrapherBossP1
+    - ...
+- Localization/
+  - FontReplacementData
+- Map/
+  - Regions/
+    - !TEST_PART3
+    - Alpine
+    - Forest
+    - Midnight
+    - Midnight_Ascension
+    - Pirateville
+    - Wetlands
+- Progression/
+  - ConceptProgression
+  - ...
+- FileNames
+- GameColors
+- OLD_DATA
+- RegionProgression
+- ...
+
+## Fonts/
+- DAGGERSQUARE
+- DinkieBitmap
+- GARBAGESCHRIFT
+- HEAVYWEIGHT
+- ipix
+- LanaPixel
+- LanaPixel_Asian
+- Marksman
+- MaShanZheng_SC
+- MINECRAFT
+- NotoSans_JP
+- NotoSans_KR
+- NotoSans_SC
+- NotoSans_TC
+- NotoSerif_SC
+- NotoSerif_TC
+- PixelLocale
+- PixelMPlus
+- Pocket
+- PORTMANTEAU
+- ShipporiMincho_JP
+- Stylish_KR
+- UMBRAGE
+- VICIOUSHUNGER
+- YDIWebDotum
+- zpix
+- ...
+
+## Materials/
+- DFGBasic
+- DFOBasic
+- DFGDesktop
+- DFODesktop
+- DFGDesktopPlus
+- DFGDesktopPlusOrthogonal
+- DFODesktopPlus
+- DFODesktopPlusOrthogonal
+- DFGOnlyFog
+- DFOOnlyFog
+- DFGOrthogonal
+- DFOOrthogonal
+- DFGSimple
+- DFOSimple
+- DFGWithSky
+- DFOWithSky
+- ...
+
+## Prefabs/
+- CardBattle/
+  - Board
+  - Board_Grimora
+  - Board_Part3
+  - BoneTokens
+  - BossSkull
+  - CardBattle
+  - CardBattle_Magnificus
+  - CardBattle_Part3
+  - Deck
+  - EnergyCell
+  - GainHoloCoinAnim
+  - GemsModule
+  - Hand
+  - Opponent
+  - PirateBossSkull
+  - ResourceModules
+- Cards/
+  - SpecificCardModels/
+    - CannonBallAnim
+    - CannonTargetIcon
+    - CardPack
+    - DetonatorHoloBomb
+    - LatchClaw
+    - LatchModule
+    - MoonCardDustParticles
+    - SkeletonAttackAnim
+    - SniperTargetIcon
+  - CardPile
+  - PlayableCard
+  - SelectableCard
+  - SelectableCard_Part3
+  - ...
+- Environment/
+  - CardBattleIdleEvents/
+    - FingerTappingIdleEvent
+    - LookOffIdleEvent
+    - SpiderIdleEvent
+  - ScaleWeights/
+    - Weight
+    - Weight_Bolt
+    - Weight_DataFile_B
+    - Weight_DataFile_GB
+    - Weight_DataFile_KB
+    - Weight_DataFile_MB
+    - Weight_EyeBall
+    - Weight_RealTooth
+    - Weight_Skull
+  - TableEffects/
+    - Cannon
+    - CannonEffectsSide
+    - CannonTableEffects
+    - CannonTableEffects_Ascension
+    - CratesTableEffects
+    - FilesTableEffects
+    - FishOnHook
+    - ForestTableEffects
+    - GiantMushroomEffects
+    - HookedFishTableEffects
+    - KnivesTableEffects
+    - Lemon
+    - LemonRotator
+    - LightningBolt
+    - LightQuadTableEffect
+    - MaskOrbiter
+    - MoonTableEffects
+    - NetworkTableEffects
+    - NetworkTableEffects_Offline
+    - PaintingRenderCamera
+    - PhotographerDrone
+    - PhotographerRingsEffect
+    - PirateShipAnim
+    - RepeatingConveyorKnives
+    - RulesDisplayer
+    - RulesPainting
+    - TotemCyclingAnimation
+    - TotemsTableEffects
+    - TrapperTraderCrates
+  - WifiIconAnimation
+  - ...
+- FinaleMagnificus/
+  - 3DPortraitIcon
+  - 3DPortraitSlot
+  - BleachedPainting
+  - CombatBell_Magnificus
+  - GiantPainting
+  - LifeTotalCounter3D
+  - MagnificusEnvironment
+  - MagnificusSceneGround
+  - MarbleColumn
+  - Wizard3DPortrait
+  - Wizard3DPortrait_BlueMage
+  - Wizard3DPortrait_GemFiend
+  - Wizard3DPortrait_Glitched
+  - Wizard3DPortrait_JuniorSage
+  - Wizard3DPortrait_Mox
+  - Wizard3DPortrait_MoxEmerald
+  - Wizard3DPortrait_MoxRuby
+  - Wizard3DPortrait_MoxSapphire
+  - Wizard3DPortrait_OrangeMage
+  - Wizard3DPortrait_PracticeMage
+  - Wizard3DPortrait_RubyGolem
+  - Wizard3DProjectile
+  - WizardBattleDuelDisk
+  - WizardProjectileImpactEffects
+- FirstPersonAnimations/
+  - BirdLegFanAnimation
+  - BoonCardTriggerAnimation
+  - BubbleParticles
+  - CameraLoadAnimation
+  - FirstPersonBleachBrush
+  - FirstPersonFishHook
+  - FirstPersonHammer
+  - FirstPersonPocketWatch
+  - FirstPersonScissors
+  - FirstPersonTrapperKnife
+  - IntroShowFilmRollAnim
+  - PliersAnimation
+  - SpecialDaggerAnimation
+  - SplitCard
+- GBCCardBattle/
+  - AttackAnimations/
+    - AttackAnimation_Nature
+    - AttackAnimation_Tech
+    - AttackAnimation_Undead
+    - AttackAnimation_Wizard
+  - CorruptedCard_Glitch
+  - PixelDeathcardOverlay
+  - ...
+- GBCUI/
+  - CardBattle/
+    - BrokenObolAnim
+    - ...
+  - OpponentSpecific/
+    - BrushUIAnim
+    - CameraUIAnimation
+    - QuillUIAnim
+    - ScannerUIAnim
+  - TextAdditive/
+    - Magnificus_BuffGems
+    - Magnificus_DrawRabbits
+    - Magnificus_DropRubyOnDeath
+    - Magnificus_GemsDraw
+    - Magnificus_Sharp
+    - WizardMarking_F2_1
+    - WizardMarking_F2_2
+    - WizardMarking_F2_3
+- Items/
+  - TotemPieces/
+    - TotemBottom_CardGainAbility
+    - TotemTop_Bird
+    - TotemTop_Canine
+    - TotemTop_Hooved
+    - TotemTop_Insect
+    - TotemTop_Reptile
+    - TotemTop_Squirrel
+  - BleachSplatter
+  - CompositeTotem_Opponent
+  - ...
+- Map/
+  - HoloMapInteractables/
+    - HoloMapBloodstain
+    - ...
+  - HoloMapScreens/
+    - HoloMapScreen_DiaryEntry_01
+    - ...
+    - HoloMapScreen_DiaryEntry_04
+    - ...
+  - MapNodesPart1/
+    - MapNode_BoulderChoice
+    - MapNode_BuildTotem
+    - MapNode_BuyPelts
+    - MapNode_Cabin
+    - MapNode_CardBattle
+    - MapNode_CardChoices
+    - MapNode_CardMerge
+    - MapNode_CardRemove
+    - MapNode_CardStatBoost
+    - MapNode_CopyCard
+    - MapNode_DeckTrial
+    - MapNode_DuplicateMerge
+    - MapNode_Empty
+    - MapNode_GainConsumables
+    - MapNode_ProspectorBoss
+    - MapNode_TotemCardBattle
+    - MapNode_TradePelts
+    - ...
+  - MapScenery/
+    - Cabin
+    - ...
+  - EndNodePath
+  - PathSegment
+  - ...
+- Opponents/
+  - Leshy/
+    - Masks/
+      - MaskProspector
+      - MaskTrader
+      - MaskTrapper
+      - MaskWoodcarver
+      - ...
+- RuleBook/
+  - PageContent/
+    - Additive/
+      - InkSplatter1
+      - InkSplatter2
+      - SafePassword
+    - ...
+  - ...
+- SpecialNodeSequences/
+  - BuildACardScreen_Telegrapher
+  - Mushroom
+  - Mushroom_Alt
+  - Mushroom_CardChoice
+  - RedDiskModel
+  - ...
+- UI/
+  - FileAccessUI
+  - FileBrowser
+  - FileBrowserUI_Part3Finale
+  - FileDeleteUI
+  - FinaleDeletionCanvas
+  - PhotographerDroneUI
+  - ...
+- FogBoxArea
+- FogSphereArea
+- ...
+
+## Shaders/
+- EyeHistogram
+- ...
+
+## Textures/
+- Noise3
+- ...
+

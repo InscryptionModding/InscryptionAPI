@@ -10,10 +10,43 @@ using EncounterBuilder = DiskCardGame.EncounterBuilder;
 
 namespace InscryptionAPI.Regions;
 
+/// <summary>
+/// Manager class for handling regions.
+/// </summary>
 [HarmonyPatch]
 public static class RegionManager
 {
+    /// <summary>
+    /// All vanilla map regions, reordered to match the general order they're encounter during the story.
+    /// </summary>
+    /// <remarks>
+    /// <list type="table">
+    ///     <listheader>Order of regions in <see cref="BaseGameRegions"/>:</listheader>
+    ///     <item><term>0</term><description>Forest</description></item>
+    ///     <item><term>1</term><description>Wetlands</description></item>
+    ///     <item><term>2</term><description>Alpine</description></item>
+    ///     <item><term>3</term><description>Midnight</description></item>
+    ///     <item><term>4</term><description>Midnight_Ascension</description></item>
+    ///     <item><term>5</term><description>Pirateville</description></item>
+    ///     <item><term>6</term><description>!TEST_PART3</description></item>
+    /// </list>
+    /// </remarks>
     public static readonly ReadOnlyCollection<RegionData> BaseGameRegions = new(ReorderBaseRegions());
+
+    /// <summary>
+    /// All currently processed <see cref="Part1RegionData"/> added by mods.
+    /// </summary>
+    public static readonly ObservableCollection<Part1RegionData> NewRegions = new();
+
+    /// <summary>
+    /// A copy of the current processed list of all regions in the game, including vanilla and mod-added regions.
+    /// </summary>
+    public static List<RegionData> AllRegionsCopy { get; private set; } = BaseGameRegions.ToList();
+
+    /// <summary>
+    /// A hook for modders to add custom code to modify the regions list dynamically.
+    /// </summary>
+    public static event Func<List<RegionData>, List<RegionData>> ModifyRegionsList;
 
     /* Order of BaseGameRegions before reordering
      * !TEST_PART3
@@ -25,8 +58,7 @@ public static class RegionManager
      * Wetlands
      */
 
-    private static List<RegionData> ReorderBaseRegions()
-    {
+    private static List<RegionData> ReorderBaseRegions() {
         List<RegionData> baseRegions = Resources.LoadAll<RegionData>("Data").ToList();
         List<RegionData> orderedRegions = new()
         {
@@ -41,10 +73,6 @@ public static class RegionManager
         List<RegionData> data = ReorderBaseRegions();
         return data.Select(x => new Part1RegionData(x, 0)).ToList();
     }
-
-    public static readonly ObservableCollection<Part1RegionData> NewRegions = new();
-
-    public static event Func<List<RegionData>, List<RegionData>> ModifyRegionsList;
 
     internal static void ReplaceBlueprintInCore(EncounterBlueprintData newData)
     {
@@ -68,6 +96,9 @@ public static class RegionManager
         return retval;
     }
 
+    /// <summary>
+    /// Resynchronizes the regions list.
+    /// </summary>
     public static void SyncRegionList()
     {
         var regions = BaseGameRegions.Concat(NewRegions.Select(x => x.Region)).Select(x => x.CloneRegion()).ToList();
@@ -101,15 +132,30 @@ public static class RegionManager
         };
     }
 
-    public static List<RegionData> AllRegionsCopy { get; private set; } = BaseGameRegions.ToList();
-
+    /// <summary>
+    /// Adds a new region to the API at the given tier.
+    /// </summary>
+    /// <param name="newRegion">The region to add.</param>
+    /// <param name="tier">The tier of the region.</param>
     public static void Add(RegionData newRegion, int tier)
     {
         if (!NewRegions.Select(x => x.Region).Contains(newRegion))
             NewRegions.Add(new Part1RegionData(newRegion, tier));
     }
+
+    /// <summary>
+    /// Removes a region from the game based on its <see cref="RegionData"/>. Can only remove mod-added regions, not vanilla ones.
+    /// </summary>
+    /// <param name="region">The instance of the region to remove.</param>
     public static void Remove(RegionData region) => NewRegions.Remove(NewRegions.Where(x => x.Region == region).First());
 
+    /// <summary>
+    /// Creates a new region instance.
+    /// </summary>
+    /// <param name="name">The name of the region.</param>
+    /// <param name="tier">The region's tier.</param>
+    /// <param name="addToPool">If the region can appear randomly during a run.</param>
+    /// <returns>The new region instance.</returns>
     public static RegionData New(string name, int tier, bool addToPool = true)
     {
         RegionData retval = ScriptableObject.CreateInstance<RegionData>();
@@ -119,7 +165,6 @@ public static class RegionManager
         if (!addToPool) {
             retval.SetCanAppearRandomly(false);
         }
-            
 
         return retval;
     }
@@ -172,34 +217,127 @@ public static class RegionManager
         return FromTierBasic(name, originalTier, originalTier, addToPool);
     }
 
+    /// <summary>
+    /// Creates a basic instance of <see cref="RegionData"/> that's marked to be treated as a final region.
+    /// Includes card merge, gain consumables, trade pelts, and build totem nodes.
+    /// </summary>
+    /// <param name="name">Name of the region.</param>
+    /// <param name="bossType">The ID of the opponent that will appear as the final boss.</param>
+    /// <param name="specialBattleId">The string ID of the special battle sequencer used for the boss.</param>
+    /// <param name="canAppearRandomly">If the region should be part of a random pool of regions.</param>
+    /// <param name="challenge">If this final region should only appear when a challenge is active. Forced to be None if <paramref name="canAppearRandomly"/> is true.</param>
+    /// <returns>The new <see cref="RegionData"/> instance.</returns>
+    public static RegionData NewFinalRegion(string name, Opponent.Type bossType, string specialBattleId = null, bool canAppearRandomly = false, AscensionChallenge ? challenge = null) {
+        RegionData data = New(name, 3, canAppearRandomly).AddBosses(bossType).SetFinalRegion(canAppearRandomly? AscensionChallenge.None : challenge);
+
+        data.predefinedNodes = ScriptableObject.CreateInstance<PredefinedNodes>();
+        data.predefinedNodes.nodeRows = new() {
+            new() {
+                new NodeData() { position = new(0.5f, 0.42f) }
+            }, new() {
+                new CardMergeNodeData() { position = new(0.315f, 0.65f) },
+                new GainConsumablesNodeData() { position = new(0.435f, 0.64f) },
+                new TradePeltsNodeData() { position = new(0.565f, 0.66f) },
+                new BuildTotemNodeData() { position = new(0.685f, 0.64f) }
+            }, new() {
+                new BossBattleNodeData {
+                    bossType = bossType,
+                    specialBattleId = specialBattleId,
+                    difficulty = 20,
+                    position = new(0.5f, 0.86f)
+                }
+            }
+        };
+        return data;
+    }
+
+    /// <summary>
+    /// Adds the given encounters to the vanilla region corresponding to the given <see cref="VanillaRegions"/> enumeration.
+    /// </summary>
+    /// <param name="region">ID of the vanilla region to add the encounters to.</param>
+    /// <param name="encounters">All encounters to add to the given region.</param>
+    public static void AddEncounters(VanillaRegions region, params EncounterBlueprintData[] encounters) {
+        BaseGameRegions[(int)region].AddEncounters(encounters);
+    }
+
+    /// <summary>
+    /// Enumerations corresponding to the indeces of vanilla regions in <see cref="BaseGameRegions"/>.
+    /// </summary>
+    public enum VanillaRegions {
+        /// <summary>
+        /// First region in Act 1 story mode. Boss: Prospector.
+        /// </summary>
+        Forest,
+        /// <summary>
+        /// Second region in Act 1 story mode. Boss: Angler.
+        /// </summary>
+        Wetlands,
+        /// <summary>
+        /// Third region in Act 1 story mode. Boss: Trapper and Trader.
+        /// </summary>
+        Alpine,
+        /// <summary>
+        /// Final region in Act 1 story mode. Boss: Leshy.
+        /// </summary>
+        Midnight,
+        /// <summary>
+        /// Final region in Act 1 KCM. Boss: Leshy.
+        /// </summary>
+        Midnight_Ascension,
+        /// <summary>
+        /// Final region in Act 1 KCM's Final Boss challenge. Boss: Royal.
+        /// </summary>
+        Pirateville,
+        /// <summary>
+        /// Region used in Act 1 and Act 3.
+        /// </summary>
+        TEST_PART3
+    }
     #region Patches
+    /// <summary>
+    /// Retrieves what region should be used at the end of an Act 1 run.
+    /// </summary>
+    /// <returns>The <see cref="RegionData"/> to use for the final map.</returns>
+    /// <remarks>Not used in Act 1 story mode to prevent softlocking the story.</remarks>
+    public static RegionData GetFinalRegion() {
+        if (AscensionSaveData.Data.ChallengeIsActive(AscensionChallenge.FinalBoss)) {
+            return RegionProgression.Instance.ascensionFinalBossRegion;
+        }
+
+        List<Part1RegionData> allFinalRegions = NewRegions.Where(x => x.FinalRegionChallenge != null).ToList();
+        if (allFinalRegions.Count > 0) {
+            Part1RegionData activeChallengeRegion = allFinalRegions.FirstOrDefault(x => x.FinalRegionChallenge != AscensionChallenge.None && AscensionSaveData.Data.ChallengeIsActive((AscensionChallenge)x.FinalRegionChallenge));
+            if (activeChallengeRegion != null) {
+                return activeChallengeRegion.Region;
+            }
+
+            List<Part1RegionData> randRegions = allFinalRegions.Where(x => x.CanAppearRandomly).ToList();
+            if (randRegions.Count > 0) {
+                return randRegions.GetSeededRandom(SaveManager.SaveFile.GetCurrentRandomSeed()).Region;
+            }
+        }
+
+        return RegionProgression.Instance.ascensionFinalRegion;
+    }
     [HarmonyPrefix]
     [HarmonyPatch(typeof(RunState), "CurrentMapRegion", MethodType.Getter)]
-    private static bool CurrentMapPrefix(RunState __instance, ref RegionData __result)
-    {
-        if (SaveManager.SaveFile.IsPart3 || SaveManager.SaveFile.IsGrimora)
-        {
-            __result = ResourceBank.Get<RegionData>("Data/Map/Regions/!TEST_PART3");
-            return false;
+    private static bool CurrentMapPrefix(RunState __instance, ref RegionData __result) {
+        if (SaveManager.SaveFile.IsPart3 || SaveManager.SaveFile.IsGrimora) {
+            __result = BaseGameRegions[6];
         }
-
-        if (SaveFile.IsAscension)
-        {
-            // InscryptionAPIPlugin.Logger.LogInfo(RunState.Run.regionOrder[RunState.Run.regionTier]);
-            if (RunState.Run.regionTier == RegionProgression.Instance.regions.Count - 1)
-            {
-                if (AscensionSaveData.Data.ChallengeIsActive(AscensionChallenge.FinalBoss))
-                    __result = RegionProgression.Instance.ascensionFinalBossRegion;
-                else
-                    __result = RegionProgression.Instance.ascensionFinalRegion;
-
-                return false;
+        else if (SaveFile.IsAscension) {
+            if (RunState.Run.regionTier == RegionProgression.Instance.regions.Count - 1) {
+                __result = GetFinalRegion();
             }
-            __result = AllRegionsCopy[RunState.Run.regionOrder[RunState.Run.regionTier]];
-            return false;
+            else {
+                // ascension regions use a randomised region order based on the current tier while story-mode uses a fixed order
+                __result = AllRegionsCopy[RunState.Run.regionOrder[RunState.Run.regionTier]];
+            }
         }
-
-        __result = AllRegionsCopy[RunState.Run.regionTier];
+        else {
+            // don't modify story mode regions
+            __result = AllRegionsCopy[RunState.Run.regionTier];
+        }
 
         return false;
     }
@@ -280,9 +418,9 @@ public static class RegionManager
     }
 
     [HarmonyPatch(typeof(MapDataReader), "SpawnMapObjects", new Type[] { typeof(MapData), typeof(int), typeof(Vector2) })]
-    public class MapDataReader_SpawnMapObjects
+    private class MapDataReader_SpawnMapObjects
     {
-        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             // === We want to turn this
 

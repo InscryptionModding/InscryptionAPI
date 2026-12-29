@@ -1,0 +1,7 @@
+items:
+- name: Trigger Priority
+  href: trigger_priority.md
+- name: Game Resources
+  href: game_resources.md
+- name: Vanilla Card IDs
+  href: card_ids.md

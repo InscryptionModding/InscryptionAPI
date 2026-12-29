@@ -1,0 +1,10 @@
+items:
+- name: Using Visual Studio [todo]
+  href: making_vs.md
+- name: Using JetBrains Rider [todo]
+  href: making_rider.md
+- name: C# Basics [todo]
+  href: code_basics.md
+- name: JSONLoader
+  href: jsonloader/toc.yml
+  homepage: jsonloader/index.md

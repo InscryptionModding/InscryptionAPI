@@ -1,0 +1,11 @@
+items:
+- name: API Portraits
+  href: portraits.md
+- name: Card Appearances
+  href: appearances.md
+- name: Decals
+  href: decals.md
+- name: Talking Cards
+  href: talking_cards.md
+- name: Usable Pelts
+  href: pelts.md

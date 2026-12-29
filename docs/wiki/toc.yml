@@ -1,54 +1,48 @@
 items:
-- name: Home
+- name: Homepage
   href: index.md
 - name: Getting Started
-  href: getting_started.md
+  href: getting_started/toc.yml
+  homepage: getting_started/index.md
 - name: Cards
-  href: card_management.md
-  items:
-  - name: Custom Costs
-    href: custom_costs.md
-  - name: Talking Cards
-    href: talking_cards.md
-  - name: Custom Pelts
-    href: pelts.md
+  href: cards/toc.yml
+  homepage: cards/index.md
 - name: Abilities
-  href: ability_management.md
-  items:
-  - name: Custom Triggers
-    href: triggers.md
-  - name: Custom Sniper Logic
-    href: sniper.md
-  - name: DamageShieldBehaviour
-    href: shield.md
-  - name: Slot Modifications
-    href: slots.md
-  - name: Trigger Order
-    href: triggers_priority.md
-- name: Custom Properties
-  href: custom_properties.md
+  href: abilities/toc.yml
+  homepage: abilities/index.md
+- name: Extension Properties
+  href: properties.md
+- name: Dialogue
+  href: dialogue.md
 - name: Ascension (Kaycee's Mod)
-  href: ascension.md
-- name: Maps and Encounters
-  href: map.md
-- name: Opponents
-  href: opponent.md
-- name: Totems
-  href: totems.md
-- name: Items
-  href: items.md
+  href: ascension/toc.yml
+  homepage: ascension/index.md
+- name: Play Costs
+  href: costs/toc.yml
+  homepage: costs/index.md
 - name: The Rulebook
-  href: rulebook.md
-  items:
-  - name: Adding Custom Pages
-    href: rulebook_sections.md
-  - name: Adding Text Redirects
-    href: redirect.md
-- name: Asset Bundles
-  href: asset_bundle.md
+  href: rulebook/toc.yml
+  homepage: rulebook/index.md
+- name: Items
+  href: items/toc.yml
+  homepage: items/index.md
+- name: Boons
+  href: boons.md
+- name: Opponents
+  href: opponents/toc.yml
+  homepage: opponents/index.md
+- name: Regions
+  href: regions/toc.yml
+  homepage: regions/index.md
+- name: Slot Modifications
+  href: slot_modifications.md
 - name: Sound
   href: sound.md
 - name: Localisation
   href: localisation.md
 - name: Other Features
-  href: other_features.md
+  href: other/toc.yml
+  homepage: other/index.md
+- name: Modding Resources
+  href: resources/toc.yml
+  homepage: resources/index.md

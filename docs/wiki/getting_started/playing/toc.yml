@@ -1,0 +1,11 @@
+items:
+- name: On Windows (x64)
+  href: playing_windows_64.md
+- name: On Windows (x86)
+  href: playing_windows_86.md
+- name: On MacOS
+  href: playing_mac.md
+- name: On Linux
+  href: playing_linux.md
+- name: On the Steam Deck
+  href: playing_steam_deck.md

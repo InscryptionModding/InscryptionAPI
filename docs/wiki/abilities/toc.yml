@@ -1,0 +1,9 @@
+items:
+- name: Activated Abilities
+  href: activated_abilities.md
+- name: Stat Icons
+  href: stat_icons.md
+- name: API Triggers
+  href: ability_triggers.md
+- name: Shields
+  href: shields.md

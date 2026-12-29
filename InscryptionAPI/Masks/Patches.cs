@@ -1,5 +1,6 @@
-﻿using DiskCardGame;
+using DiskCardGame;
 using HarmonyLib;
+using InscryptionAPI.Helpers;
 using InscryptionAPI.Items;
 using UnityEngine;
 
@@ -54,7 +55,7 @@ internal static class LeshyAnimationController_SpawnMask
             return null;
         }
 
-        if (!MaskManager.TypeToPrefabLookup.TryGetValue(customMask.ModelType, out ResourceLookup lookup))
+        if (!MaskManager.TypeToPrefabLookup.TryGetValue(customMask.ModelType, out Helpers.ResourceLookup lookup))
         {
             InscryptionAPIPlugin.Logger.LogError("[LeshyAnimationController_SpawnMask] Couldn't get resource for custom mask: " + customMask.GUID + " " + customMask.Name);
             return null;

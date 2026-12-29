@@ -1,0 +1,7 @@
+items:
+- name: Playing Mods
+  href: playing/toc.yml
+  homepage: playing/index.md
+- name: Making Mods
+  href: making/toc.yml
+  homepage: making/index.md
