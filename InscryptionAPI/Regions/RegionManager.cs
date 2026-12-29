@@ -33,6 +33,21 @@ public static class RegionManager
     /// </remarks>
     public static readonly ReadOnlyCollection<RegionData> BaseGameRegions = new(ReorderBaseRegions());
 
+    /// <summary>
+    /// All currently processed <see cref="Part1RegionData"/> added by mods.
+    /// </summary>
+    public static readonly ObservableCollection<Part1RegionData> NewRegions = new();
+
+    /// <summary>
+    /// A copy of the current processed list of all regions in the game, including vanilla and mod-added regions.
+    /// </summary>
+    public static List<RegionData> AllRegionsCopy { get; private set; } = BaseGameRegions.ToList();
+
+    /// <summary>
+    /// A hook for modders to add custom code to modify the regions list dynamically.
+    /// </summary>
+    public static event Func<List<RegionData>, List<RegionData>> ModifyRegionsList;
+
     /* Order of BaseGameRegions before reordering
      * !TEST_PART3
      * Alpine
@@ -58,16 +73,6 @@ public static class RegionManager
         List<RegionData> data = ReorderBaseRegions();
         return data.Select(x => new Part1RegionData(x, 0)).ToList();
     }
-
-    /// <summary>
-    /// All currently processed <see cref="Part1RegionData"/> added by mods.
-    /// </summary>
-    public static readonly ObservableCollection<Part1RegionData> NewRegions = new();
-    
-    /// <summary>
-    /// A hook for modders to add custom code to modify the regions list dynamically.
-    /// </summary>
-    public static event Func<List<RegionData>, List<RegionData>> ModifyRegionsList;
 
     internal static void ReplaceBlueprintInCore(EncounterBlueprintData newData)
     {
@@ -126,11 +131,6 @@ public static class RegionManager
             SyncRegionList();
         };
     }
-
-    /// <summary>
-    /// A copy of the current processed list of all regions in the game, including vanilla and mod-added regions.
-    /// </summary>
-    public static List<RegionData> AllRegionsCopy { get; private set; } = BaseGameRegions.ToList();
 
     /// <summary>
     /// Adds a new region to the API at the given tier.

@@ -1,22 +1,11 @@
 # Inscryption Modding Wiki
+Hey there, and welcome to the Inscryption Modding Wiki.
+Here you will find a collection of articles written by various contributors to aid in your Inscryption modding journey.
+Whether you're simply looking to play mods, or want to make them yourself, we hope you'll find what you need here!
 
-Hey there, and welcome to the Inscryption Modding and API Wiki. This is your one stop hub for all things related to the API. The following are some quick links:
-
-* [Inscryption API Documentation](../api/index.md)
-* [Inscryption Community Patch Documentation](../community/index.md)
-* [Inscryption Modding Wiki](../wiki/index.md)
-
-Some other links you may find extremely valuable are as follows:
-* [Inscryption Modding Discord](https://discord.gg/QrJEF5Denm)
-* [Thunderstore Package](https://thunderstore.io/c/inscryption/p/API_dev/API/)
-* [GitHub Repository](https://github.com/InscryptionModding/InscryptionAPI)
-
-How can you contribute to the wiki? Well for starters you can find the Wiki end of our setup [here](https://github.com/InscryptionModding/InscryptionAPI/tree/main/docs), the only relevant part of this setup you may need to interact with is `wiki` or any `index.md` files. The rest of it leave untouched unless you ***know*** what you are doing. Once you have a Markdown file open its straightforward editing as long as you know how Markdown works.
-
-___
+Want to contribute to the wiki? You can find the wiki-end of our setup [here](https://github.com/InscryptionModding/InscryptionAPI/tree/main/docs), the only relevant part of this setup you may need to interact with is `wiki` or any `index.md` files. The rest of it leave untouched unless you ***know*** what you are doing. Once you have a Markdown file open its straightforward editing as long as you know how Markdown works.
 
 ## Game Tweaks
-
 Included with the API are a number of game changes for aiding with multi-Act support and further modding customisation.
 
 The API package also comes with a second DLL consisting of multiple community patches, either fixing bugs or providing QoL changes for the game.
@@ -54,10 +43,9 @@ Act3BonesDisplayer.ForceBonesDisplayActive = true; // Forces the bones TV screen
 
 If the bones TV screen is active, a bolt will also be dropped on top of each card that dies in-game (the same way that bone tokens are dropped on top of cards that die in Leshy's cabin).
 
-### `DeathShield` Ability Behaviour
-The API changes how `DeathShield` (aka Nano Armour/Armoured) functions, with the ability now being attached to a custom ability behaviour `APIDeathShield` that inherits from `DamageShieldBehaviour` (more info further below).
-
-___
+### Shield Tweaks
+The API changes how `DeathShield` (aka Nano Armour/Armoured) functions, with the ability now being attached to a custom ability behaviour `APIDeathShield` that inherits from `DamageShieldBehaviour`.
+More information can be found [here](cards/shields.md)
 
 ## Sigil Disabler and Enabler
 The API Offers a Sigil Enabler and Disabler. Why? To ensure sigils show up when they are used in game, and not when they are unused. By default, both modes are enabled but they can both be disabled as well. If you need to change the associated configs to either disable the functionality or add your sigils to the exclusions/inclusions by force here's how.
@@ -83,25 +71,6 @@ With `InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass` we offer the 
 | `AbilitiesToExcludeByForce` | Abilities Marked to be forcefully Excluded regardless of Configuration.                      | `new List<Ability>()` |
 |    `EnableSigilDisabler`    | A Boolean allowing Mod Makers to force Sigil Disabling Off/On irregardless of Configuration. |                `true` |
 |    `EnableSigilEnabler`     | A Boolean allowing Mod Makers to force Sigil Enabling Off/On irregardless of Configuration.  |                `true` |
-
-___
-
-## Extra Alternate Portraits
-
-In Inscryption, there are some situations where a card's portrait is changed.
-`SteelTrap`, for example, changes the base card's portrait to the 'closed trap' portrait, and Mud Turtle switches its portrait upon losing its shield.
-However, these cases are very limited; `SteelTrap` changes *all* cards to the closed trap portrait, even if it's not on the vanilla trap card;
-and only Mud Turtle can change its portrait upon losing its shield.
-
-So the API changes this. Each added CardInfo can now be assigned custom sprites specific to the effects of `SteelTrap` and losing a shield, using `SetSteelTrapPortrait()` and `SetBrokenShieldPortrait()` respectively.
-These are stored separately from a card's base portrait and alternate portrait, giving you greater freedom in what cards you can make.
-
-| Name                   | Description                                                                             | Setter Methods                                                                         |
-| ---------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `PixelAlternatePortrait` | The portrait used when calling `SwitchToAlternatePortrait` in Act 2.                      | `SetPixelAlternatePortrait`                                                              |
-| `SteelTrapPortrait`      | The portrait used when the Steel Trap sigil activates.                                  | `SetSteelTrapPortrait`, `SetEmissiveSteelTrapPortrait`, `SetPixelSteelTrapPortrait`          |
-| `BrokenShieldPortrait`   | The portrait used when this card has lost all of its shields.                           | `SetBrokenShieldPortrait`, `SetEmissiveBrokenShieldPortrait`, `SetPixelBrokenShieldPortrait` |
-| `SacrificablePortrait`   | The portrait used when this card is on the board and the player is choosing sacrifices. | `SetSacrificablePortrait`, `SetEmissiveSacrificablePortrait`, `SetPixelSacrificablePortrait` |
 
 ___
 

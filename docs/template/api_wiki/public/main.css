@@ -13,29 +13,8 @@
 }
 
 @font-face {
-    font-family: '04b';
-    src: url('fonts/04B_30__.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: Crumbled-Pixels;
-    src: url('fonts/Crumbled-Pixels.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
     font-family: Daggersquare;
     src: url('fonts/DAGGERSQUARE.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: Daggersquare-Oblique;
-    src: url('fonts/DAGGERSQUARE\ OBLIQUE.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
 }
@@ -50,13 +29,6 @@
 @font-face {
     font-family: Heavyweight;
     src: url('fonts/heavyweight.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: Mail-Ray-Stuff;
-    src: url('fonts/mail\ ray\ stuff.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
