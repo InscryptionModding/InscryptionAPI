@@ -3,32 +3,27 @@
 So you're interested in learning how to modify Inscryption?
 Well this section of our guide should come in really handy for you!
 
-There are two main ways of adding your ideas to Inscryption: using JSONLoader or coding with C#.
+First off let's get you to the right branch of the guides. Let's get some groundwork's out of the way now. Based on the item below, you should be funneled to the article you're after. *Note for the IDE Question, if you have familiarity with [IntelliJ Idea](https://www.jetbrains.com/idea/), you'll likely prefer JetBrains Rider.*
 
-## Modding With JSONLoader
-For newcomers to modding, we recommend using JSONLoader.
-This is a mod created by the Inscryption modding community aimed at simplifying the process of coding by using JSON-formatted text files.
+```mermaid
+flowchart TD
+    A["Are you trying to make a Simple Cardpack?"]
+    A --> A1["If this item applied to you, than let's head to the<br/>~~ JSONLoader Branch ~~<br/>Unless your willing to challenge yourself?<br/>If you want the challenge, follow the other tree!"]
 
-Check out the following articles for more information.
+    B["Are you after something more Complex in terms of your Project?"]
+    B --> C["Are you already familiar with C#?"]
 
-[**Getting Started With JSONLoader**](jsonloader/index.md)
+    C -->|Yes| D["What is your preferred of the two? Visual Studio, or JetBrains Rider?"]
+    C -->|No| C1["If this was your case, than let's head into the<br/>~~ C# Basics Branch ~~</br>To get you familiar with the underlying concepts,<br/>and knowledge you will need in order to make your mod."]
 
-[**Setting Up JSONLoader**](jsonloader/json_setup_.md)
+    D -->|Visual Studio| D1["If this was your choice, let us navigate into the<br/>~~ API Project Setup Guide for Visual Studio ~~"]
+    D -->|JetBrains Rider| D2["If this was your choice, let us navigate into the<br/>~~ API Project Setup Guide for JetBrains Rider ~~"]
 
-[**JSONLoader Basics**](jsonloader/json_basics_.md)
-
-## Modding With C#
-For those wanting the most control over what their mods can do, you will need to learn how to program using the C# coding language.
-
-To begin this process, you will need to choose an IDE (Integrated development environment) to use for creating your code.
-
-We have a couple articles to help you in setting up with a couple different IDEs, as well as getting started with learning C#.
-
-[**Using Visual Studio**](making_vs.md)
-
-[**Using JetBrains Rider**](making_rider.md)
-
-[**Learning C# Basics**](code_basics.md)
+    click A1 "jsonloader/index.html" "Open JSONLoader Branch"
+    click C1 "code_basics.html" "Open C# Basics Branch"
+    click D1 "making_vs.html" "Open Visual Studio Setup Guide"
+    click D2 "making_rider.html" "Open JetBrains Rider Setup Guide"
+```
 
 If you're already familiar with [IntelliJ Idea](https://www.jetbrains.com/idea/), you'll likely be more comfortable using Rider.
 
