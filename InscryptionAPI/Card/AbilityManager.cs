@@ -5,6 +5,7 @@ using InscryptionAPI.Guid;
 using InscryptionAPI.Helpers;
 using InscryptionAPI.Helpers.Extensions;
 using InscryptionAPI.RuleBook;
+using Sirenix.Utilities;
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.Reflection;
@@ -75,9 +76,8 @@ public static class AbilityManager
         /// </summary>
         public Dictionary<string, RuleBookManager.RedirectInfo> RulebookDescriptionRedirects = new();
 
-        internal static FixedConditionalWeakTable<AbilityInfo, FullAbility> ReverseMapper = new();
+        //internal static FixedConditionalWeakTable<AbilityInfo, FullAbility> ReverseMapper = new();
 
-        // [TypeManager](InscryptionAPI.Guid.TypeManager)
         /// <summary>
         /// Creates a new instance of <see cref="FullAbility"/> and registers its behaviour type with the <see cref="TypeManager"/>.
         /// </summary>
@@ -107,7 +107,7 @@ public static class AbilityManager
             Texture = texture;
             BaseRulebookDescription = info.rulebookDescription;
 
-            ReverseMapper.Add(info, this);
+            //ReverseMapper.Add(info, this);
             TypeManager.Add(id.ToString(), behaviour);
         }
 
@@ -166,7 +166,6 @@ public static class AbilityManager
     /// </summary>
     public static List<AbilityInfo> AllAbilityInfos { get; private set; } = BaseGameAbilities.Select(x => x.Info).ToList();
 
-    // [SyncAbilityList](xref:InscryptionAPI.AbilityManager.SyncAbilityList)
     /// <summary>
     /// A hook for modders to add custom code to modify the ability list dynamically.
     /// </summary>
@@ -205,7 +204,7 @@ public static class AbilityManager
     /// Custom <see cref="AbilityMetaCategory"/> enum for marking an ability as modular in Part 2.
     /// </summary>
     public static AbilityMetaCategory Part2Modular => GuidManager.GetEnumValue<AbilityMetaCategory>(InscryptionAPIPlugin.ModGUID, "Part2Modular");
-    // [ModifyAbilityList](xref:InscryptionAPI.AbilityManager.ModifyAbilityList)
+
     /// <summary>
     /// Resynchronizes the ablity list.
     /// </summary>
@@ -215,8 +214,8 @@ public static class AbilityManager
     /// call this method in order to make sure that your code executes correctly. However, this automatically gets called
     /// every time that the game transitions from either the main menu into the base game, or whenever a new run is 
     /// started inside of Kaycee's Mod. Only in extreme edge cases should you need to manually call this.</remarks>
-    public static void SyncAbilityList()
-    {
+    public static void SyncAbilityList() {
+        //FullAbility.ReverseMapper.Clear();
         AllAbilities = BaseGameAbilities.Concat(NewAbilities).Select(a => a.Clone()).ToList();
         AllAbilities = ModifyAbilityList?.Invoke(AllAbilities) ?? AllAbilities;
         AllAbilityInfos = AllAbilities.Select(x => x.Info).ToList();
@@ -700,7 +699,7 @@ public static class AbilityManager
 
     [HarmonyPostfix, HarmonyPatch(typeof(AbilitiesUtil), nameof(AbilitiesUtil.GetInfo))]
     private static void LogNullGetInfo(AbilityInfo __result, Ability ability) {
-        if (__result == null) {
+        if (__result.SafeIsUnityNull() && ability != Ability.None) {
             InscryptionAPIPlugin.Logger.LogError($"[AbilitiesUtil.GetInfo] Returned null for Ability " + ability);
         }
     }

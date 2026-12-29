@@ -33,13 +33,14 @@ public static class AbilityExtensions
     /// that corresponds to this *instance* of <see cref="FullAbility"/>. If either of these are clones that may get GCd, then
     /// it would potentially be a mistake to use this helper. It should only be used internally when the implications
     /// are understood.</remarks>
-    internal static FullAbility GetFullAbility(this AbilityInfo info)
-    {
+    internal static FullAbility GetFullAbility(this AbilityInfo info) {
         if (info == null)
             return null;
 
-        FullAbility.ReverseMapper.TryGetValue(info, out FullAbility retval);
-        return retval;
+        return BaseGameAbilities.Concat(NewAbilities).Concat(AllAbilities).FirstOrDefault(x => x.Info == info);
+
+        //FullAbility.ReverseMapper.TryGetValue(info, out FullAbility retval);
+        //return retval;
     }
 
     /// <summary>
