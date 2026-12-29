@@ -12,8 +12,12 @@ namespace InscryptionAPI.Ascension;
 /// The core class for handling and adding challenges,
 /// </summary>
 [HarmonyPatch]
-public static class ChallengeManager
-{
+public static class ChallengeManager {
+    /// <summary>
+    /// Flag string for making custom final boss-changing challenges incompatible with each other.
+    /// </summary>
+    public const string MODDED_FINAL_BOSS = "ModdedFinalBoss";
+
     /// <summary>
     /// The default activated eye sprite for challenges.
     /// </summary>
@@ -289,15 +293,36 @@ public static class ChallengeManager
             return this;
         }
         /// <summary>
-        /// Marks this challenge as using the boss icon appearance in the select screen.
-        /// This means occupying an entire column.
+        /// Marks this challenge as using the boss icon appearance in the select screen, making it occupy an entire column.
         /// </summary>
         /// <param name="boss">Whether or not this challenge's icon should occupy an entire column of its page.</param>
         /// <returns>The same <see cref="FullChallenge"/> so a chain can continue.</returns>
-        public FullChallenge SetBoss(bool boss)
-        {
+        public FullChallenge SetBoss(bool boss) {
             Boss = boss;
             return this;
+        }
+
+        /// <summary>
+        /// Variant of <see cref="SetBoss(bool)"/> that makes the challenge incompatible with the Final Boss challenge as well as other challenges with the flag "ModdedFinalBoss".
+        /// </summary>
+        /// <param name="boss">Whether or not this challenge's icon should occupy an entire column of its page.</param>
+        /// <param name="excludeOtherFinalBosses">If this challenge should be exclusive with other challenges with the "ModdedFinalBoss" flag.</param>
+        /// <returns>The same <see cref="FullChallenge"/> so a chain can continue.</returns>
+        public FullChallenge SetBoss(bool boss, bool excludeOtherFinalBosses) {
+            if (excludeOtherFinalBosses) {
+                SetFlags(MODDED_FINAL_BOSS);
+                SetIncompatibleChallengeGetter(x =>
+                (from x2 in x
+                 where x2?.Flags != null && x2.Flags.Exists(x3 => x3?.ToString() == MODDED_FINAL_BOSS)
+                 select x2 into x4
+                 select x4.Challenge.challengeType).Concat(new AscensionChallenge[1] { AscensionChallenge.FinalBoss })
+                );
+            }
+            else {
+                SetFlags(null);
+                SetIncompatibleChallengeGetter(null);
+            }
+            return SetBoss(boss);
         }
     }
     /// <summary>

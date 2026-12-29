@@ -1,6 +1,7 @@
 using APIPlugin;
 using DiskCardGame;
 using InscryptionAPI.Card;
+using InscryptionAPI.Dialogue;
 using InscryptionAPI.Encounters;
 using UnityEngine;
 using VolumetricFogAndMist;
@@ -10,8 +11,23 @@ namespace InscryptionAPI.Regions;
 /// <summary>
 /// Utility class that adds extensions to aid in creating and modifying <see cref="RegionData"/>.
 /// </summary>
-public static class RegionExtensions
-{
+public static class RegionExtensions {
+    /// <summary>
+    /// Sets the given <see cref="RegionData"/> to appear as the final region at the end of an Act 1 run.
+    /// </summary>
+    /// <param name="data">The <see cref="RegionData"/> for the region we are modifying.</param>
+    /// <param name="challenge">Set to null if you don't want this region to only appear at the end of a run.</param>
+    /// <returns>The same <see cref="RegionData"/> so a chain can continue.</returns>
+    public static RegionData SetFinalRegion(this RegionData data, AscensionChallenge? challenge = AscensionChallenge.None) {
+        Part1RegionData reg = RegionManager.NewRegions.FirstOrDefault(x => x.Region == data);
+        if (reg != null) {
+            reg.FinalRegionChallenge = challenge;
+        }
+        else {
+            InscryptionAPIPlugin.Logger.LogError("Couldn't set final region for region " + data.name);
+        }
+        return data;
+    }
     /// <summary>
     /// If the created region will be added to the pool of regions that can appear in a run.
     /// </summary>
@@ -46,6 +62,19 @@ public static class RegionExtensions
     public static RegionData SetName(this RegionData region, string name)
     {
         region.name = name;
+        return region;
+    }
+
+    /// <summary>
+    /// Creates a new <see cref="DialogueEvent"/> with the correct prefix needed to make it play when entering a new region.
+    /// </summary>
+    /// <param name="region">The <see cref="RegionData"/> to access.</param>
+    /// <param name="guid">GUID of the mod adding this event.</param>
+    /// <param name="lines">The dialogue to play when this event plays.</param>
+    /// <param name="repeatLines">The dialogue to play when entering an already-introduced region.</param>
+    /// <returns>The same <see cref="RegionData"/> so a chain can continue.</returns>
+    public static RegionData SetIntroduction(this RegionData region, string guid, List<CustomLine> lines, List<List<CustomLine>> repeatLines = null) {
+        DialogueManager.GenerateRegionIntroductionEvent(guid, region, lines, repeatLines);
         return region;
     }
 
