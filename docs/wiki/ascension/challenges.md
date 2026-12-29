@@ -63,4 +63,4 @@ public void AddBossChallengeWithIncompatibility() {
 This will make the custom challenge incompatible with Final Boss, and any custom challenge with the "ModdedFinalBoss" flag.
 To reset the flags and incompatibilities, call `SetBoss(true, false)`.
 
-Now, to learn how to make the challenge actually replace Leshy with a custom final boss and region, look at [this article](.../regions/regions_advanced.md).
+Now, to learn how to make the challenge actually replace Leshy with a custom final boss and region, look at [this article](../regions/regions_advanced.md).

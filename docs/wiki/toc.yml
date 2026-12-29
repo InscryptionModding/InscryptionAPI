@@ -20,7 +20,7 @@ items:
 - name: Play Costs
   href: costs/play_costs.md
   items:
-  - name: Dynamic Costs
+  - name: Dynamic Play Costs
   - href: costs/dynamic_costs.md
 - name: The Rulebook
   href: rulebook/toc.yml
@@ -33,7 +33,7 @@ items:
 - name: Opponents
   href: opponents/toc.yml
   homepage: opponents/index.md
-- name: Regions [todo]
+- name: Regions
   href: regions/toc.yml
   homepage: regions/index.md
 - name: Slot Modifications

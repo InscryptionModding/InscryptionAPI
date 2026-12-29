@@ -1,10 +1,4 @@
 # The Basics
-STUB
-
-basic region
-adding bosses/encounters/tribes
-
-## Creating a Basic Region
 Map regions in Inscryption are controlled by their own instance of a `RegionData` object.
 This object defines how the region is created and what you will encounter while traversing through it during a run.
 
@@ -23,7 +17,7 @@ public void CreateBasicRegion() {
 }
 ```
 
-## Basic Fields
+## Starting Fields
 There are some fields in your new `RegionData` that must or at least should be defined so your region behaves as intended.
 This article will cover the basic ones you'll want for your region;
 for the other fields, check out the [next article](regions_advanced.md) in this subsection.
@@ -32,7 +26,7 @@ for the other fields, check out the [next article](regions_advanced.md) in this 
 When playtesting your region, you may have noticed that battles don't really work.
 This is because you need to add encounters to your region that will be used to determine the battles you face.
 
-For more information on creating encounters, check out [this article](.../opponents/encounters.md).
+For more information on creating encounters, check out [this article](../opponents/encounters.md).
 ```csharp
 public void CreateBasicRegionWithEncounters() {
     EncounterBlueprintData data = EncounterManager.New("CustomEncounter1");
@@ -60,7 +54,7 @@ public void CreateBasicRegionWithTerrain() {
 Every region in Act 1 is completed by defeating a unique boss opponent at the end of the map.
 Normally, a region only has one boss, but you can define multiple possible bosses if you desire.
 
-More information on creating custom opponents and, by extension, bosses can be found [here](.../opponents/index.md).
+More information on creating custom opponents and, by extension, bosses can be found [here](../opponents/index.md).
 ```csharp
 public void CreateBasicRegionWithBosses() {
     // Create a new region where you fight either the Prospector or Angler at the end
@@ -91,7 +85,7 @@ Similar to `likelyCards`, each region has a pool of items that it will prioritis
 For custom items, this behaviour is controlled by defining their `regionSpecific` and `notRandomlyGiven` fields.
 Items where `notRandomlyGiven == false` can appear in any region, assuming `regionSpecific == false` as well.
 
-Check out the article on [items](.../items/index.md) for more information on making items.
+Check out the article on [items](../items/index.md) for more information on making items.
 
 ```csharp
 public void CreateBasicRegionWithItems() {

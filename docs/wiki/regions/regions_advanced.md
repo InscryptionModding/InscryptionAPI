@@ -1,4 +1,5 @@
 # The Advanced
+STUB
 
 ## Final Regions
 Every run must end, and every end must occur in its own region.
@@ -29,7 +30,7 @@ public void CreateFinalRegion() {
 ```
 Regions made this way take priority over the random pool of bosses, so you don't need to worry about those overriding your challenge boss.
 Do be careful when creating the actual challenge though; it's recommended you define its incompatibilities so it can't be active alongside other final boss challenges.
-See [here](.../ascension/challenges.md) for more information.
+See [here](../ascension/challenges.md) for more information.
 
 ## Introduction Dialogue
 At the start of every region, Leshy will give a small introduction to the region.
@@ -38,7 +39,7 @@ This is just flavour text, but does a great deal in setting the atmosphere.
 By default, custom regions have no introduction and Leshy will simply be silent when entering one.
 Introduction dialogue events have a specific naming format, but fortunately the API makes this process simple.
 
-If you don't know how to create a `DialogueEvent` or don't know what we're talking about, check out [this article](.../dialogue.md).
+If you don't know how to create a `DialogueEvent` or don't know what we're talking about, check out [this article](../dialogue.md).
 
 ```csharp
 public void CreateBasicRegionWithIntroduction() {
