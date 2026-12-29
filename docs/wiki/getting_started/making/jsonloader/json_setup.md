@@ -80,6 +80,94 @@ For Gale the process is as follows:
 2. The `plugins` folder can be found in the `BepInEx` folder.
 3. Now store the full path to this folder somewhere you can easily reference.
 
+## Adding the JSON/CSV Loader File Extensions to the Context Menu on Windows 11
+
+If you're not on `Windows 11`, unfortunately this won't be able to apply to you, but if you find anything similar for your OS we could include, feel free to let us know that way we can add it. Anyways, the following is a `Registry File` that you can use to add the File Type's needed for JSON/CSV Loader directly in your `New File` under the `Windows Context Menu`.
+
+So first of all you're going to want to create a new file, namely a text file. You can use Notepad or one of the aforementioned text editors for JSON Editing to do this. Once you're in the new file, you'll want to paste the following into it. You can copy it by pressing the `Clipboard` icon in the top right corner of the code box. Note you don't need to have [Visual Studio Code](https://code.visualstudio.com/download) to use this, that's namely there for the purpose of giving you pretty icons for the filetypes.
+
+```ini
+Windows Registry Editor Version 5.00
+
+[HKEY_CLASSES_ROOT\.md]
+@="markdownfile"
+
+[HKEY_CLASSES_ROOT\.md\ShellNew]
+"NullFile"=""
+
+[HKEY_CLASSES_ROOT\markdownfile]
+@="Markdown Document"
+
+[HKEY_CLASSES_ROOT\markdownfile\DefaultIcon]
+@="\"C:\\Users\\Chaos\\AppData\\Local\\Programs\\Microsoft VSCode\\a44adf7f53\\resources\\app\\resources\\win32\\markdown.ico\""
+
+[HKEY_CLASSES_ROOT\.json]
+@="jsonfile"
+
+[HKEY_CLASSES_ROOT\.json\ShellNew]
+"NullFile"=""
+
+[HKEY_CLASSES_ROOT\jsonfile]
+@="JSON File"
+
+[HKEY_CLASSES_ROOT\jsonfile\DefaultIcon]
+@="\"C:\\Users\\Chaos\\AppData\\Local\\Programs\\Microsoft VSCode\\a44adf7f53\\resources\\app\\resources\\win32\\json.ico\""
+
+[HKEY_CLASSES_ROOT\.jldr]
+@="jldrfile"
+
+[HKEY_CLASSES_ROOT\.jldr\ShellNew]
+"NullFile"=""
+
+[HKEY_CLASSES_ROOT\jldrfile]
+@="JSONLoader File"
+
+[HKEY_CLASSES_ROOT\jldrfile\DefaultIcon]
+@="\"C:\\Users\\Chaos\\AppData\\Local\\Programs\\Microsoft VSCode\\a44adf7f53\\resources\\app\\resources\\win32\\json.ico\""
+
+[HKEY_CLASSES_ROOT\.jldr2]
+@="jldr2file"
+
+[HKEY_CLASSES_ROOT\.jldr2\ShellNew]
+"NullFile"=""
+
+[HKEY_CLASSES_ROOT\jldr2file]
+@="JSONLoader2 File"
+
+[HKEY_CLASSES_ROOT\jldr2file\DefaultIcon]
+@="\"C:\\Users\\Chaos\\AppData\\Local\\Programs\\Microsoft VSCode\\a44adf7f53\\resources\\app\\resources\\win32\\json.ico\""
+
+[HKEY_CLASSES_ROOT\.jldr3]
+@="jldr3file"
+
+[HKEY_CLASSES_ROOT\.jldr3\ShellNew]
+"NullFile"=""
+
+[HKEY_CLASSES_ROOT\jldr3file]
+@="JSONLoader3 File"
+
+[HKEY_CLASSES_ROOT\jldr3file\DefaultIcon]
+@="\"C:\\Users\\Chaos\\AppData\\Local\\Programs\\Microsoft VSCode\\a44adf7f53\\resources\\app\\resources\\win32\\json.ico\""
+
+[HKEY_CLASSES_ROOT\.csv]
+@="csvfile"
+
+[HKEY_CLASSES_ROOT\.csv\ShellNew]
+"NullFile"=""
+
+[HKEY_CLASSES_ROOT\csvfile]
+@="CSV File"
+
+[HKEY_CLASSES_ROOT\csvfile\DefaultIcon]
+@="\"C:\\Users\\Chaos\\AppData\\Local\\Programs\\Microsoft VSCode\\a44adf7f53\\resources\\app\\resources\\win32\\html.ico\""
+```
+
+Once you have that pasted into the new file, you'll want to save it as a `.reg` file, you can also rename it to have the `.reg` extension as well. The files name itself does not matter. Once you have it saved as a `.reg` file all you need to do now is run it. Which you can either do via right-click, or by double-clicking the file. For it to apply you'll want to restart your Windows Explorer via Task Manager.
+
+Now you should see the following File Type's appear when you go to make a new file: `Markdown File`, `CSV File`, `JSONLoader File`, `JSONLoader2 File`, `JSONLoader3 File`, and `JSON File`. The `JSONLoader(X) File` will be what you care about for current JSONLoader, namely the `JSONLoader2 File` for Stable, the rest are applicable for Nightly (including CSV). 
+
+The `Markdown File` is included in this for the purposes of making your packages `README`, `CHANGELOG` and any other documentation you'd want to include. Your Package will be addressed in a later section of the Wiki. But for now, just note that you have it now.
+
 ___
 
 Alright, now that we have the environment setup, press `Next` to proceed into the [Basics of JSON](json_basics.md).
