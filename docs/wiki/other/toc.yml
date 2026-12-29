@@ -5,5 +5,5 @@ items:
   href: sniper_logic.md
 - name: GBC Card Packs
   href: gbc_packs.md
-- name: Stat Text Colours [todo]
+- name: Stat Text Colours
   href: render_stat_colours.md
