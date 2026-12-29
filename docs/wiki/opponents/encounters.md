@@ -4,7 +4,7 @@ For example, Opponents are enumerated by the enumeration `Opponent.Type`, but sp
 
 To create a custom encounter (for example, a custom boss fight), you will need some combination of opponents, special sequencers, and AI.
 
-### Encounter Turn Plans
+## Encounter Turn Plans
 When you're creating an encounter, you'll want to also create a turn plan that determines what cards are played during the encounter.
 
 The API adds a number of methods to make this process easier for you.
