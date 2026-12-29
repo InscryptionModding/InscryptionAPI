@@ -32,7 +32,7 @@ public class PatchPlugin : BaseUnityPlugin
     /// <summary>
     /// This is the Version of the Inscryption Community Patch you are using.
     /// </summary>
-    public const string ModVer = "2.24.2";
+    public const string ModVer = "2.25.0";
 
     /// <summary>
     /// This is the Plugin Instance associated with the Inscryption Community Patch.

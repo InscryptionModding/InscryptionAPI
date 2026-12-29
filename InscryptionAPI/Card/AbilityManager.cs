@@ -251,13 +251,13 @@ public static class AbilityManager
 
         List<FullAbility> baseGame = new();
         Assembly gameAsm = typeof(AbilityInfo).Assembly;
-        foreach (var ability in Resources.LoadAll<AbilityInfo>("Data/Abilities"))
+        foreach (AbilityInfo ability in Resources.LoadAll<AbilityInfo>("Data/Abilities"))
         {
             string name = ability.ability.ToString();
             if (Part2ModularAbilities.BasePart2Modular.Contains(ability.ability))
                 ability.SetDefaultPart2Ability();
 
-            if (name == "DeathShield") // add the API ability behaviour to DeathShield
+            if (ability.ability == Ability.DeathShield) // add the API ability behaviour to DeathShield
             {
                 ability.SetPassive(false).SetCanStack(true).SetHideSingleStacks(true);
                 FullAbility ab = new(
@@ -270,6 +270,10 @@ public static class AbilityManager
                 baseGame.Add(ab);
                 continue;
             }
+            else if (ability.ability == Ability.DoubleDeath) {
+                ability.rulebookName = "Double Death";
+            }
+
             baseGame.Add(new FullAbility(
                 null,
                 ability.ability,

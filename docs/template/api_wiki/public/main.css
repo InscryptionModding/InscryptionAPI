@@ -442,6 +442,20 @@ body > footer, body[data-layout="landing"] > footer {
     word-spacing: var(--heading-word-spacing);
 }
 
+.content :is(
+    h1, .h1,
+    h2, .h2,
+    h3, .h3,
+    h4, .h4,
+    h5, .h5,
+    h6, .h6
+) code {
+    font-size: inherit !important;
+    line-height: inherit;
+    letter-spacing: inherit;
+    word-spacing: inherit;
+}
+
 .toc ul {
     font-size: var(--document-font-size) !important;
     line-height: var(--document-line-height);
@@ -664,6 +678,10 @@ div.mermaidTooltip {
     background: var(--bs-tertiary-bg, #444);
 }
 
+html:not(.wiki-documentation) #nextArticle {
+    visibility: hidden;
+}
+
 body:not([data-search])[data-layout=""] > main > .content > .contribution, body:not([data-search])[data-layout=""] > main > .content > .next-article, body:not([data-search])[data-layout="conceptual"] > main > .content > .contribution, body:not([data-search])[data-layout="conceptual"] > main > .content > .next-article {
     display: flex;
     justify-content: space-between;
@@ -705,7 +723,7 @@ article {
     margin-bottom: -3.5rem;
 }
 
-article::after {
+html.wiki-documentation article::after {
     content: "Below are the Quick Guide Navigation Buttons:";
     display: block;
     padding: 1rem;

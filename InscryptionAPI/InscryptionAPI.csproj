@@ -4,7 +4,7 @@
         <RuntimeIdentifiers>win-x64;win-x86;win-arm64;linux-x64;linux-arm;linux-arm64;linux-musl-x64;linux-musl-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>
         <AssemblyName>InscryptionAPI</AssemblyName>
         <Description>The Core API for the game Inscryption.</Description>
-        <Version>2.24.2</Version>
+        <Version>2.25.0</Version>
         <Authors>Cyantist, IngoH, WhistleWind, Chaosyr and Contibutors</Authors>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>Latest</LangVersion>
@@ -105,7 +105,7 @@
         <ReleaseMode>Release</ReleaseMode>
         <!--Thunderstore Manifest Properties-->
         <ThunderstorePackageName>API</ThunderstorePackageName>
-        <ThunderstorePackageVersion>2.24.2</ThunderstorePackageVersion>
+        <ThunderstorePackageVersion>2.25.0</ThunderstorePackageVersion>
         <ThunderstoreWebsiteURL>https://github.com/InscryptionModding/InscryptionAPI/</ThunderstoreWebsiteURL>
         <ThunderstorePackageDescription>The de-facto standard core API for all Inscryption mods. This lets you create new cards, abilities, challenges, map nodes, starter decks, and more.</ThunderstorePackageDescription>
         <ThunderstorePackageDependencyStrings>BepInEx-BepInExPack_Inscryption-5.4.2306;BepInEx-MonoMod_Loader_Inscryption-1.0.0</ThunderstorePackageDependencyStrings>

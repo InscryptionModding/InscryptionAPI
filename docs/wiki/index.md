@@ -59,8 +59,8 @@ In terms of Configuration we offer the following Configs:
 | :-------------------: | :---------------------------------------------------------------------------------------------------------------------------- | -------------------: |
 | Enable Sigil Disabler | Whether Sigil Disabler should be active or not.                                                                               |               `true` |
 | Enable Sigil Enabler  | Whether Sigil Enabler should be active or not.                                                                                |               `true` |
-|   Never Hide Sigils   | The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the [GUID]_[Name] convention. | `new List<string>()` |
-|   Never Show Sigils   | The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the [GUID]_[Name] convention.  | `new List<string>()` |
+|   Never Hide Sigils   | The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the `[GUID]_[Name]` convention. | `new List<string>()` |
+|   Never Show Sigils   | The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the `[GUID]_[Name]` convention.  | `new List<string>()` |
 
 #### Updating Variables
 
@@ -74,30 +74,24 @@ With `InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass` we offer the 
 
 ___
 
-### Sigil Disabler and Enabler
-The API Offers a Sigil Enabler and Disabler. Why? To ensure sigils show up when they are used in game, and not when they are unused. By default, both modes are enabled but they can both be disabled as well. If you need to change the associated configs to either disable the functionality or add your sigils to the exclusions/inclusions by force here's how.
+## Extra Alternate Portraits
 
-1. Configuration
-2. Updating Variables
+In Inscryption, there are some situations where a card's portrait is changed.
+`SteelTrap`, for example, changes the base card's portrait to the 'closed trap' portrait, and Mud Turtle switches its portrait upon losing its shield.
+However, these cases are very limited; `SteelTrap` changes *all* cards to the closed trap portrait, even if it's not on the vanilla trap card;
+and only Mud Turtle can change its portrait upon losing its shield.
 
-#### Configuration
-In terms of Configuration we offer the following Configs:
-|         Name          | Description                                                                                                                   |              Default |
-| :-------------------: | :---------------------------------------------------------------------------------------------------------------------------- | -------------------: |
-| Enable Sigil Disabler | Whether Sigil Disabler should be active or not.                                                                               |               `true` |
-| Enable Sigil Enabler  | Whether Sigil Enabler should be active or not.                                                                                |               `true` |
-|   Never Hide Sigils   | The value set here determines what sigils should NEVER be hidden.<br><br>All sigils must follow the [GUID]_[Name] convention. | `new List<string>()` |
-|   Never Show Sigils   | The value set here determines what sigils should NEVER be shown.<br><br>All sigils must follow the [GUID]_[Name] convention.  | `new List<string>()` |
+So the API changes this. Each added CardInfo can now be assigned custom sprites specific to the effects of `SteelTrap` and losing a shield, using `SetSteelTrapPortrait()` and `SetBrokenShieldPortrait()` respectively.
+These are stored separately from a card's base portrait and alternate portrait, giving you greater freedom in what cards you can make.
 
-#### Updating Variables
+| Name                   | Description                                                                             | Setter Methods                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `PixelAlternatePortrait` | The portrait used when calling `SwitchToAlternatePortrait` in Act 2.                      | `SetPixelAlternatePortrait`                                                              |
+| `SteelTrapPortrait`      | The portrait used when the Steel Trap sigil activates.                                  | `SetSteelTrapPortrait`, `SetEmissiveSteelTrapPortrait`, `SetPixelSteelTrapPortrait`          |
+| `BrokenShieldPortrait`   | The portrait used when this card has lost all of its shields.                           | `SetBrokenShieldPortrait`, `SetEmissiveBrokenShieldPortrait`, `SetPixelBrokenShieldPortrait` |
+| `SacrificablePortrait`   | The portrait used when this card is on the board and the player is choosing sacrifices. | `SetSacrificablePortrait`, `SetEmissiveSacrificablePortrait`, `SetPixelSacrificablePortrait` |
 
-With `InscryptionCommunityPatch.Card.SigilDisablerAndEnablerClass` we offer the following Variables in which you can overwrite after Community Patch runs:
-|          Variable           | Description                                                                                  |               Default |
-| :-------------------------: | :------------------------------------------------------------------------------------------- | --------------------: |
-| `AbilitiesToIncludeByForce` | Abilities Marked to be forcefully Included regardless of Configuration.                      | `new List<Ability>()` |
-| `AbilitiesToExcludeByForce` | Abilities Marked to be forcefully Excluded regardless of Configuration.                      | `new List<Ability>()` |
-|    `EnableSigilDisabler`    | A Boolean allowing Mod Makers to force Sigil Disabling Off/On irregardless of Configuration. |                `true` |
-|    `EnableSigilEnabler`     | A Boolean allowing Mod Makers to force Sigil Enabling Off/On irregardless of Configuration.  |                `true` |
+___
 
 ## `Part2Modular`
 The API adds a custom `AbilityMetaCategory` called `Part2Modular`, accessible from the `AbilityManager`.

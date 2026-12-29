@@ -266,7 +266,7 @@ public static class TotemManager {
 
 
         public static void AddCustomTribesToList(List<Tribe> list) {
-            list.AddRange(TribeManager.NewTribes.Where(x => x.tribeChoice).Select(x => x.tribe));
+            list.AddRange(TribeManager.AllModdedTribes.Where(x => x.tribeChoice).Select(x => x.tribe));
             InscryptionAPIPlugin.Logger.LogDebug($"Total Tribes: {list.Count}");
 
             List<CardInfo> cardsWithTribes = CardManager.AllCardsCopy.FindAll(x => x.tribes.Count > 0);
