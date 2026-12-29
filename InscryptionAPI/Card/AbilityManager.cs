@@ -1,3 +1,4 @@
+using APIPlugin;
 using DiskCardGame;
 using HarmonyLib;
 using InscryptionAPI.Guid;
@@ -696,6 +697,14 @@ public static class AbilityManager
             InscryptionAPIPlugin.Logger.LogError("Cannot find ability " + ability + " for " + info.displayedName);
         }
     }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(AbilitiesUtil), nameof(AbilitiesUtil.GetInfo))]
+    private static void LogNullGetInfo(AbilityInfo __result, Ability ability) {
+        if (__result == null) {
+            InscryptionAPIPlugin.Logger.LogError($"[AbilitiesUtil.GetInfo] Returned null for Ability " + ability);
+        }
+    }
+
 
     [HarmonyPatch(typeof(IceCube), nameof(IceCube.OnDie), MethodType.Enumerator)]
     [HarmonyTranspiler]
