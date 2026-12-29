@@ -34,13 +34,6 @@
 }
 
 @font-face {
-    font-family: Mail-Ray-Stuff;
-    src: url('fonts/mail\ ray\ stuff.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
     font-family: Marksman;
     src: url('fonts/Marksman.otf') format('opentype');
     font-weight: normal;
