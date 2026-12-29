@@ -1,4 +1,5 @@
 using DiskCardGame;
+using InscryptionAPI.Helpers;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ public static class ConsumableItemDataExtensions
         public readonly Dictionary<Type, object> TypeMap = new();
         public readonly Dictionary<string, string> StringMap = new();
     }
-    private static readonly ConditionalWeakTable<ConsumableItemData, ConsumableItemDataExt> ExtensionProperties = new();
+    private static readonly FixedConditionalWeakTable<ConsumableItemData, ConsumableItemDataExt> ExtensionProperties = new();
 
     /// <summary>
     /// Sets the powerlevel of this consumable item; determines the item's rarity when obtaining it from nodes.

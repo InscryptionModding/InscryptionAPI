@@ -1,6 +1,7 @@
 using DiskCardGame;
 using GBC;
 using HarmonyLib;
+using InscryptionAPI.Helpers;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
@@ -84,11 +85,11 @@ public static class CostProperties {
     /// <summary>
     /// A table that maps a <see cref="CardInfo"/> object to a list of weak references to every <see cref="PlayableCard"/> that uses that same <see cref="CardInfo"/>.
     /// </summary>
-    public static ConditionalWeakTable<CardInfo, List<WeakReference<PlayableCard>>> CardInfoToCard = new();
+    public static FixedConditionalWeakTable<CardInfo, List<WeakReference<PlayableCard>>> CardInfoToCard = new();
 
 
     // duplicate of above, kept in case something breaks
-    //public static ConditionalWeakTable<CardInfo, List<WeakReference<PlayableCard>>> CardInfoToPlayableCardReferences = new();
+    //public static FixedConditionalWeakTable<CardInfo, List<WeakReference<PlayableCard>>> CardInfoToPlayableCardReferences = new();
 
 
     /// <summary>
@@ -341,6 +342,6 @@ internal static class TurnManager_CleanupPhase
     private static void Postfix()
     {
         // NOTE: This is a hack to clear the table
-        CostProperties.CardInfoToCard = new ConditionalWeakTable<CardInfo, List<WeakReference<PlayableCard>>>();
+        CostProperties.CardInfoToCard = new FixedConditionalWeakTable<CardInfo, List<WeakReference<PlayableCard>>>();
     }
 }

@@ -26,7 +26,7 @@ public static class AbilityManager
         public readonly Dictionary<Type, object> TypeMap = new();
         public readonly Dictionary<string, string> StringMap = new();
     }
-    private static readonly ConditionalWeakTable<AbilityInfo, AbilityExt> AbilityExtensionProperties = new();
+    private static readonly FixedConditionalWeakTable<AbilityInfo, AbilityExt> AbilityExtensionProperties = new();
 
     /// <summary>
     /// A utility class that holds all of the required information about an ability in order to be able to use it in-game.
@@ -75,7 +75,7 @@ public static class AbilityManager
         /// </summary>
         public Dictionary<string, RuleBookManager.RedirectInfo> RulebookDescriptionRedirects = new();
 
-        internal static ConditionalWeakTable<AbilityInfo, FullAbility> ReverseMapper = new();
+        internal static FixedConditionalWeakTable<AbilityInfo, FullAbility> ReverseMapper = new();
 
         // [TypeManager](InscryptionAPI.Guid.TypeManager)
         /// <summary>
