@@ -1,5 +1,6 @@
 using DiskCardGame;
 using InscryptionAPI.Helpers;
+using System.Reflection;
 using UnityEngine;
 
 namespace InscryptionAPI.Card;
@@ -8,7 +9,7 @@ public static partial class CardExtensions
 {
     #region Main
     /// <summary>
-    /// Sets the default card portrait for the card
+    /// Sets the default card portrait for the card.
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="pathToArt">The path to the .png file containing the artwork (relative to the Plugins directory).</param>
@@ -21,6 +22,22 @@ public static partial class CardExtensions
         }
         catch (FileNotFoundException fnfe)
         {
+            throw new ArgumentException($"Image file not found for card \"{info.name}\"!", fnfe);
+        }
+    }
+
+    /// <summary>
+    /// Sets the default card portrait for the card.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPortrait(this CardInfo info, string fileName, Assembly asm) {
+        try {
+            return info.SetPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+        }
+        catch (FileNotFoundException fnfe) {
             throw new ArgumentException($"Image file not found for card \"{info.name}\"!", fnfe);
         }
     }
@@ -86,6 +103,20 @@ public static partial class CardExtensions
     /// Sets the cards portrait and emission at the same time.
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="artName">The name of the embedded art file.</param>
+    /// <param name="emissionName">The name of the embedded emission file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art files.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPortraitAndEmission(this CardInfo info, string artName, string emissionName, Assembly asm) {
+        info.SetPortrait(artName, asm);
+        info.SetEmissivePortrait(emissionName, asm);
+        return info;
+    }
+
+    /// <summary>
+    /// Sets the cards portrait and emission at the same time.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The texture containing the card portrait.</param>
     /// <param name="emission">The texture containing the emission.</param>
     /// <param name="filterMode">The filter mode for the texture, or null if no change.</param>
@@ -123,6 +154,17 @@ public static partial class CardExtensions
     public static CardInfo SetAltPortrait(this CardInfo info, string pathToArt)
     {
         return info.SetAltPortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+
+    /// <summary>
+    /// Sets the card's alternate portrait. This portrait is only used when asked for by an ability or an appearance behavior.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetAltPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetAltPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -179,6 +221,22 @@ public static partial class CardExtensions
     /// Sets the emissive portrait for the card. This can only be done after the default portrait has been set (SetPortrait).
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetEmissivePortrait(this CardInfo info, string fileName, Assembly asm) {
+        try {
+            return info.SetEmissivePortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+        }
+        catch (FileNotFoundException fnfe) {
+            throw new ArgumentException($"Image file not found for card \"{info.name}\"!", fnfe);
+        }
+    }
+
+    /// <summary>
+    /// Sets the emissive portrait for the card. This can only be done after the default portrait has been set (SetPortrait).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The texture containing the emission.</param>
     /// <param name="filterMode">The filter mode for the texture, or null if no change.</param>
     /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
@@ -219,6 +277,17 @@ public static partial class CardExtensions
     public static CardInfo SetEmissiveAltPortrait(this CardInfo info, string pathToArt)
     {
         return info.SetEmissiveAltPortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+
+    /// <summary>
+    /// Sets the emissive alternate portrait for the card. This can only be done after the alternate portrait has been set (SetAltPortrait).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetEmissiveAltPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetEmissiveAltPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -268,6 +337,17 @@ public static partial class CardExtensions
     public static CardInfo SetPixelPortrait(this CardInfo info, string pathToArt)
     {
         return info.SetPixelPortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+
+    /// <summary>
+    /// Sets the card's pixel portrait. This portrait is used when the card is displayed in GBC mode (Act 2).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPixelPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetPixelPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -331,6 +411,17 @@ public static partial class CardExtensions
     /// Sets the card's lost tail portrait. This portrait is used when the card has the <see cref="TailOnHit"/> ability and has dodged a hit.
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetLostTailPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetLostTailPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+    }
+
+    /// <summary>
+    /// Sets the card's lost tail portrait. This portrait is used when the card has the <see cref="TailOnHit"/> ability and has dodged a hit.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The texture containing the card portrait.</param>
     /// <param name="filterMode">The filter mode for the texture, or null if no change.</param>
     /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
@@ -374,6 +465,17 @@ public static partial class CardExtensions
         info.tailParams.SetEmissiveLostTailPortrait(pathToArt);
 
         return info;
+    }
+
+    /// <summary>
+    /// Sets the emissive lost tail portrait for the card. This can only be done after the default lost tail portrait has been set (SetLostTailPortrait).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetEmissiveLostTailPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetEmissiveLostTailPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -520,6 +622,16 @@ public static partial class CardExtensions
     /// Sets the card's pixel alternate portrait. This portrait is used when the card is displayed in GBC mode (Act 2).
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPixelAlternatePortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetPixelAlternatePortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+    }
+    /// <summary>
+    /// Sets the card's pixel alternate portrait. This portrait is used when the card is displayed in GBC mode (Act 2).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The texture containing the card portrait.</param>
     /// <param name="filterMode">The filter mode for the texture, or null if no change.</param>
     /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
@@ -560,6 +672,16 @@ public static partial class CardExtensions
     public static CardInfo SetSteelTrapPortrait(this CardInfo info, string pathToArt)
     {
         return info.SetSteelTrapPortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+    /// <summary>
+    /// Sets the card's alternate steep trap portrait. This portrait is only used when the <see cref="SteelTrap"/> ability triggers.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetSteelTrapPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetSteelTrapPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -603,6 +725,16 @@ public static partial class CardExtensions
     /// Sets the card's alternate steep trap portrait. This portrait is only used when the <see cref="SteelTrap"/> ability triggers in Act 2.
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPixelSteelTrapPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetPixelSteelTrapPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+    }
+    /// <summary>
+    /// Sets the card's alternate steep trap portrait. This portrait is only used when the <see cref="SteelTrap"/> ability triggers in Act 2.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The texture containing the card portrait.</param>
     /// <param name="filterMode">The filter mode for the texture, or null if no change.</param>
     /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
@@ -635,6 +767,16 @@ public static partial class CardExtensions
     public static CardInfo SetEmissiveSteelTrapPortrait(this CardInfo info, string pathToArt)
     {
         return info.SetEmissiveSteelTrapPortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+    /// <summary>
+    /// Sets the emissive steel trap portrait for the card. This can only be done after the default steel trap portrait has been set (SetSteelTrapPortrait).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetEmissiveSteelTrapPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetEmissiveSteelTrapPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -683,6 +825,16 @@ public static partial class CardExtensions
     {
         return info.SetBrokenShieldPortrait(TextureHelper.GetImageAsTexture(pathToArt));
     }
+    /// <summary>
+    /// Sets the card's alternate broken shield portrait. This portrait is only used when a card with this <see cref="CardInfo"/> has its shield broken.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetBrokenShieldPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetBrokenShieldPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+    }
 
     /// <summary>
     /// Sets the card's broken shield portrait. This portrait is only used when a card with this <see cref="CardInfo"/> has its shield broken.
@@ -721,6 +873,16 @@ public static partial class CardExtensions
     {
         return info.SetPixelBrokenShieldPortrait(TextureHelper.GetImageAsTexture(pathToArt));
     }
+    /// <summary>
+    /// Sets the card's alternate pixel broken shield portrait. This portrait is only used in Act 2.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPixelBrokenShieldPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetPixelBrokenShieldPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+    }
 
     /// <summary>
     /// Sets the card's broken shield portrait. This portrait is only used in Act 2.
@@ -758,6 +920,16 @@ public static partial class CardExtensions
     public static CardInfo SetEmissiveBrokenShieldPortrait(this CardInfo info, string pathToArt)
     {
         return info.SetEmissiveBrokenShieldPortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+    /// <summary>
+    /// Sets the emissive broken shield portrait for the card. This can only be done after the default broken shield portrait has been set (SetBrokenShieldPortrait).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetEmissiveBrokenShieldPortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetEmissiveBrokenShieldPortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -810,6 +982,16 @@ public static partial class CardExtensions
     /// Sets the card's alternate sacricable portrait. This portrait is only used when a card with this <see cref="CardInfo"/> is on the board when the player is selecting sacrifices.
     /// </summary>
     /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetSacrificablePortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetSacrificablePortrait(TextureHelper.GetImageAsTexture(fileName, asm));
+    }
+    /// <summary>
+    /// Sets the card's alternate sacricable portrait. This portrait is only used when a card with this <see cref="CardInfo"/> is on the board when the player is selecting sacrifices.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
     /// <param name="portrait">The sacrificable portrait's Texture.</param>
     /// <param name="filterMode">Filter mode to apply to the texture in-game. Defaults to Point.</param>
     /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
@@ -841,6 +1023,16 @@ public static partial class CardExtensions
     public static CardInfo SetPixelSacrificablePortrait(this CardInfo info, string pathToArt)
     {
         return info.SetPixelSacrificablePortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+    /// <summary>
+    /// Sets the card's pixel sacrificable portrait. This portrait is only used in Act 2.
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetPixelSacrificablePortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetPixelSacrificablePortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>
@@ -879,6 +1071,16 @@ public static partial class CardExtensions
     public static CardInfo SetEmissiveSacrificablePortrait(this CardInfo info, string pathToArt)
     {
         return info.SetEmissiveSacrificablePortrait(TextureHelper.GetImageAsTexture(pathToArt));
+    }
+    /// <summary>
+    /// Sets the emissive sacrificable portrait for the card. This can only be done after the sacrificable portrait has been set (SetSacrifablePortrait).
+    /// </summary>
+    /// <param name="info"><see cref="CardInfo"/> to access.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="CardInfo"/> so a chain can continue.</returns>
+    public static CardInfo SetEmissiveSacrificablePortrait(this CardInfo info, string fileName, Assembly asm) {
+        return info.SetEmissiveSacrificablePortrait(TextureHelper.GetImageAsTexture(fileName, asm));
     }
 
     /// <summary>

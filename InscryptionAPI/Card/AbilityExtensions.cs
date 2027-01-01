@@ -37,6 +37,7 @@ public static class AbilityExtensions
         if (info == null)
             return null;
 
+        // AllAbilities contains copies of AbilityInfo objects, so we need to check EVERYTHING
         return BaseGameAbilities.Concat(NewAbilities).Concat(AllAbilities).FirstOrDefault(x => x.Info == info);
 
         //FullAbility.ReverseMapper.TryGetValue(info, out FullAbility retval);
