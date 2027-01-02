@@ -1,5 +1,6 @@
 using DiskCardGame;
 using InscryptionAPI.Helpers;
+using System.Reflection;
 using UnityEngine;
 using static InscryptionAPI.Card.AbilityManager;
 
@@ -39,9 +40,6 @@ public static class AbilityExtensions
 
         // AllAbilities contains copies of AbilityInfo objects, so we need to check EVERYTHING
         return BaseGameAbilities.Concat(NewAbilities).Concat(AllAbilities).FirstOrDefault(x => x.Info == info);
-
-        //FullAbility.ReverseMapper.TryGetValue(info, out FullAbility retval);
-        //return retval;
     }
 
     /// <summary>
@@ -51,8 +49,8 @@ public static class AbilityExtensions
     /// <returns>The original description for this ability.</returns>
     public static string GetBaseRulebookDescription(this AbilityInfo info)
     {
-        FullAbility fullAbility = AllAbilities.Find(x => x.Info == info);
-        if (fullAbility == default(FullAbility))
+        FullAbility fullAbility = AllAbilities.AbilityByID(info.ability);
+        if (fullAbility == null)
             return null;
 
         return fullAbility.BaseRulebookDescription;
@@ -93,9 +91,9 @@ public static class AbilityExtensions
     /// <param name="info">The <see cref="AbilityInfo"/> to set the texture for.</param>
     /// <param name="icon">A 49x49 texture containing the icon.</param>
     /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
-    /// <exception cref="System.InvalidOperationException">Thrown if the <see cref="AbilityInfo"/> has not yet been added to the AbilityManager</exception>
-    /// <remarks>You cannot do this unless the ability has been registered with the API. Unless the API knows about this
-    /// ability, it will not have the required information to be able to process the texture, so an exception will be thrown
+    /// <exception cref="System.InvalidOperationException">Thrown if the <see cref="AbilityInfo"/> has not yet been added to the AbilityManager.</exception>
+    /// <remarks>You cannot do this unless the ability has been registered with the API. Unless the API knows about this.
+    /// ability, it will not have the required information to be able to process the texture, so an exception will be thrown.
     /// if you try to do this to an instance of <see cref="AbilityInfo"/> that did not get processed through the API.</remarks>
     public static AbilityInfo SetCustomFlippedTexture(this AbilityInfo info, Texture2D icon)
     {
@@ -106,16 +104,70 @@ public static class AbilityExtensions
         ability.SetCustomFlippedTexture(icon);
         return info;
     }
+    /// <summary>
+    /// Sets the flipped texture for the ability (used when the ability belongs to the opponent).
+    /// </summary>
+    /// <param name="info">The <see cref="FullAbility"/> to set the texture for.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetCustomFlippedTexture(this FullAbility info, string fileName, Assembly asm) {
+        info.Info.SetCustomFlippedTexture(TextureHelper.GetImageAsTexture(fileName, asm));
+        return info;
+    }
 
     /// <summary>
     /// Sets the flipped texture for the ability (used when the ability belongs to the opponent).
     /// </summary>
     /// <param name="info">The <see cref="AbilityInfo"/> to set the texture for.</param>
     /// <param name="icon">A 49x49 texture containing the icon.</param>
-    public static void SetCustomFlippedTexture(this FullAbility info, Texture2D icon)
-    {
+    public static void SetCustomFlippedTexture(this FullAbility info, Texture2D icon) {
         info.CustomFlippedTexture = icon;
         info.Info.customFlippedIcon = true;
+    }
+
+    /// <summary>
+    /// Sets the icon that will be displayed for this ability icon in Act 2.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="AbilityInfo"/>.</param>
+    /// <param name="pathToArt">The path to the .png file containing the icon artwork (relative to the Plugins directory).</param>
+    /// <param name="filterMode">The filter mode for the icon texture. Leave this at its default value unless you have a specific reason to change it.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo SetPixelAbilityIcon(this AbilityInfo info, string pathToArt, FilterMode? filterMode = null) {
+        return info.SetPixelAbilityIcon(TextureHelper.GetImageAsTexture(pathToArt), filterMode);
+    }
+    /// <summary>
+    /// Sets the icon that will be displayed for this ability icon in Act 2.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="pathToArt">The path to the .png file containing the icon artwork (relative to the Plugins directory).</param>
+    /// <param name="filterMode">The filter mode for the icon texture. Leave this at its default value unless you have a specific reason to change it.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetPixelAbilityIcon(this FullAbility info, string pathToArt, FilterMode? filterMode = null) {
+        return info.SetPixelAbilityIcon(TextureHelper.GetImageAsTexture(pathToArt), filterMode);
+    }
+
+    /// <summary>
+    /// Sets the icon that will be displayed for this ability icon in Act 2.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="AbilityInfo"/>.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <param name="filterMode">The filter mode for the icon texture. Leave this at its default value unless you have a specific reason to change it.</param>
+    /// <returns>The same <see cref="AbilityInfo"/> so a chain can continue.</returns>
+    public static AbilityInfo SetPixelAbilityIcon(this AbilityInfo info, string fileName, Assembly asm, FilterMode? filterMode = null) {
+        return info.SetPixelAbilityIcon(TextureHelper.GetImageAsTexture(fileName, asm), filterMode);
+    }
+    /// <summary>
+    /// Sets the icon that will be displayed for this ability icon in Act 2.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="fileName">The name of the embedded art file.</param>
+    /// <param name="asm">Assembly of the plugin containing the embedded art file.</param>
+    /// <param name="filterMode">The filter mode for the icon texture. Leave this at its default value unless you have a specific reason to change it.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetPixelAbilityIcon(this FullAbility info, string fileName, Assembly asm, FilterMode? filterMode = null) {
+        return info.SetPixelAbilityIcon(TextureHelper.GetImageAsTexture(fileName, asm), filterMode);
     }
 
     /// <summary>
@@ -130,6 +182,17 @@ public static class AbilityExtensions
         TextureHelper.SpriteType spriteType = icon.width == 22 ? TextureHelper.SpriteType.PixelActivatedAbilityIcon : TextureHelper.SpriteType.PixelAbilityIcon;
 
         info.pixelIcon = TextureHelper.ConvertTexture(icon, spriteType, filterMode ?? FilterMode.Point);
+        return info;
+    }
+    /// <summary>
+    /// Sets the icon that will be displayed for this ability icon in Act 2.
+    /// </summary>
+    /// <param name="info">The instance of <see cref="FullAbility"/>.</param>
+    /// <param name="icon">A 17x17 or 22x10 texture containing the icon; for regular and activated sigil icons respectively.</param>
+    /// <param name="filterMode">The filter mode for the icon texture. Leave this at its default value unless you have a specific reason to change it.</param>
+    /// <returns>The same <see cref="FullAbility"/> so a chain can continue.</returns>
+    public static FullAbility SetPixelAbilityIcon(this FullAbility info, Texture2D icon, FilterMode? filterMode = null) {
+        info.Info.SetPixelAbilityIcon(icon, filterMode);
         return info;
     }
 
