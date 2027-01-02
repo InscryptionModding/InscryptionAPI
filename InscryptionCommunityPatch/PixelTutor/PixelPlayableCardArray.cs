@@ -12,7 +12,7 @@ namespace InscryptionCommunityPatch.PixelTutor;
 /// <summary>
 /// Handles the UI related to the Act 2 <see cref="Tutor"/> patched in by <see cref="Act2TutorFix"/>.
 /// </summary>
-public class PixelPlayableCardArray : ManagedBehaviour
+public class PixelPlayableCardArray : Singleton<PixelPlayableCardArray>
 {
     /// <summary>
     /// The Selected Card, by default null.
@@ -50,9 +50,8 @@ public class PixelPlayableCardArray : ManagedBehaviour
     /// <param name="cancelCondition">The condition needed to cancel the screen showing when <see cref="Tutor"/> would be triggered.</param>
     /// <param name="cardsPlacedCallback">The callback for when the card(s) has/have been placed.</param>
     /// <returns>The Act 2 <see cref="Tutor"/> screen shown in game.</returns>
-    public IEnumerator DisplayUntilCancelled(List<CardInfo> cards, Func<bool> cancelCondition, Action cardsPlacedCallback = null)
-    {
-        //Debug.Log($"{cards.Exists(x => x == null)}");
+    public IEnumerator DisplayUntilCancelled(List<CardInfo> cards, Func<bool> cancelCondition, Action cardsPlacedCallback = null) {
+        PatchPlugin.Logger.LogDebug($"[PixelPlayableCardArray] {cards.Count}");
         cards.RemoveAll(x => x == null);
         currentPageIndex = 0;
         numPages = 1 + (cards.Count - 1) / (maxCardsPerRow * maxRows);
@@ -81,8 +80,7 @@ public class PixelPlayableCardArray : ManagedBehaviour
     /// <param name="cancelCondition">The condition by which to cancel the Selection screen.</param>
     /// <param name="forPositiveEffect">Whether the special ability should use a Positive Effect when the card is shown in selection.</param>
     /// <returns>A selection screen of cards to be selected from.</returns>
-    public IEnumerator SelectPixelCardFrom(List<CardInfo> cards, Action<PixelPlayableCard> cardSelectedCallback, Func<bool> cancelCondition = null, bool forPositiveEffect = true)
-    {
+    public IEnumerator SelectPixelCardFrom(List<CardInfo> cards, Action<PixelPlayableCard> cardSelectedCallback, Func<bool> cancelCondition = null, bool forPositiveEffect = true) {
         //Debug.Log($"{cards.Exists(x => x == null)}");
         cards.RemoveAll(x => x == null);
 
@@ -101,8 +99,7 @@ public class PixelPlayableCardArray : ManagedBehaviour
             gameObjectReference.transform.rotation.Set(0, 0, 0, 0);
         }
 
-        if (overlay == null)
-        {
+        if (overlay == null) {
             GameObject fade = PauseMenu.instance.menuParent.FindChild("GameFade");
             overlay = Instantiate(fade, base.transform);
             overlay.name = "TutorUIFade";
@@ -120,8 +117,7 @@ public class PixelPlayableCardArray : ManagedBehaviour
 
         yield return new WaitForSeconds(0.15f);
         SetCardsEnabled(enabled: true);
-        if (numPages > 1)
-        {
+        if (numPages > 1) {
             forwardButton.gameObject.SetActive(true);
             backButton.gameObject.SetActive(true);
             EnableButtons(true);
@@ -144,10 +140,8 @@ public class PixelPlayableCardArray : ManagedBehaviour
         }
     }
     
-    private void InitialiseButtons(List<CardInfo> cards, bool deckReview, bool forPositiveEffect)
-    {
-        if (forwardButton == null)
-        {
+    private void InitialiseButtons(List<CardInfo> cards, bool deckReview, bool forPositiveEffect) {
+        if (forwardButton == null) {
             forwardButton = Instantiate(Singleton<HammerButton>.Instance.button, base.transform);
             forwardButton.name = "TutorForwardButton";
             forwardButton.cursorType = CursorType.MoveUp;
@@ -179,30 +173,25 @@ public class PixelPlayableCardArray : ManagedBehaviour
         EnableButtons(false);
     }
     
-    private void CleanUpButtons()
-    {
-        if (forwardButton.gameObject.activeSelf)
-        {
+    private void CleanUpButtons() {
+        if (forwardButton.gameObject.activeSelf) {
             forwardButton.gameObject.SetActive(false);
             backButton.gameObject.SetActive(false);
         }
     }
     
-    private void EnableButtons(bool enable)
-    {
+    private void EnableButtons(bool enable) {
         forwardButton.SetEnabled(enable);
         backButton.SetEnabled(enable);
     }
     
-    private void OnChangePage(bool forwards, List<CardInfo> cards, bool deckReview, bool forPositiveEffect)
-    {
+    private void OnChangePage(bool forwards, List<CardInfo> cards, bool deckReview, bool forPositiveEffect) {
         EnableButtons(false);
         SetCardsEnabled(enabled: false);
         base.StartCoroutine(ChangePage(forwards, cards, deckReview, forPositiveEffect));
     }
     
-    private IEnumerator ChangePage(bool forwards, List<CardInfo> cards, bool deckReview, bool forPositiveEffect)
-    {
+    private IEnumerator ChangePage(bool forwards, List<CardInfo> cards, bool deckReview, bool forPositiveEffect) {
         yield return CleanUpCards();
 
         if (forwards)
@@ -380,11 +369,9 @@ public class PixelPlayableCardArray : ManagedBehaviour
         }
     }
 
-    private void SetOverlayEnabled(bool enabled)
-    {
+    private void SetOverlayEnabled(bool enabled) {
         bool swap = false;
-        while (overlay.activeSelf != enabled)
-        {
+        while (overlay.activeSelf != enabled) {
             overlay.SetActive(swap);
             swap = !swap;
         }
