@@ -78,7 +78,7 @@ public static class TribeManager
     /// <summary>
     /// All modded tribes added through the API.
     /// </summary>
-    public static IReadOnlyList<InscryptionAPI.Card.TribeInfo> AllModdedTribes => NewTribes;
+    public static IReadOnlyList<Card.TribeInfo> AllModdedTribes => tribes;
     
     /// <summary>
     /// All modded tribe IDs added through the API.
@@ -260,7 +260,7 @@ public static class TribeManager
     public static Texture2D GetTribeIcon(Tribe tribe, bool useMissingIconIfNull = true) {
         Texture2D texture2D = null;
         if (IsCustomTribe(tribe)) {
-            foreach (Card.TribeInfo tribeInfo in NewTribes) {
+            foreach (Card.TribeInfo tribeInfo in AllModdedTribes) {
                 if (tribeInfo.tribe != tribe)
                     continue;
 
