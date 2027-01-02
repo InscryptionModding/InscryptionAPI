@@ -70,8 +70,8 @@ public static class CardManager
         /// </summary>
         public Sprite PixelSacrificablePortrait = null;
     }
-    private static readonly ConditionalWeakTable<CardInfo, CardExt> CardExtensionProperties = new();
-    private static readonly ConditionalWeakTable<CardInfo, CardAltPortraits> CardAlternatePortraits = new();
+    private static readonly FixedConditionalWeakTable<CardInfo, CardExt> CardExtensionProperties = new();
+    private static readonly FixedConditionalWeakTable<CardInfo, CardAltPortraits> CardAlternatePortraits = new();
 
     internal static readonly Dictionary<string, Func<bool, int, bool>> CustomCardUnlocks = new();
 

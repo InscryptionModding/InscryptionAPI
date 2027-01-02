@@ -192,7 +192,7 @@ public static class Part3CardCostRender
         return t?.gameObject;
     }
 
-    private static ConditionalWeakTable<RenderStatsLayer, DiskCardGame.Card> CardRenderReverseLookup = new();
+    private static FixedConditionalWeakTable<RenderStatsLayer, DiskCardGame.Card> CardRenderReverseLookup = new();
 
     /// <summary>
     /// Gets a reverse reference from an instance of RenderStatsLayer back to the Card it belongs to.
@@ -421,7 +421,7 @@ public static class Part3CardCostRender
         return container;
     }
 
-    private static readonly ConditionalWeakTable<RenderStatsLayer, List<GameObject>> ExtraCostContainers = new();
+    private static readonly FixedConditionalWeakTable<RenderStatsLayer, List<GameObject>> ExtraCostContainers = new();
 
     /// <summary>
     /// Gets the cached set of additional cost containers that have been built to accomodate costs beyond 1 type
@@ -645,7 +645,7 @@ public static class Part3CardCostRender
         gameObject.DisplayCostOnContainer(costTextures.Item1, costTextures.Item2);
     }
 
-    private static readonly ConditionalWeakTable<RenderStatsLayer, List<Tuple<GemType, int, Renderer>>> GemContainerLookup = new();
+    private static readonly FixedConditionalWeakTable<RenderStatsLayer, List<Tuple<GemType, int, Renderer>>> GemContainerLookup = new();
 
     /// <summary>
     /// Gets a reference to the renderers for the three possible gem costs for the card.

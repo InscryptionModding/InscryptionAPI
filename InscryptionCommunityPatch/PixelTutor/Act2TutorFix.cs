@@ -11,34 +11,29 @@ namespace InscryptionCommunityPatch.PixelTutor;
 /// Patches in our Act 2 <see cref="Tutor"/> related UI, that way it doesn't break when used in Act 2.
 /// </summary>
 [HarmonyPatch]
-public static class Act2TutorFix
-{
-    private static bool HasComponent = false;
-
+public static class Act2TutorFix {
     [HarmonyPatch(typeof(BoardManager), nameof(BoardManager.Initialize))]
     [HarmonyPostfix]
-    private static void AddPixelSelectableArray(BoardManager __instance)
-    {
+    private static void AddPixelSelectableArray(BoardManager __instance) {
         if (!SaveManager.SaveFile.IsPart2)
             return;
 
-        if (__instance.GetComponent<PixelPlayableCardArray>() == null)
-        {
-            __instance.gameObject.AddComponent<PixelPlayableCardArray>();
-            HasComponent = true;
+        if (PixelPlayableCardArray.Instance == null) {
+            PixelPlayableCardArray.m_Instance = __instance.gameObject.AddComponent<PixelPlayableCardArray>();
         }
     }
     [HarmonyPrefix, HarmonyPatch(typeof(PixelPlayableCard), nameof(PixelPlayableCard.ManagedUpdate))]
-    private static bool DisableManagedUpdateForSelection(PixelPlayableCard __instance) => !HasComponent || __instance.OnBoard || __instance.InHand;
+    private static bool DisableManagedUpdateForSelection(PixelPlayableCard __instance) {
+        return __instance.OnBoard || __instance.InHand || PixelPlayableCardArray.Instance == null;
+    }
 
     [HarmonyPatch(typeof(PlayableCard), nameof(PlayableCard.OnCursorSelectStart))]
     [HarmonyPrefix]
-    private static bool AddSelectedCardToHand(PlayableCard __instance)
-    {
-        if (__instance is not PixelPlayableCard card || __instance.OnBoard || __instance.InHand || !HasComponent)
+    private static bool AddSelectedCardToHand(PlayableCard __instance) {
+        if (__instance.OnBoard || __instance.InHand || PixelPlayableCardArray.Instance == null || __instance is not PixelPlayableCard card)
             return true;
 
-        var component = PixelBoardManager.Instance.GetComponent<PixelPlayableCardArray>();
+        PixelPlayableCardArray component = PixelBoardManager.Instance.GetComponent<PixelPlayableCardArray>();
         if (component.displayedCards.Contains(card))
             component.selectedCard = card;
 
@@ -51,9 +46,8 @@ public static class Act2TutorFix
         if (SaveManager.SaveFile.IsPart2)
         {
             yield return new WaitForSeconds(0.15f);
-            if (__instance.Card.OpponentCard || PixelCardDrawPiles.Instance.Deck.Cards.Count == 0)
-            {
-                (__instance.Card as PixelPlayableCard).Anim.NegationEffect(false);
+            if (__instance.Card.OpponentCard || PixelCardDrawPiles.Instance.Deck.Cards.Count == 0) {
+                __instance.Card.Anim.NegationEffect(false);
                 yield return new WaitForSeconds(0.25f);
                 yield break;
             }
@@ -63,16 +57,14 @@ public static class Act2TutorFix
     }
     [HarmonyPatch(typeof(Deck), nameof(Deck.Tutor))]
     [HarmonyPostfix]
-    private static IEnumerator PixelTutorSequence(IEnumerator enumerator, Deck __instance)
-    {
-        if (!SaveManager.SaveFile.IsPart2)
-        {
+    private static IEnumerator PixelTutorSequence(IEnumerator enumerator, Deck __instance) {
+        if (!SaveManager.SaveFile.IsPart2) {
             yield return enumerator;
             yield break;
         }
 
-        if (PixelBoardManager.Instance.GetComponent<PixelPlayableCardArray>() == null)
-        {
+        PatchPlugin.Logger.LogDebug($"[Deck.Tutor (GBC)] Card count: {__instance.Cards.Count}");
+        if (PixelPlayableCardArray.Instance == null || __instance.Cards.Count == 0) {
             yield return Singleton<PixelCardDrawPiles>.Instance.ChooseDraw(0);
             yield break;
         }
@@ -95,11 +87,10 @@ public static class Act2TutorFix
     /// <param name="instance">The current instance of the <see cref="Deck"/>.</param>
     /// <param name="cardSelectedCallback">The call back used when a Card is Selected.</param>
     /// <returns>The callback passed in triggered when a card is selected.</returns>
-    public static IEnumerator ChoosePixelCard(Deck instance, Action<CardInfo> cardSelectedCallback)
-    {
+    public static IEnumerator ChoosePixelCard(Deck instance, Action<CardInfo> cardSelectedCallback) {
         PixelPlayableCard selectedCard = null;
 
-        yield return PixelBoardManager.Instance.GetComponent<PixelPlayableCardArray>().SelectPixelCardFrom(instance.cards, delegate (PixelPlayableCard x)
+        yield return PixelPlayableCardArray.Instance.SelectPixelCardFrom(instance.Cards, delegate (PixelPlayableCard x)
         {
             selectedCard = x;
         });

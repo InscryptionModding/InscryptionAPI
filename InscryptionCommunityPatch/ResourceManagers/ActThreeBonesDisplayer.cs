@@ -1,6 +1,7 @@
 using DiskCardGame;
 using HarmonyLib;
 using InscryptionAPI.Card;
+using InscryptionAPI.Helpers;
 using InscryptionCommunityPatch.Card;
 using Pixelplacement;
 using System.Collections;
@@ -67,8 +68,8 @@ public static class Act3BonesDisplayer
         }
     }
 
-    private static ConditionalWeakTable<ResourceDrone, GameObject> _boneTvScreen = new();
-    private static ConditionalWeakTable<ResourceDrone, SpriteRenderer> _boneCountRenderer = new();
+    private static FixedConditionalWeakTable<ResourceDrone, GameObject> _boneTvScreen = new();
+    private static FixedConditionalWeakTable<ResourceDrone, SpriteRenderer> _boneCountRenderer = new();
 
     private static GameObject BonesTVScreen
     {

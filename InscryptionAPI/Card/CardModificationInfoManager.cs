@@ -1,6 +1,7 @@
 using DiskCardGame;
 using HarmonyLib;
 using InscryptionAPI.CardCosts;
+using InscryptionAPI.Helpers;
 using Sirenix.Serialization.Utilities;
 using System.Runtime.CompilerServices;
 
@@ -21,7 +22,7 @@ public static class CardModificationInfoManager
         public readonly Dictionary<Type, object> TypeMap = new();
         public readonly Dictionary<string, string> StringMap = new();
     }
-    private static readonly ConditionalWeakTable<CardModificationInfo, CardModExt> CardModExtensionProperties = new();
+    private static readonly FixedConditionalWeakTable<CardModificationInfo, CardModExt> CardModExtensionProperties = new();
 
     /// <summary>
     /// Get a custom extension class that will exist on all clones of a card

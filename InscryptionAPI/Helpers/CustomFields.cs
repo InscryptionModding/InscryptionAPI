@@ -9,9 +9,9 @@ namespace InscryptionAPI.Helpers;
 public static class CustomFields
 {
     /// <summary>
-    /// A ConditionalWeakTable representing our CustomFields System.
+    /// A FixedConditionalWeakTable representing our CustomFields System.
     /// </summary>
-    static readonly ConditionalWeakTable<object, Dictionary<string, object>> ObjectFields = new ConditionalWeakTable<object, Dictionary<string, object>>();
+    static readonly FixedConditionalWeakTable<object, Dictionary<string, object>> ObjectFields = new FixedConditionalWeakTable<object, Dictionary<string, object>>();
 
     /// <summary>
     /// Returns a custom field.
